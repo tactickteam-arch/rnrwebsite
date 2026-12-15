@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RNR Biryani — Design Concepts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Hanken+Grotesk:wght@400;600&family=Anton&family=Space+Grotesk:wght@500;700&family=Cormorant:ital,wght@0,300;1,300&family=Manrope:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f1ec;--fg:#16140f;--mute:#6d675c;--line:#ddd6ca;--card:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 'Hanken Grotesk',system-ui,sans-serif;padding:0 16px}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:56px 0 80px}
+header{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:32px;margin-bottom:40px}
+header h1{font:300 clamp(40px,6vw,76px)/1 'Fraunces',serif;letter-spacing:-.02em}
+header h1 i{color:#9A3B22}
+header p{max-width:460px;color:var(--mute)}
+.k{font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--mute)}
+.concept{display:grid;grid-template-columns:1.1fr 1fr;gap:0;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-bottom:28px}
+.shot{display:block;position:relative;min-height:380px;overflow:hidden;color:#fff;text-decoration:none}
+.shot .vis{position:absolute;inset:0;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.shot:hover .vis{transform:scale(1.04)}
+.shot .open{position:absolute;right:18px;bottom:18px;background:#fff;color:#111;padding:12px 18px;border-radius:999px;font-weight:600;font-size:14px}
+.info{padding:34px clamp(20px,3vw,40px);display:flex;flex-direction:column;gap:22px}
+.info h2{font-size:30px;line-height:1.1}
+.info .one{color:var(--mute);margin-top:6px}
+.sw{display:flex;gap:8px;flex-wrap:wrap}
+.sw span{display:flex;flex-direction:column;gap:6px;font-size:11px;color:var(--mute)}
+.sw i{width:56px;height:56px;border-radius:12px;border:1px solid rgba(0,0,0,.08);display:block}
+dl{display:grid;grid-template-columns:120px 1fr;gap:10px 18px;font-size:15px}
+dt{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--mute);padding-top:3px}
+.rec{background:#16140f;color:#f4f1ec;border-radius:18px;padding:clamp(24px,4vw,48px);margin-top:44px;display:grid;grid-template-columns:1fr 1.3fr;gap:36px}
+.rec h2{font:300 clamp(32px,4vw,52px)/1.05 'Fraunces',serif}
+.rec h2 i{color:#E4C77A}
+.rec ul{padding-left:18px;display:grid;gap:10px;color:#d6d0c4}
+.rec b{color:#fff}
+.notes{margin-top:36px;color:var(--mute);font-size:14px;display:grid;gap:6px}
+/* mini hero visuals */
+.va{background:#F3EBDD;color:#0A1D3C;display:grid;grid-template-columns:1.2fr 1fr;align-items:center;padding:30px;gap:20px}
+.va h3{font:350 clamp(36px,4.4vw,60px)/.92 'Fraunces',serif;letter-spacing:-.02em}
+.va h3 i{color:#9A3B22;font-weight:300}
+.va .arch{aspect-ratio:4/5.2;border-radius:999px 999px 4px 4px;overflow:hidden}
+.va img,.vb img,.vc img{width:100%;height:100%;object-fit:cover}
+.vb{background:#F5B21B;color:#0B1F44;display:grid;place-items:center;text-align:center}
+.vb h3{font:400 clamp(56px,7.4vw,108px)/.84 'Anton',sans-serif;text-transform:uppercase}
+.vb h3 .o{color:#FFF4E0;-webkit-text-stroke:2px #0B1F44;paint-order:stroke fill}
+.vb .plate{position:absolute;width:38%;aspect-ratio:1;border-radius:50%;overflow:hidden;border:5px solid #0B1F44;box-shadow:8px 8px 0 #0B1F44;left:50%;top:50%;translate:-50% -50%}
+.vb .tag{position:absolute;left:8%;bottom:14%;background:#0B1F44;color:#FFF4E0;padding:8px 12px;border-radius:10px;font:700 13px 'Space Grotesk';transform:rotate(-5deg)}
+.vc{background:#0D0B09}
+.vc img{filter:brightness(.55)}
+.vc h3{position:absolute;inset:0;display:grid;place-items:center;font:300 clamp(56px,7vw,110px)/1 'Cormorant',serif;color:#ECE4D6}
+.vc h3 i{color:#C9A45C}
+@media (max-width:860px){.concept,.rec{grid-template-columns:1fr}.shot{min-height:300px}dl{grid-template-columns:1fr;gap:2px 0}dd{margin-bottom:8px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div><p class="k">RNR Biryani · Phase 2 · Homepage concepts</p><h1>Three ways to tell<br>the story of <i>1953</i></h1></div>
+  <p>Each concept is a working homepage with real scrolling, animation and interaction. Open each one, scroll all the way down, and try it on your phone too. All food photos are RNR's own, taken from rnrbiryani.com.</p>
+</header>
+
+<article class="concept">
+  <a class="shot" href="a-heirloom.html"><div class="vis va"><h3>A recipe<br>kept <i>since</i><br>1953.</h3><div class="arch"><img src="assets/web/mutton-xl.webp" alt=""></div></div><span class="open">Open concept A →</span></a>
+  <div class="info">
+    <div><p class="k">Concept A</p><h2>Heirloom: heritage editorial</h2><p class="one">Like a beautifully printed family cookbook. Warm, trustworthy and premium. It builds on RNR's existing navy and gold.</p></div>
+    <div class="sw"><span><i style="background:#0A1D3C"></i>Ink navy</span><span><i style="background:#C89F2F"></i>Brass</span><span><i style="background:#F3EBDD"></i>Parchment</span><span><i style="background:#9A3B22"></i>Clay</span></div>
+    <dl>
+      <dt>Type</dt><dd><span style="font:400 20px 'Fraunces',serif">Fraunces</span> (a soft, expressive serif) + Hanken Grotesk</dd>
+      <dt>Photography</dt><dd>Framed like archival prints: a Mughal-arch window, captions such as "Fig. 01", gentle parallax</dd>
+      <dt>Motion</dt><dd>Hero lines rise out of masks, the arch "opens", a spinning 1953 seal, the story text inks in word by word as you scroll, a dish photo follows your cursor across the menu, sideways-scrolling heritage chapters</dd>
+      <dt>Inspired by</dt><dd>Dishoom (memory and place), Noma (editorial restraint)</dd>
+      <dt>Best if</dt><dd>RNR wants to be seen as the established, trusted original</dd>
+    </dl>
+  </div>
+</article>
+
+<article class="concept">
+  <a class="shot" href="b-namma.html"><div class="vis vb"><h3>Namma<br><span class="o">Donne</span><br>Biryani</h3><div class="plate"><img src="assets/web/rice.webp" alt=""></div><span class="tag">"Bengaluru's most trending!"</span></div><span class="open">Open concept B →</span></a>
+  <div class="info">
+    <div><p class="k">Concept B</p><h2>Namma: loud Bengaluru pride</h2><p class="one">A confident, playful, modern food brand. Big type, stickers and Kannada script. Made for Instagram-age diners.</p></div>
+    <div class="sw"><span><i style="background:#F5B21B"></i>Turmeric</span><span><i style="background:#0B1F44"></i>Tin navy</span><span><i style="background:#E5412B"></i>Chilli</span><span><i style="background:#FFF4E0"></i>Cream</span></div>
+    <dl>
+      <dt>Type</dt><dd><span style="font:400 20px 'Anton'">ANTON</span> (giant condensed) + Space Grotesk + Kannada (Baloo Tamma)</dd>
+      <dt>Photography</dt><dd>Circular "plate" cut-outs with bold outlines and offset shadows, like product packaging</dd>
+      <dt>Motion</dt><dd>Letters bounce in, the plate spins in, stickers follow your mouse, crossed ribbons that speed up as you scroll, menu tabs with draggable 3D-tilt cards, "why RNR" cards that stack as you scroll</dd>
+      <dt>Inspired by</dt><dd>Dhamaka (unapologetic tone), modern D2C food brands</dd>
+      <dt>Best if</dt><dd>RNR wants to win younger audiences and stand out on delivery apps</dd>
+    </dl>
+  </div>
+</article>
+
+<article class="concept">
+  <a class="shot" href="c-dum.html"><div class="vis vc"><img src="assets/web/mutton-xl.webp" alt=""><h3>Lift the <i>lid.</i></h3></div><span class="open">Open concept C →</span></a>
+  <div class="info">
+    <div><p class="k">Concept C</p><h2>Dum: cinematic and immersive</h2><p class="one">A short film you scroll through. Dark, moody and sensory. It sells the craft of slow cooking.</p></div>
+    <div class="sw"><span><i style="background:#0D0B09"></i>Soot</span><span><i style="background:#D9772B"></i>Ember</span><span><i style="background:#C9A45C"></i>Brass</span><span><i style="background:#ECE4D6"></i>Bone</span></div>
+    <dl>
+      <dt>Type</dt><dd><span style="font:300 italic 22px 'Cormorant',serif">Cormorant</span> (fine, dramatic serif) + Manrope</dd>
+      <dt>Photography</dt><dd>Full-screen, colour-graded dark, with rising steam particles; the photo becomes the whole page background in the menu</dd>
+      <dt>Motion</dt><dd>A 4-second intro you can skip, the hero shrinks into a "window" as you scroll, a pinned four-step ritual with wipe transitions, menu hover swaps the full-screen background, gallery skews with scroll speed, custom cursor, magnetic order button</dd>
+      <dt>Inspired by</dt><dd>Khufu's (cinematic storytelling), Awwwards-style immersive sites</dd>
+      <dt>Best if</dt><dd>RNR wants a premium "wow" first impression and a dine-in experience</dd>
+    </dl>
+  </div>
+</article>
+
+<section class="rec">
+  <div><p class="k" style="color:#E4C77A">My recommendation</p><h2>Concept A's soul,<br>with <i>C's drama</i></h2></div>
+  <ul>
+    <li><b>A as the foundation.</b> It's the only concept that uses RNR's real navy and gold packaging identity, so the website, the tin and the outlet all feel like one brand. Heritage is RNR's strongest edge.</li>
+    <li><b>Borrow from C:</b> the "Lift the lid" hero that shrinks on scroll, and the pinned four-step ritual. They make the food feel crafted, not just photographed.</li>
+    <li><b>Borrow from B:</b> the category tabs with draggable dish cards, and the veg/non-veg marks. On mobile, that's the fastest way to get someone to order.</li>
+    <li>Keep the "Order" button visible at all times. Every section should lead toward ordering.</li>
+  </ul>
+</section>
+
+<div class="notes">
+  <p><b>Placeholders:</b> heritage chapter copy, reviews, Swiggy and Zomato links, outlet list and prices are marked in yellow tags on each page. Dish descriptions are written from what the photos show and need RNR's confirmation.</p>
+  <p><b>Tech:</b> free Google Fonts, GSAP + ScrollTrigger (free) and Lenis smooth scroll (free, MIT). There are no build tools yet; these are preview pages only.</p>
+</div>
+</div>
+</body>
+</html>

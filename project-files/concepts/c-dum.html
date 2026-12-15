@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RNR Biryani — Concept C · Dum</title>
+<meta name="description" content="Design concept C for RNR Biryani: cinematic, dark and immersive.">
+<script>document.documentElement.classList.add('anim')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --soot:#0D0B09; --char:#171310; --ember:#D9772B; --brass:#C9A45C; --bone:#ECE4D6; --mute:#8d8273;
+  --serif:'Cormorant',Georgia,serif; --sans:'Manrope',system-ui,sans-serif; --gutter:clamp(16px,4vw,60px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--soot);color:var(--bone);font-family:var(--sans);font-size:16px;line-height:1.6;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.cap{font-size:11px;letter-spacing:.32em;text-transform:uppercase;font-weight:500;color:var(--brass)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:200;opacity:.08;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* INTRO */
+.intro{position:fixed;inset:0;z-index:150;background:var(--soot);display:grid;place-items:center;text-align:center}
+.intro .mark{width:92px;opacity:.9;margin:0 auto 34px}
+.intro .words{font-family:var(--serif);font-weight:300;font-style:italic;font-size:clamp(34px,5vw,64px);height:1.3em;position:relative;width:90vw}
+.intro .words span{position:absolute;inset:0;opacity:0}
+.intro .skip{position:absolute;bottom:30px;right:var(--gutter);background:none;border:1px solid rgba(236,228,214,.25);color:var(--bone);padding:10px 18px;border-radius:999px;font:500 11px var(--sans);letter-spacing:.24em;text-transform:uppercase;cursor:pointer}
+.intro .bar{position:absolute;bottom:0;left:0;height:2px;background:var(--ember);width:0}
+html:not(.anim) .intro{display:none}
+
+/* NAV */
+.nav{position:fixed;top:0;left:0;right:0;z-index:60;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:22px var(--gutter);mix-blend-mode:difference;color:#fff}
+.nav .l{display:flex;gap:30px;font-size:12px;letter-spacing:.2em;text-transform:uppercase}
+.nav .brand{font-family:var(--serif);font-size:30px;letter-spacing:.3em;font-weight:500;padding-left:.3em}
+.nav .r{justify-self:end;font-size:12px;letter-spacing:.2em;text-transform:uppercase;border-bottom:1px solid;padding-bottom:3px}
+.nav a{transition:opacity .3s}.nav a:hover{opacity:.6}
+
+/* HERO */
+.hero{height:100svh;position:relative;overflow:hidden}
+.hero .frame{position:absolute;inset:0;overflow:hidden;will-change:clip-path}
+.hero .frame img{width:100%;height:100%;object-fit:cover;object-position:45% 55%;filter:brightness(.62) contrast(1.08) saturate(1.05)}
+.hero .vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 60%,transparent 30%,rgba(13,11,9,.85) 100%)}
+#steam{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen}
+.hero h1{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font-family:var(--serif);font-weight:300;font-size:clamp(64px,13vw,230px);line-height:.85;letter-spacing:-.02em;z-index:2}
+.hero h1 i{font-weight:300;color:var(--brass)}
+.hero h1 .wd{display:inline-block}
+.hero .sub{position:absolute;left:var(--gutter);bottom:34px;max-width:300px;font-size:14px;color:#cfc5b5;z-index:2}
+.hero .meta{position:absolute;right:var(--gutter);bottom:34px;text-align:right;z-index:2}
+.hero .meta b{display:block;font-family:var(--serif);font-weight:400;font-size:22px;font-style:italic;color:var(--bone)}
+
+/* INTERLUDE */
+.interlude{padding:clamp(100px,16vw,220px) var(--gutter);text-align:center}
+.interlude p{font-family:var(--serif);font-weight:300;font-size:clamp(30px,4.2vw,64px);line-height:1.12;max-width:1050px;margin:24px auto 0}
+.interlude p em{color:var(--ember);font-style:italic}
+.ln{display:block;overflow:hidden}
+.ln>span{display:block}
+
+/* RITUAL */
+.ritual{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,90px);padding:0 var(--gutter) 10vh}
+.ritual .media{position:sticky;top:0;height:100vh;display:flex;align-items:center}
+.stackimg{position:relative;width:100%;aspect-ratio:4/5;max-height:80vh;overflow:hidden;border-radius:2px}
+.stackimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(100% 0 0 0);filter:brightness(.82)}
+.stackimg img.on{clip-path:inset(0)}
+.stackimg .count{position:absolute;left:20px;bottom:18px;font-family:var(--serif);font-size:20px;font-style:italic;z-index:2}
+.steps{padding:30vh 0 20vh}
+.step{min-height:70vh;display:flex;flex-direction:column;justify-content:center;opacity:.18;transition:opacity .6s}
+.step.on{opacity:1}
+.step .n{font-family:var(--serif);font-style:italic;font-size:22px;color:var(--ember)}
+.step h3{font-family:var(--serif);font-weight:300;font-size:clamp(56px,7vw,120px);line-height:.9;margin:10px 0 22px}
+.step p{max-width:400px;color:#bfb4a3;font-size:17px}
+
+/* TABLE (menu) */
+.table{position:relative;min-height:100vh;overflow:hidden;padding:clamp(100px,12vw,160px) var(--gutter);display:flex;flex-direction:column;justify-content:center}
+.table .bgs{position:absolute;inset:0}
+.table .bgs img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.1);filter:brightness(.38) saturate(1.1);transition:opacity .9s,transform 1.6s cubic-bezier(.2,.8,.2,1)}
+.table .bgs img.on{opacity:1;transform:scale(1)}
+.table .inner{position:relative;z-index:2;display:grid;grid-template-columns:260px 1fr;gap:40px}
+.table ol{list-style:none;counter-reset:d}
+.table li{counter-increment:d;border-bottom:1px solid rgba(236,228,214,.16)}
+.table li a{display:flex;align-items:baseline;gap:22px;padding:14px 0;font-family:var(--serif);font-weight:300;font-size:clamp(36px,5.4vw,88px);line-height:1;color:rgba(236,228,214,.42);transition:color .4s,padding .6s cubic-bezier(.2,.8,.2,1)}
+.table li a::before{content:counter(d,decimal-leading-zero);font:500 12px var(--sans);letter-spacing:.2em;color:var(--brass)}
+.table li a .o{margin-left:auto;font:500 11px var(--sans);letter-spacing:.24em;text-transform:uppercase;opacity:0;transition:opacity .4s}
+.table li.on a{color:var(--bone);padding-left:24px}
+.table li.on a .o{opacity:1}
+.table aside p{color:#bfb4a3;font-size:15px;margin-top:18px}
+
+/* GALLERY */
+.gallery{padding:clamp(80px,10vw,140px) 0;overflow:hidden}
+.gallery .head{padding:0 var(--gutter);display:flex;justify-content:space-between;align-items:end;margin-bottom:40px;gap:20px;flex-wrap:wrap}
+.gallery h2{font-family:var(--serif);font-weight:300;font-size:clamp(44px,6vw,100px);line-height:.9}
+.gallery h2 i{color:var(--brass)}
+.strip{display:flex;gap:24px;padding-left:var(--gutter);width:max-content}
+.strip figure{width:clamp(220px,28vw,420px);flex-shrink:0}
+.strip figure:nth-child(even){margin-top:80px}
+.strip .im{aspect-ratio:3/4;overflow:hidden}
+.strip img{width:100%;height:100%;object-fit:cover;transform:scale(1.15)}
+.strip figcaption{display:flex;justify-content:space-between;margin-top:12px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+
+/* CTA */
+.cta{min-height:100vh;display:grid;place-items:center;text-align:center;padding:100px var(--gutter);position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 120%,rgba(217,119,43,.35),transparent 60%)}
+.cta h2{font-family:var(--serif);font-weight:300;font-size:clamp(60px,11vw,190px);line-height:.88}
+.cta h2 i{color:var(--ember)}
+.cta p{color:#bfb4a3;margin:26px auto 44px;max-width:440px}
+.mag{display:inline-grid;place-items:center;width:180px;height:180px;border-radius:50%;background:var(--ember);color:var(--soot);font-weight:700;font-size:13px;letter-spacing:.2em;text-transform:uppercase;transition:background .4s}
+.mag:hover{background:var(--bone)}
+.cta .alt{display:flex;gap:28px;justify-content:center;margin-top:40px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);flex-wrap:wrap}
+.cta .alt a{border-bottom:1px solid rgba(236,228,214,.25);padding-bottom:3px}
+.ph{font-size:9px;letter-spacing:.14em;background:#3a2a17;color:var(--brass);padding:2px 6px;border-radius:3px;margin-left:6px}
+footer{border-top:1px solid rgba(236,228,214,.1);padding:34px var(--gutter);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px;color:var(--mute)}
+
+/* CURSOR */
+.cursor{position:fixed;left:0;top:0;width:14px;height:14px;border-radius:50%;background:var(--bone);mix-blend-mode:difference;pointer-events:none;z-index:300;transform:translate(-50%,-50%);display:grid;place-items:center;font:700 10px var(--sans);letter-spacing:.14em;color:#000;text-transform:uppercase;transition:width .35s,height .35s}
+.cursor.big{width:86px;height:86px}
+@media (hover:none){.cursor{display:none}}
+
+@media (max-width:860px){
+  .nav{grid-template-columns:1fr auto}
+  .nav .l{display:none}
+  .nav .brand{font-size:24px}
+  .hero .sub{display:none}
+  .hero .meta{left:var(--gutter);right:auto;text-align:left}
+  .ritual{grid-template-columns:1fr}
+  .ritual .media{top:0;height:56vh;z-index:1;background:var(--soot)}
+  .stackimg{aspect-ratio:auto;height:48vh}
+  .steps{padding:6vh 0}
+  .step{min-height:60vh}
+  .table .inner{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.switch{position:fixed;left:16px;bottom:16px;z-index:90;display:flex;gap:4px;background:rgba(40,36,32,.85);backdrop-filter:blur(8px);padding:5px;border-radius:999px;font:600 12px/1 system-ui,sans-serif}
+.switch a{color:#ddd;padding:9px 13px;border-radius:999px;white-space:nowrap}
+.switch a.on{background:#fff;color:#111}
+</style>
+</head>
+<body>
+
+<div class="intro" id="intro" aria-hidden="true">
+  <div>
+    <img class="mark" src="assets/web/emblem-mark.png" alt="">
+    <div class="words"><span>Sealed.</span><span>Slow-cooked.</span><span>Served since 1953.</span></div>
+  </div>
+  <button class="skip" id="skip">Skip intro</button>
+  <div class="bar" id="bar"></div>
+</div>
+
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+
+<header class="nav">
+  <nav class="l" aria-label="Primary"><a href="#ritual">Ritual</a><a href="#table">The Table</a><a href="#visit">Visit</a></nav>
+  <a class="brand" href="#top">RNR</a>
+  <a class="r" href="https://rnr.dotpe.in/order" target="_blank" rel="noopener" data-cursor="Order">Order</a>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="frame" id="frame"><img src="assets/web/mutton-xl.webp" alt="Donne Mutton Biryani in the RNR tin, close up"></div>
+  <div class="vig"></div>
+  <canvas id="steam" aria-hidden="true"></canvas>
+  <h1><span class="wd">Lift</span> <span class="wd">the</span> <i class="wd">lid.</i></h1>
+  <p class="sub">Donne Biryani from Bengaluru, cooked on dum and sealed the way a family recipe from 1953 asks for.</p>
+  <div class="meta"><span class="cap">Now serving</span><b>Donne Mutton Biryani</b></div>
+</section>
+
+<section class="interlude" id="story">
+  <span class="cap">Since 1953</span>
+  <p data-lines><span class="ln"><span>Some recipes are written down.</span></span><span class="ln"><span>Ours was <em>passed down,</em> from a grandmother's</span></span><span class="ln"><span>kitchen to every tin we seal today.</span></span></p>
+</section>
+
+<section class="ritual" id="ritual">
+  <div class="media">
+    <div class="stackimg" id="stack">
+      <img class="on" src="assets/web/rice.webp" alt="Donne biryani rice">
+      <img src="assets/web/naati-curry.webp" alt="Green masala and spices" loading="lazy">
+      <img src="assets/web/about.webp" alt="Sealed RNR tin" loading="lazy">
+      <img src="assets/web/chicken.webp" alt="Donne chicken biryani served" loading="lazy">
+      <span class="count" id="count">01 / 04</span>
+    </div>
+  </div>
+  <div class="steps">
+    <article class="step on"><span class="n">i. The grain</span><h3>Short<br>&amp; fragrant</h3><p>Donne Biryani starts with short-grain rice that soaks up every drop of masala, unlike long-grain biryanis.</p></article>
+    <article class="step"><span class="n">ii. The masala</span><h3>Green,<br>not red</h3><p>Mint, coriander and green chilli ground fresh with whole spices. This is the taste of Bengaluru.</p></article>
+    <article class="step"><span class="n">iii. The seal</span><h3>Dum</h3><p>The pot is sealed and the heat kept low, so nothing escapes. Patience does the rest.</p></article>
+    <article class="step"><span class="n">iv. The serve</span><h3>Your<br>table</h3><p>It comes in the navy tin, still steaming, with raita and salna on the side.</p></article>
+  </div>
+</section>
+
+<section class="table" id="table">
+  <div class="bgs" id="bgs">
+    <img class="on" src="assets/web/mutton-xl.webp" alt="" loading="lazy">
+    <img src="assets/web/chicken.webp" alt="" loading="lazy">
+    <img src="assets/web/kebab.webp" alt="" loading="lazy">
+    <img src="assets/web/lollipop.webp" alt="" loading="lazy">
+    <img src="assets/web/naati-curry.webp" alt="" loading="lazy">
+    <img src="assets/web/paneer-ghee-roast.webp" alt="" loading="lazy">
+  </div>
+  <div class="inner">
+    <aside><span class="cap">The Table</span><p>Hover over a dish to set the table. Every plate is photographed by RNR.</p></aside>
+    <ol id="dishes">
+      <li class="on"><a href="https://rnr.dotpe.in/order" target="_blank" rel="noopener" data-cursor="Order">Donne Mutton <span class="o">Order →</span></a></li>
+      <li><a href="https://rnr.dotpe.in/order" target="_blank" rel="noopener" data-cursor="Order">Donne Chicken <span class="o">Order →</span></a></li>
+      <li><a href="https://rnr.dotpe.in/order" target="_blank" rel="noopener" data-cursor="Order">Chicken Kebab <span class="o">Order →</span></a></li>
+      <li><a href="https://rnr.dotpe.in/order" target="_blank" rel="noopener" data-cursor="Order">Chicken Lollipop <span class="o">Order →</span></a></li>
+      <li><a href="https://rnr.dotpe.in/order" target="_blank" rel="noopener" data-cursor="Order">Nati Chicken Curry <span class="o">Order →</span></a></li>
+      <li><a href="https://rnr.dotpe.in/order" target="_blank" rel="noopener" data-cursor="Order">Paneer Ghee Roast <span class="o">Order →</span></a></li>
+    </ol>
+  </div>
+</section>
+
+<section class="gallery">
+  <div class="head"><h2>From the <i>kitchen</i></h2><span class="cap">Outlet &amp; ambience photos needed <span class="ph">ASSET</span></span></div>
+  <div class="strip" id="strip">
+    <figure data-cursor="View"><div class="im"><img src="assets/web/egg.webp" alt="Donne egg biryani" loading="lazy"></div><figcaption><span>Egg Donne</span><span>01</span></figcaption></figure>
+    <figure data-cursor="View"><div class="im"><img src="assets/web/guntur.webp" alt="Guntur chicken dry" loading="lazy"></div><figcaption><span>Guntur Chicken</span><span>02</span></figcaption></figure>
+    <figure data-cursor="View"><div class="im"><img src="assets/web/kurma.webp" alt="Mutton kurma" loading="lazy"></div><figcaption><span>Mutton Kurma</span><span>03</span></figcaption></figure>
+    <figure data-cursor="View"><div class="im"><img src="assets/web/veg.webp" alt="Donne veg biryani" loading="lazy"></div><figcaption><span>Veg Donne</span><span>04</span></figcaption></figure>
+    <figure data-cursor="View"><div class="im"><img src="assets/web/mushroom.webp" alt="Mushroom ghee roast" loading="lazy"></div><figcaption><span>Mushroom Ghee Roast</span><span>05</span></figcaption></figure>
+    <figure data-cursor="View"><div class="im"><img src="assets/web/mutton-chops.webp" alt="Mutton chops curry" loading="lazy"></div><figcaption><span>Mutton Chops</span><span>06</span></figcaption></figure>
+  </div>
+</section>
+
+<section class="cta" id="visit">
+  <div>
+    <span class="cap">Koramangala · Every day 11 AM – 11 PM</span>
+    <h2 style="margin-top:22px">Your tin<br>is <i>waiting.</i></h2>
+    <p>No 11, Koramangala 4th B Block, near BDA Complex, Bengaluru 560034</p>
+    <a class="mag" id="mag" href="https://rnr.dotpe.in/order" target="_blank" rel="noopener" data-cursor=" ">Order now</a>
+    <div class="alt"><a href="#">Swiggy</a><a href="#">Zomato</a><a href="tel:+919845231134">+91 98452 31134</a><a href="#">All outlets <span class="ph">NEED LIST</span></a></div>
+  </div>
+</section>
+</main>
+<footer><span>© SRR Foods India Pvt Ltd · RNR, Taste of 1953</span><span><a href="https://instagram.com/rnrbiryani" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/rnrbiryani/" target="_blank" rel="noopener">Facebook</a></span><span>Concept C: Dum</span></footer>
+
+<nav class="switch" aria-label="Concepts"><a href="index.html">← All</a><a href="a-heirloom.html">A Heirloom</a><a href="b-namma.html">B Namma</a><a class="on" href="c-dum.html">C Dum</a></nav>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+(() => {
+  const root = document.documentElement;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const G = window.gsap && window.ScrollTrigger;
+  const intro = document.getElementById('intro');
+
+  // Menu hover / activation (works without GSAP)
+  const items = [...document.querySelectorAll('#dishes li')], bgs = [...document.querySelectorAll('#bgs img')];
+  const setDish = i => { items.forEach((l, k) => l.classList.toggle('on', k === i)); bgs.forEach((b, k) => b.classList.toggle('on', k === i)); };
+  items.forEach((l, i) => { l.addEventListener('mouseenter', () => setDish(i)); l.addEventListener('focusin', () => setDish(i)); });
+
+  if (!G || reduce) { root.classList.remove('anim'); document.querySelectorAll('.stackimg img').forEach(i => i.classList.add('on')); return; }
+  gsap.registerPlugin(ScrollTrigger);
+
+  let lenis;
+  if (window.Lenis) {
+    lenis = new Lenis({ lerp: .075 });
+    lenis.on('scroll', ScrollTrigger.update); gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0);
+    lenis.stop();
+    document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => { const t = document.querySelector(a.getAttribute('href')); if (!t) return; e.preventDefault(); lenis.scrollTo(t, { duration: 2 }); }));
+  }
+
+  // ---------- intro ----------
+  let seen = false; try { seen = sessionStorage.getItem('rnr-intro') === '1'; } catch (e) {}
+  if (/[?&]nointro/.test(location.search)) seen = true;
+  const heroIn = () => {
+    gsap.fromTo('.hero h1 .wd', { yPercent: 60, opacity: 0, filter: 'blur(14px)' }, { yPercent: 0, opacity: 1, filter: 'blur(0px)', duration: 1.6, stagger: .14, ease: 'expo.out' });
+    gsap.fromTo('#frame img', { scale: 1.25 }, { scale: 1, duration: 2.6, ease: 'expo.out' });
+    gsap.from('.hero .sub, .hero .meta, .nav', { opacity: 0, y: 20, duration: 1.2, delay: .5, stagger: .1 });
+    lenis && lenis.start();
+  };
+  let closed = false;
+  const closeIntro = () => {
+    if (closed) return; closed = true;
+    try { sessionStorage.setItem('rnr-intro', '1'); } catch (e) {}
+    itl && itl.kill();
+    gsap.to(intro, { clipPath: 'inset(0 0 100% 0)', duration: 1.2, ease: 'expo.inOut', onComplete: () => intro.remove() });
+    gsap.delayedCall(.45, heroIn);
+  };
+  const words = intro.querySelectorAll('.words span');
+  let itl;
+  if (seen) { intro.remove(); heroIn(); }
+  else {
+    itl = gsap.timeline({ onComplete: closeIntro });
+    itl.from('.intro .mark', { scale: .4, rotate: -90, opacity: 0, duration: 1.2, ease: 'expo.out' })
+       .to('#bar', { width: '100%', duration: 3.6, ease: 'none' }, 0);
+    words.forEach((w, i) => {
+      itl.fromTo(w, { opacity: 0, y: 30, filter: 'blur(8px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: .6, ease: 'power3.out' }, .5 + i * 1.05);
+      if (i < words.length - 1) itl.to(w, { opacity: 0, y: -30, filter: 'blur(8px)', duration: .45, ease: 'power2.in' }, 1.15 + i * 1.05);
+    });
+    itl.to('.intro .mark', { rotate: 60, duration: 3.6, ease: 'none' }, 0);
+    document.getElementById('skip').onclick = closeIntro;
+  }
+
+  // ---------- hero scroll: frame shrinks into a window, title parts ----------
+  gsap.set('#frame', { clipPath: 'inset(0% 0% 0% 0% round 0px)' });
+  const htl = gsap.timeline({ scrollTrigger: { trigger: '.hero', start: 'top top', end: '+=110%', pin: true, scrub: 1 } });
+  htl.to('#frame', { clipPath: 'inset(14% 22% 14% 22% round 2px)', ease: 'none' }, 0)
+     .to('#frame img', { scale: 1.18, ease: 'none' }, 0)
+     .to('.hero h1 .wd:nth-child(1)', { xPercent: -60, ease: 'none' }, 0)
+     .to('.hero h1 .wd:nth-child(3)', { xPercent: 60, ease: 'none' }, 0)
+     .to('.hero .vig', { opacity: 0, ease: 'none' }, 0)
+     .to('.hero h1, .hero .sub, .hero .meta', { opacity: 0, ease: 'none' }, .55);
+
+  // ---------- steam particles ----------
+  const cv = document.getElementById('steam'), cx = cv.getContext('2d');
+  let W, H, parts = [], running = true;
+  const size = () => { W = cv.width = cv.offsetWidth; H = cv.height = cv.offsetHeight; };
+  size(); addEventListener('resize', size);
+  for (let i = 0; i < 26; i++) parts.push({ x: Math.random(), y: Math.random(), r: 60 + Math.random() * 140, v: .00045 + Math.random() * .0008, d: Math.random() * 6.28 });
+  const draw = () => {
+    if (!running) return;
+    cx.clearRect(0, 0, W, H);
+    parts.forEach(p => {
+      p.y -= p.v; p.d += .004; if (p.y < -.2) { p.y = 1.2; p.x = Math.random(); }
+      const x = (p.x + Math.sin(p.d) * .03) * W, y = p.y * H, a = Math.max(0, Math.min(1, (1.1 - p.y))) * .06;
+      const g = cx.createRadialGradient(x, y, 0, x, y, p.r); g.addColorStop(0, `rgba(255,240,220,${a})`); g.addColorStop(1, 'rgba(255,240,220,0)');
+      cx.fillStyle = g; cx.beginPath(); cx.arc(x, y, p.r, 0, 6.28); cx.fill();
+    });
+    requestAnimationFrame(draw);
+  };
+  draw();
+  ScrollTrigger.create({ trigger: '.hero', start: 'top top', end: 'bottom+=110% top', onToggle: s => { running = s.isActive || s.progress === 0; if (running) draw(); } });
+
+  // ---------- interlude ----------
+  gsap.from('[data-lines] .ln>span', { yPercent: 105, duration: 1.4, stagger: .12, ease: 'expo.out', scrollTrigger: { trigger: '.interlude', start: 'top 70%' } });
+
+  // ---------- ritual ----------
+  const imgs = [...document.querySelectorAll('#stack img')], count = document.getElementById('count');
+  let cur = 0;
+  const show = i => {
+    if (i === cur) return;
+    const up = i > cur;
+    imgs.forEach((im, k) => { if (k !== i && k !== cur) gsap.set(im, { zIndex: 0 }); });
+    gsap.set(imgs[i], { zIndex: 1, clipPath: up ? 'inset(100% 0% 0% 0%)' : 'inset(0% 0% 100% 0%)' });
+    gsap.set(imgs[cur], { zIndex: 0 });
+    gsap.to(imgs[i], { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.1, ease: 'expo.inOut' });
+    gsap.fromTo(imgs[i], { scale: 1.2 }, { scale: 1, duration: 1.6, ease: 'expo.out' });
+    cur = i; count.textContent = String(i + 1).padStart(2, '0') + ' / 04';
+  };
+  gsap.set(imgs.slice(1), { clipPath: 'inset(100% 0% 0% 0%)' }); imgs.forEach(i => i.classList.remove('on')); gsap.set(imgs[0], { clipPath: 'inset(0% 0% 0% 0%)', zIndex: 1 });
+  document.querySelectorAll('.step').forEach((s, i) => ScrollTrigger.create({ trigger: s, start: 'top 60%', end: 'bottom 60%', onToggle: e => { if (e.isActive) { document.querySelectorAll('.step').forEach(x => x.classList.toggle('on', x === s)); show(i); } } }));
+
+  // ---------- table: on touch screens, activate by scroll ----------
+  if (!matchMedia('(hover:hover)').matches) items.forEach((l, i) => ScrollTrigger.create({ trigger: l, start: 'top 55%', end: 'bottom 55%', onToggle: e => e.isActive && setDish(i) }));
+  gsap.from('#dishes li', { y: 60, opacity: 0, stagger: .07, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: '#table', start: 'top 65%' } });
+
+  // ---------- gallery: horizontal drift + velocity skew ----------
+  const strip = document.getElementById('strip');
+  gsap.to(strip, { x: () => -(strip.scrollWidth - innerWidth * .75), ease: 'none', scrollTrigger: { trigger: '.gallery', start: 'top bottom', end: 'bottom top', scrub: 1, invalidateOnRefresh: true } });
+  gsap.utils.toArray('.strip img').forEach(im => gsap.to(im, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.gallery', start: 'top bottom', end: 'bottom top', scrub: true } }));
+  const skewTo = gsap.quickTo('.strip figure', 'skewX', { duration: .5, ease: 'power3' });
+  ScrollTrigger.create({ trigger: '.gallery', onUpdate: s => skewTo(gsap.utils.clamp(-8, 8, s.getVelocity() / -250)) });
+
+  // ---------- CTA ----------
+  gsap.from('.cta h2', { yPercent: 30, opacity: 0, duration: 1.6, ease: 'expo.out', scrollTrigger: { trigger: '.cta', start: 'top 65%' } });
+  gsap.from('#mag', { scale: 0, duration: 1.2, ease: 'elastic.out(1,.5)', scrollTrigger: { trigger: '#mag', start: 'top 90%' } });
+
+  // ---------- cursor + magnetic button ----------
+  if (matchMedia('(hover:hover)').matches) {
+    const c = document.getElementById('cursor');
+    const xTo = gsap.quickTo(c, 'x', { duration: .25, ease: 'power3' }), yTo = gsap.quickTo(c, 'y', { duration: .25, ease: 'power3' });
+    addEventListener('mousemove', e => { xTo(e.clientX); yTo(e.clientY); });
+    document.querySelectorAll('[data-cursor]').forEach(el => {
+      el.addEventListener('mouseenter', () => { c.classList.add('big'); c.textContent = el.dataset.cursor; });
+      el.addEventListener('mouseleave', () => { c.classList.remove('big'); c.textContent = ''; });
+    });
+    const mag = document.getElementById('mag');
+    mag.addEventListener('mousemove', e => { const r = mag.getBoundingClientRect(); gsap.to(mag, { x: (e.clientX - r.left - r.width / 2) * .35, y: (e.clientY - r.top - r.height / 2) * .35, duration: .5, ease: 'power3' }); });
+    mag.addEventListener('mouseleave', () => gsap.to(mag, { x: 0, y: 0, duration: .9, ease: 'elastic.out(1,.4)' }));
+  }
+  addEventListener('load', () => ScrollTrigger.refresh());
+})();
+</script>
+</body>
+</html>
