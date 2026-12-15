@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+---
+<Base title="Page not found">
+  <PageHero eyebrow="Error 404" lines={['This tin', 'is <i>empty.</i>']} lede="The page you were looking for doesn't exist, but the biryani does.">
+    <div class="row reveal">
+      <a class="btn" href="/">Back home <span class="arr" aria-hidden="true">→</span></a>
+      <a class="btn ghost" href="/menu/">See the menu</a>
+    </div>
+  </PageHero>
+  <div style="height:20vh"></div>
+</Base>
+
+<style>
+  .row { display: flex; gap: 12px; margin-top: 30px; flex-wrap: wrap; }
+</style>

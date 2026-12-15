@@ -1,0 +1,29 @@
+---
+import { reviews } from '../data/site';
+// Renders only once real reviews are added to src/data/site.ts
+---
+{reviews.length > 0 && (
+  <section class="section reviews">
+    <div class="sec-head">
+      <h2 class="display h-lg" data-lines><span class="ln"><span>Said at <i>the table</i></span></span></h2>
+    </div>
+    <div class="grid" data-stagger>
+      {reviews.map((r) => (
+        <figure>
+          <div class="stars" aria-label={`${r.rating} out of 5`}>{'★'.repeat(r.rating)}</div>
+          <blockquote>"{r.quote}"</blockquote>
+          <figcaption><b>{r.name}</b> · {r.source}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+)}
+
+<style>
+  .reviews { background: var(--paper); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+  figure { border-top: 1px solid rgba(10, 29, 60, .25); padding-top: 24px; }
+  .stars { color: var(--gold); letter-spacing: 4px; }
+  blockquote { font-family: var(--serif); font-size: 26px; line-height: 1.2; font-weight: 350; margin: 14px 0 18px; }
+  figcaption { font-size: 14px; color: var(--ink-soft); }
+</style>

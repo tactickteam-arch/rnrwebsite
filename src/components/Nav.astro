@@ -1,0 +1,64 @@
+---
+import { Image } from 'astro:assets';
+import emblem from '../assets/img/emblem-mark.png';
+import { site } from '../data/site';
+
+const links = [
+  { href: '/menu/', label: 'Menu' },
+  { href: '/story/', label: 'Our Story' },
+  { href: '/visit/', label: 'Visit' },
+  { href: '/press/', label: 'Press' },
+];
+const path = Astro.url.pathname;
+const isCurrent = (href: string) => path === href || path === href.slice(0, -1);
+---
+<header class="nav" data-nav>
+  <a href="/" class="brand" aria-label="RNR Biryani, home">
+    <Image src={emblem} alt="" width={68} height={68} loading="eager" />
+    <span><b>RNR</b><small>TASTE OF 1953</small></span>
+  </a>
+  <nav aria-label="Primary">
+    <ul>
+      {links.map((l) => <li><a class="link-u" href={l.href} aria-current={isCurrent(l.href) ? 'page' : undefined}>{l.label}</a></li>)}
+    </ul>
+  </nav>
+  <a class="btn nav-order" href={site.order.direct} target="_blank" rel="noopener">Order now <span class="arr" aria-hidden="true">→</span></a>
+  <button class="menu-btn" data-menu-open aria-expanded="false" aria-controls="site-menu">Menu</button>
+</header>
+
+<div class="overlay" id="site-menu" data-overlay aria-hidden="true" inert>
+  <button class="close" data-menu-close>Close <span aria-hidden="true">✕</span></button>
+  <nav aria-label="Mobile">
+    <a class="big" href="/">Home</a>
+    {links.map((l) => <a class="big" href={l.href} aria-current={isCurrent(l.href) ? 'page' : undefined}>{l.label}</a>)}
+  </nav>
+  <div class="ov-foot">
+    <a class="btn gold" href={site.order.direct} target="_blank" rel="noopener">Order now →</a>
+    <p>{site.hours}<br /><a href={site.phoneHref}>{site.phone}</a></p>
+  </div>
+</div>
+
+<style>
+  .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 50; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 18px var(--gutter); transition: background .4s, padding .4s, box-shadow .4s; }
+  .nav:global(.scrolled) { background: rgba(243, 235, 221, .86); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); padding-block: 12px; box-shadow: 0 1px 0 rgba(10, 29, 60, .08); }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand img { width: 34px; height: auto; transition: transform .8s var(--ease-out); }
+  .brand:hover img { transform: rotate(60deg); }
+  .brand b { font-family: var(--serif); font-size: 22px; font-weight: 600; letter-spacing: .04em; display: block; line-height: 1.1; }
+  .brand small { display: block; font-size: 9.5px; letter-spacing: .24em; font-weight: 600; }
+  ul { display: flex; gap: 34px; list-style: none; }
+  ul a { font-size: 14px; font-weight: 500; }
+  .menu-btn { display: none; font: 600 13px var(--sans); letter-spacing: .2em; text-transform: uppercase; padding: 8px 0; }
+
+  .overlay { position: fixed; inset: 0; z-index: 60; background: var(--ink); color: var(--paper); display: flex; flex-direction: column; justify-content: center; gap: 40px; padding: 90px var(--gutter) 40px; clip-path: inset(0 0 100% 0); transition: clip-path .7s var(--ease-io); }
+  .overlay:global(.open) { clip-path: inset(0); }
+  .overlay .big { font-family: var(--serif); font-size: clamp(44px, 12vw, 80px); line-height: 1.08; font-weight: 350; display: block; }
+  .overlay .big[aria-current="page"] { color: var(--gold); font-style: italic; }
+  .close { position: absolute; top: 22px; right: var(--gutter); color: var(--paper); font: 600 13px var(--sans); letter-spacing: .2em; text-transform: uppercase; }
+  .ov-foot { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; font-size: 14px; color: #b9c1d3; }
+
+  @media (max-width: 900px) {
+    nav[aria-label="Primary"], .nav-order { display: none; }
+    .menu-btn { display: block; }
+  }
+</style>

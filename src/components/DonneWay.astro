@@ -1,0 +1,45 @@
+---
+import { Image } from 'astro:assets';
+import rice from '../assets/img/donne-biryani-ricee.jpg';
+import curry from '../assets/img/naati-chicken-curry.jpg';
+import tin from '../assets/img/about.jpg';
+
+const pillars = [
+  { n: 'i.', title: 'The grain', text: 'Donne Biryani uses short-grain rice that soaks up every drop of masala. It is lighter and more fragrant than long-grain biryani.', img: rice, alt: 'Donne biryani rice in the RNR tin' },
+  { n: 'ii.', title: 'The masala', text: 'A green masala of mint, coriander and green chilli, ground with whole spices. This is what makes a Donne taste of Bengaluru.', img: curry, alt: 'Spices and a slow-cooked curry' },
+  { n: 'iii.', title: 'The seal', text: 'It is cooked low and slow, then packed hot and sealed in our navy tin, so it arrives the way it left the pot.', img: tin, alt: 'A sealed RNR biryani tin' },
+];
+---
+<section class="section way">
+  <div class="sec-head">
+    <h2 class="display h-lg" data-lines><span class="ln"><span>What makes</span></span><span class="ln"><span>a <i>Donne</i></span></span></h2>
+    <p class="reveal">Bengaluru has its own biryani. It isn't Hyderabadi or Lucknowi. It's the Donne, and this is how we make ours.</p>
+  </div>
+  <div class="grid">
+    {pillars.map((p, i) => (
+      <article class="pillar" style={`--d:${i}`}>
+        <div class="arch lined frame"><Image src={p.img} alt={p.alt} widths={[400, 700]} sizes="(max-width: 900px) 90vw, 30vw" data-parallax="14" /></div>
+        <span class="n">{p.n}</span>
+        <h3 class="display h-md">{p.title}</h3>
+        <p class="muted">{p.text}</p>
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  .way { background: var(--paper); }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(24px, 4vw, 64px); }
+  .pillar:nth-child(2) { margin-top: 90px; }
+  .pillar:nth-child(3) { margin-top: 180px; }
+  .frame { aspect-ratio: 4 / 5; margin-bottom: 28px; }
+  .frame img { height: 120%; margin-top: -10%; }
+  .n { font-family: var(--serif); font-style: italic; color: var(--clay); font-size: 20px; }
+  h3 { margin: 8px 0 14px; }
+  p { max-width: 360px; }
+  @media (max-width: 900px) {
+    .grid { grid-template-columns: 1fr; gap: 64px; }
+    .pillar:nth-child(n) { margin-top: 0; }
+    .frame { max-width: 420px; }
+  }
+</style>

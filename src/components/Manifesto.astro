@@ -1,0 +1,22 @@
+---
+import { Image } from 'astro:assets';
+import emblem from '../assets/img/emblem-mark.png';
+interface Props { eyebrow?: string; sign?: string; id?: string }
+const { eyebrow = 'Our story', sign = 'The RNR family', id } = Astro.props;
+---
+<section class="manifesto" id={id}>
+  <Image class="bg-mark" src={emblem} alt="" width={560} data-spin-scroll />
+  <p class="eyebrow">{eyebrow}</p>
+  <p class="big" data-words><slot /></p>
+  <p class="sign">{sign}</p>
+</section>
+
+<style>
+  .manifesto { background: var(--ink); color: var(--paper); padding: clamp(90px, 14vw, 190px) var(--gutter); position: relative; overflow: hidden; }
+  .eyebrow { color: var(--gold); margin-bottom: 36px; }
+  .big { font-family: var(--serif); font-weight: 300; font-size: clamp(30px, 4.4vw, 68px); line-height: 1.12; max-width: 1180px; letter-spacing: -.01em; position: relative; }
+  .big :global(i) { color: var(--gold-soft); }
+  .bg-mark { position: absolute; right: -120px; top: 15%; width: 560px; opacity: .06; pointer-events: none; }
+  .sign { margin-top: 48px; display: flex; align-items: center; gap: 16px; color: var(--gold-soft); font-family: var(--serif); font-style: italic; font-size: 20px; }
+  .sign::before { content: ""; width: 48px; height: 1px; background: currentColor; }
+</style>

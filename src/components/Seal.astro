@@ -1,0 +1,24 @@
+---
+import { Image } from 'astro:assets';
+import emblem from '../assets/img/emblem-mark.png';
+interface Props { class?: string }
+const { class: cls = '' } = Astro.props;
+const id = 'seal-' + Math.random().toString(36).slice(2, 8);
+---
+<div class={`seal ${cls}`} data-seal aria-hidden="true">
+  <div class="disc"></div>
+  <svg viewBox="0 0 200 200">
+    <defs><path id={id} d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0" /></defs>
+    <text font-family="Hanken Grotesk, sans-serif" font-size="15.5" font-weight="600" letter-spacing="5.2" fill="#E4C77A"><textPath href={`#${id}`}>TASTE OF 1953 · NAMMA DONNE BIRYANI ·</textPath></text>
+  </svg>
+  <Image src={emblem} alt="" width={150} height={150} />
+</div>
+
+<style>
+  .seal { position: absolute; width: 150px; height: 150px; z-index: 2; }
+  .disc { position: absolute; inset: 0; border-radius: 50%; background: var(--ink); }
+  svg { position: absolute; inset: 0; width: 100%; height: 100%; animation: spin 26s linear infinite; }
+  img { position: absolute; inset: 25%; width: 50%; height: auto; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @media (max-width: 900px) { .seal { width: 110px; height: 110px; } }
+</style>

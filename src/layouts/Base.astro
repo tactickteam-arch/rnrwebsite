@@ -1,0 +1,83 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import { getImage } from 'astro:assets';
+import '@fontsource-variable/fraunces';
+import '@fontsource-variable/fraunces/wght-italic.css';
+import '@fontsource/hanken-grotesk/400.css';
+import '@fontsource/hanken-grotesk/500.css';
+import '@fontsource/hanken-grotesk/600.css';
+import '../styles/global.css';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import OrderBar from '../components/OrderBar.astro';
+import { site } from '../data/site';
+import ogSrc from '../assets/img/donne-mutton-biryani-scaled.jpg';
+import emblem from '../assets/img/emblem-mark.png';
+
+interface Props { title?: string; description?: string; schema?: boolean }
+const { title, description = site.description, schema = false } = Astro.props;
+const fullTitle = title ? `${title} · RNR Biryani` : 'RNR Biryani · Namma Donne Biryani, Taste of 1953';
+const canonical = new URL(Astro.url.pathname, site.url).href;
+const og = await getImage({ src: ogSrc, width: 1200, height: 630, format: 'jpg', fit: 'cover' });
+const fav = await getImage({ src: emblem, width: 64, format: 'png' });
+const touch = await getImage({ src: emblem, width: 180, format: 'png' });
+
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'Restaurant',
+  name: site.name,
+  slogan: site.tagline,
+  url: site.url,
+  image: new URL(og.src, site.url).href,
+  servesCuisine: ['Indian', 'Biryani', 'Donne Biryani', 'South Indian'],
+  telephone: site.phone,
+  email: site.email,
+  priceRange: '₹₹',
+  acceptsReservations: false,
+  hasMenu: new URL('/menu/', site.url).href,
+  address: { '@type': 'PostalAddress', streetAddress: 'No 11, Koramangala 4th B Block, Near BDA Complex', addressLocality: 'Bengaluru', addressRegion: 'Karnataka', postalCode: '560034', addressCountry: 'IN' },
+  openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], opens: '11:00', closes: '23:00' }],
+  sameAs: [site.social.instagram, site.social.facebook],
+  potentialAction: { '@type': 'OrderAction', target: site.order.direct },
+};
+---
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <meta name="theme-color" content="#0A1D3C" />
+  <link rel="icon" type="image/png" href={fav.src} />
+  <link rel="apple-touch-icon" href={touch.src} />
+  <link rel="sitemap" href="/sitemap-index.xml" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="RNR Biryani" />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={new URL(og.src, site.url).href} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script is:inline>
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('anim');
+  </script>
+  {schema && <script type="application/ld+json" set:html={JSON.stringify(ld)} />}
+  <ClientRouter fallback="swap" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <Nav />
+  <main id="main">
+    <slot />
+  </main>
+  <Footer />
+  <OrderBar />
+  <script>
+    import '../scripts/motion.ts';
+  </script>
+</body>
+</html>

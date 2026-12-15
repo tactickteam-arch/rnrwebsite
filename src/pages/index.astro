@@ -1,0 +1,79 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Seal from '../components/Seal.astro';
+import PressMarquee from '../components/PressMarquee.astro';
+import Manifesto from '../components/Manifesto.astro';
+import Signatures from '../components/Signatures.astro';
+import DonneWay from '../components/DonneWay.astro';
+import Chapters from '../components/Chapters.astro';
+import Reviews from '../components/Reviews.astro';
+import VisitBlock from '../components/VisitBlock.astro';
+import { site } from '../data/site';
+import hero from '../assets/img/donne-mutton-biryani-scaled.jpg';
+---
+<Base schema>
+  <section class="hero" data-hero-section>
+    <div class="copy" data-drift="-14">
+      <p class="eyebrow rule reveal">Namma Donne Biryani · Bengaluru</p>
+      <h1 class="display h-xl" data-lines>
+        <span class="ln"><span>A recipe</span></span>
+        <span class="ln"><span>kept <i>since</i></span></span>
+        <span class="ln"><span class="year">1953.</span></span>
+      </h1>
+      <p class="lede reveal">A grandmother's Donne Biryani, cooked the slow way with fragrant short-grain rice and a green masala, and still made by hand every day in Bengaluru.</p>
+      <div class="ctas reveal">
+        <a class="btn" href={site.order.direct} target="_blank" rel="noopener">Order your Donne <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn ghost" href="/menu/">Explore the menu</a>
+      </div>
+    </div>
+    <div class="art">
+      <Seal class="hero-seal" />
+      <div class="arch lined frame" data-arch-reveal>
+        <Image src={hero} alt="Donne Mutton Biryani served in RNR's navy tin with raita and salna" widths={[480, 760, 1100, 1500]} sizes="(max-width: 900px) 92vw, 34vw" loading="eager" fetchpriority="high" data-parallax="12" />
+      </div>
+      <p class="caption reveal"><i>Fig. 01 · Donne Mutton Biryani</i><span>Served in the RNR tin</span></p>
+    </div>
+    <div class="foot">
+      <span class="cue"><span></span>Scroll</span>
+      <span>Open daily · 11 AM – 11 PM</span>
+    </div>
+  </section>
+
+  <PressMarquee />
+
+  <Manifesto id="story">
+    It began in 1953 with a grandmother's recipe, made for the family's biggest gatherings. We still cook it <i>her way:</i> whole spices, a slow fire and a little patience. Now we share it with all of Bengaluru.
+  </Manifesto>
+
+  <Signatures />
+  <DonneWay />
+  <Chapters />
+  <Reviews />
+  <VisitBlock />
+</Base>
+
+<style>
+  .hero { min-height: 100svh; display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(24px, 4vw, 64px); align-items: center; padding: 120px var(--gutter) 70px; position: relative; }
+  .hero .year { font-weight: 600; letter-spacing: -.04em; }
+  .eyebrow { margin-bottom: 26px; }
+  .lede { margin-top: 28px; max-width: 440px; }
+  .ctas { display: flex; gap: 12px; margin-top: 32px; flex-wrap: wrap; }
+  .art { position: relative; justify-self: center; width: min(100%, 460px); }
+  .frame { aspect-ratio: 4 / 5.4; }
+  .frame img { position: absolute; inset: -8% 0; height: 116%; object-position: 40% 50%; }
+  .art :global(.hero-seal) { left: -62px; bottom: 90px; }
+  .caption { margin-top: 14px; font-size: 13px; display: flex; justify-content: space-between; color: #4a5670; }
+  .caption i { font-family: var(--serif); }
+  .foot { position: absolute; left: var(--gutter); right: var(--gutter); bottom: 22px; display: flex; justify-content: space-between; font-size: 13px; color: #4a5670; }
+  .cue { display: flex; align-items: center; gap: 10px; }
+  .cue span { width: 1px; height: 34px; background: rgba(10, 29, 60, .25); position: relative; overflow: hidden; }
+  .cue span::after { content: ""; position: absolute; left: 0; top: -100%; width: 1px; height: 100%; background: var(--ink); animation: drip 2s var(--ease-io) infinite; }
+  @keyframes drip { to { top: 100%; } }
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: minmax(0, 1fr); padding-top: 110px; gap: 56px; }
+    .art { width: min(100%, 380px); }
+    .art :global(.hero-seal) { left: -14px; top: -40px; bottom: auto; }
+    .foot { position: static; }
+  }
+</style>

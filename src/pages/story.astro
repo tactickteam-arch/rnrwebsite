@@ -1,0 +1,68 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Manifesto from '../components/Manifesto.astro';
+import DonneWay from '../components/DonneWay.astro';
+import Chapters from '../components/Chapters.astro';
+import { press, site } from '../data/site';
+import about from '../assets/img/about.jpg';
+import rice from '../assets/img/donne-biryani-ricee.jpg';
+const quotes = press.slice(0, 4);
+---
+<Base title="Our Story" description="RNR Biryani began with a grandmother's Donne Biryani recipe in 1953. Seventy years on, we still cook it her way, for all of Bengaluru.">
+  <PageHero eyebrow="Our story · Since 1953" lines={['A recipe', 'passed <i>down,</i>', 'not written down.']} lede="RNR is a family recipe that grew into a Bengaluru favourite, and we've kept it faithful to the original at every step." image={about} alt="RNR Donne Biryani in its tin" />
+
+  <Manifesto eyebrow="Where it began" sign="The RNR family">
+    In 1953, in a family kitchen, a grandmother made a Donne Biryani that became the centrepiece of every <i>gathering.</i> Her grandchildren grew up on it, and decided Bengaluru deserved to taste it too.
+  </Manifesto>
+
+  <section class="section split">
+    <div class="arch lined img"><Image src={rice} alt="Freshly made Donne biryani" widths={[500, 900]} sizes="(max-width: 900px) 90vw, 40vw" data-parallax="14" /></div>
+    <div class="txt">
+      <p class="eyebrow rule reveal">A modern makeover</p>
+      <h2 class="display h-md" data-lines><span class="ln"><span>Same recipe.</span></span><span class="ln"><span><i>New table.</i></span></span></h2>
+      <p class="muted reveal">Today RNR brings the Donne to homes across Bengaluru, with authenticity, experience and convenience at the centre of everything we do. The masala is ground fresh, the rice is cooked slowly, and every order is sealed hot in our navy tin.</p>
+      <p class="muted reveal">Some things changed: the kitchen, the packaging, the way you order. The taste didn't.</p>
+      <div class="reveal" style="margin-top:28px"><a class="btn" href={site.order.direct} target="_blank" rel="noopener">Taste it yourself <span class="arr" aria-hidden="true">→</span></a></div>
+    </div>
+  </section>
+
+  <Chapters />
+  <DonneWay />
+
+  <section class="section said">
+    <div class="sec-head">
+      <h2 class="display h-lg" data-lines><span class="ln"><span>As told by <i>the press</i></span></span></h2>
+      <a class="btn ghost reveal" href="/press/">All coverage <span class="arr" aria-hidden="true">→</span></a>
+    </div>
+    <ul class="quotes" data-stagger>
+      {quotes.map((q) => (
+        <li><a href={q.url} target="_blank" rel="noopener"><span class="eyebrow">{q.outlet}</span><span class="t">{q.title}</span><span class="go" aria-hidden="true">↗</span></a></li>
+      ))}
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .split { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(32px, 6vw, 100px); align-items: center; }
+  .img { aspect-ratio: 4 / 5; max-width: 520px; }
+  .img img { height: 116%; margin-top: -8%; }
+  .txt p.muted { max-width: 520px; margin-top: 18px; }
+  .txt h2 { margin: 18px 0 8px; }
+  .quotes { list-style: none; display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid rgba(10, 29, 60, .2); }
+  .quotes li { border-bottom: 1px solid rgba(10, 29, 60, .2); }
+  .quotes li:nth-child(odd) { border-right: 1px solid rgba(10, 29, 60, .2); }
+  .quotes a { display: grid; grid-template-columns: 1fr auto; gap: 10px 20px; padding: 32px 28px; transition: background .4s; height: 100%; }
+  .quotes a:hover { background: var(--paper-2); }
+  .quotes .eyebrow { color: var(--clay); grid-column: 1; }
+  .quotes .t { font-family: var(--serif); font-size: clamp(22px, 2.2vw, 32px); line-height: 1.15; grid-column: 1; }
+  .quotes .go { grid-column: 2; grid-row: 1 / span 2; align-self: center; font-size: 22px; transition: transform .4s var(--ease-out); }
+  .quotes a:hover .go { transform: translate(4px, -4px); }
+  @media (max-width: 900px) {
+    .split { grid-template-columns: 1fr; }
+    .quotes { grid-template-columns: 1fr; }
+    .quotes li:nth-child(odd) { border-right: 0; }
+    .quotes a { padding: 26px 0; }
+  }
+</style>

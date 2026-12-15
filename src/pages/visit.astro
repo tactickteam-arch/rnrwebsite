@@ -1,0 +1,88 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { outlets, site } from '../data/site';
+const mapSrc = (q: string) => `https://www.google.com/maps?q=${encodeURIComponent(q)}&output=embed`;
+const mapLink = (q: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+const channels = [
+  { label: 'Order online', value: 'rnr.dotpe.in', href: site.order.direct, ext: true },
+  { label: 'Call us', value: site.phone, href: site.phoneHref },
+  { label: 'Write to us', value: site.email, href: `mailto:${site.email}` },
+  { label: 'Instagram', value: '@rnrbiryani', href: site.social.instagram, ext: true },
+];
+---
+<Base title="Visit & Contact" description="Find RNR Biryani in Bengaluru. Koramangala outlet address, opening hours (11 AM – 11 PM daily), phone and online ordering.">
+  <PageHero eyebrow="Visit & contact" lines={['Come <i>hungry.</i>', 'Leave family.']} lede={`Open every day from 11 AM to 11 PM. Visit us, call us, or have your Donne delivered hot in the navy tin.`} />
+
+  <section class="section outlets">
+    <ul class="list">
+      {outlets.map((o, i) => (
+        <li class="outlet">
+          <div class="info reveal">
+            <span class="no">{String(i + 1).padStart(2, '0')}</span>
+            <h2 class="display h-md">{o.name}</h2>
+            <p class="addr">{o.address} {!o.confirmed && <span class="ph">To confirm</span>}</p>
+            <dl>
+              <dt>Hours</dt><dd>{o.hours}</dd>
+              {o.phone && <><dt>Phone</dt><dd><a class="link-u" href={`tel:${o.phone.replace(/\s/g, '')}`}>{o.phone}</a></dd></>}
+            </dl>
+            <div class="row">
+              <a class="btn" href={mapLink(o.mapsQuery)} target="_blank" rel="noopener">Get directions <span class="arr" aria-hidden="true">↗</span></a>
+              <a class="btn ghost" href={site.order.direct} target="_blank" rel="noopener">Order from here</a>
+            </div>
+          </div>
+          {o.confirmed ? (
+            <div class="map reveal">
+              <iframe title={`Map of ${o.name}`} src={mapSrc(o.mapsQuery)} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+          ) : (
+            <div class="map soon reveal"><p class="display">Details<br /><i>coming soon</i></p></div>
+          )}
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="contact">
+    <div class="sec-head">
+      <h2 class="display h-lg" data-lines><span class="ln"><span>Talk to <i>us</i></span></span></h2>
+      <p class="reveal">Feedback, bulk orders, events or a question about your order: we read everything.</p>
+    </div>
+    <ul class="channels" data-stagger>
+      {channels.map((c) => (
+        <li><a href={c.href} target={c.ext ? '_blank' : undefined} rel={c.ext ? 'noopener' : undefined}><span class="eyebrow">{c.label}</span><span class="v">{c.value}</span><span class="go" aria-hidden="true">→</span></a></li>
+      ))}
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .list { list-style: none; display: grid; gap: clamp(60px, 8vw, 110px); }
+  .outlet { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(28px, 5vw, 80px); align-items: center; }
+  .no { font-family: var(--serif); font-style: italic; color: var(--clay); font-size: 20px; }
+  h2 { margin: 6px 0 16px; }
+  .addr { font-size: 18px; max-width: 420px; }
+  dl { display: grid; grid-template-columns: auto 1fr; gap: 8px 22px; margin: 22px 0 28px; }
+  dt { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; font-weight: 600; color: var(--clay); padding-top: 4px; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .map { aspect-ratio: 4 / 3; border-radius: 200px 200px 6px 6px; overflow: hidden; background: var(--paper-2); }
+  .map iframe { width: 100%; height: 100%; border: 0; filter: grayscale(.3) sepia(.15); }
+  .soon { display: grid; place-items: center; text-align: center; }
+  .soon p { font-size: clamp(32px, 3.4vw, 48px); color: var(--ink-soft); }
+  .soon p :global(i) { color: var(--clay); }
+  .contact { background: var(--ink); color: var(--paper); padding: clamp(90px, 12vw, 160px) var(--gutter); }
+  .contact .sec-head p { color: #b9c1d3; }
+  .contact h2 :global(i) { color: var(--gold-soft); }
+  .channels { list-style: none; border-top: 1px solid rgba(228, 199, 122, .25); }
+  .channels a { display: grid; grid-template-columns: 200px 1fr auto; align-items: center; gap: 20px; padding: 28px 0; border-bottom: 1px solid rgba(228, 199, 122, .25); transition: padding .5s var(--ease-out), color .3s; }
+  .channels a:hover { padding-left: 16px; color: var(--gold-soft); }
+  .channels .eyebrow { color: var(--gold); }
+  .channels .v { font-family: var(--serif); font-size: clamp(24px, 3vw, 44px); font-weight: 350; overflow-wrap: anywhere; }
+  .channels .go { font-size: 24px; }
+  @media (max-width: 900px) {
+    .outlet { grid-template-columns: 1fr; }
+    .map { aspect-ratio: 1; border-radius: 160px 160px 6px 6px; }
+    .channels a { grid-template-columns: 1fr auto; gap: 6px 12px; }
+    .channels .eyebrow { grid-column: 1 / -1; }
+  }
+</style>

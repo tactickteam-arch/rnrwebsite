@@ -1,0 +1,36 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+interface Props { eyebrow: string; lines: string[]; lede?: string; image?: ImageMetadata; alt?: string }
+const { eyebrow, lines, lede, image, alt = '' } = Astro.props;
+---
+<section class={`phero ${image ? 'has-img' : ''}`} data-hero-section>
+  <div class="copy">
+    <p class="eyebrow rule reveal">{eyebrow}</p>
+    <h1 class="display h-xl" data-lines>
+      {lines.map((l) => <span class="ln"><span set:html={l} /></span>)}
+    </h1>
+    {lede && <p class="lede reveal">{lede}</p>}
+    <slot />
+  </div>
+  {image && (
+    <div class="arch lined pimg" data-arch-reveal>
+      <Image src={image} alt={alt} widths={[500, 900]} sizes="(max-width: 900px) 80vw, 32vw" loading="eager" data-parallax="10" />
+    </div>
+  )}
+</section>
+
+<style>
+  .phero { padding: 150px var(--gutter) 70px; display: grid; grid-template-columns: 1fr; gap: 48px; align-items: end; border-bottom: 1px solid rgba(10, 29, 60, .14); }
+  .phero.has-img { grid-template-columns: 1.4fr .6fr; }
+  .eyebrow { margin-bottom: 26px; }
+  h1 { font-size: clamp(52px, 8vw, 128px); }
+  .lede { margin-top: 26px; }
+  .pimg { aspect-ratio: 4 / 5; max-width: 360px; width: 100%; justify-self: end; }
+  .pimg img { height: 115%; margin-top: -7%; }
+  @media (max-width: 900px) {
+    .phero { padding-top: 120px; }
+    .phero.has-img { grid-template-columns: 1fr; }
+    .pimg { justify-self: start; max-width: 260px; }
+  }
+</style>

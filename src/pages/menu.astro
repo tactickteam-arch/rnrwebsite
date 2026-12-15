@@ -1,0 +1,92 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { categories, dishes } from '../data/menu';
+import { site } from '../data/site';
+import kebab from '../assets/img/donne-chicken-kebab-biryani.jpg';
+---
+<Base title="Menu" description="The RNR Biryani menu: Donne Mutton, Chicken, Kebab, Lollipop, Egg and Veg Biryani, plus starters and Naati-style curries. Order online in Bengaluru.">
+  <PageHero eyebrow="The menu" lines={['Everything,', '<i>slow-cooked.</i>']} lede="Donne Biryanis, starters to share and Naati-style curries. Prices and today's availability are on our order page." image={kebab} alt="Donne Chicken Kebab Biryani">
+    <div class="hero-ctas reveal">
+      <a class="btn" href={site.order.direct} target="_blank" rel="noopener">Order online <span class="arr" aria-hidden="true">→</span></a>
+    </div>
+  </PageHero>
+
+  <nav class="tabs" aria-label="Menu categories">
+    <div class="tabs-in">
+      {categories.map((c, i) => <a href={`#${c.id}`} data-menu-tab={c.id} aria-current={i === 0 ? 'true' : 'false'}>{c.label}</a>)}
+    </div>
+    <button class="vegbtn" data-veg-toggle aria-pressed="false"><i class="vg veg" aria-hidden="true"></i> Veg only</button>
+  </nav>
+
+  {categories.map((c) => (
+    <section class="cat" id={c.id} data-menu-section>
+      <header class="cat-head">
+        <h2 class="display h-lg" data-lines><span class="ln"><span set:html={c.label.replace('Donne ', '<i>Donne</i> ')} /></span></h2>
+        <p class="muted reveal">{c.blurb}</p>
+      </header>
+      <ul class="grid" data-stagger>
+        {dishes.filter((d) => d.category === c.id).map((d) => (
+          <li class="card" data-dish data-veg={String(d.veg)}>
+            <div class="arch ph-img"><Image src={d.image} alt={d.name} widths={[360, 600]} sizes="(max-width: 600px) 90vw, (max-width: 1100px) 45vw, 28vw" /></div>
+            <div class="meta">
+              <h3>{d.name}</h3>
+              <i class={`vg ${d.veg ? 'veg' : 'non'}`} role="img" aria-label={d.veg ? 'Vegetarian' : 'Non-vegetarian'}></i>
+            </div>
+            <p class="muted">{d.desc}</p>
+            <div class="foot">
+              <span class="price">{d.price ? `₹${d.price}` : 'See price on order page'}</span>
+              <a class="add" href={site.order.direct} target="_blank" rel="noopener" aria-label={`Order ${d.name}`}>Order <span aria-hidden="true">→</span></a>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <p class="empty muted" data-empty hidden>No vegetarian dishes in this section.</p>
+    </section>
+  ))}
+
+  <section class="band">
+    <p class="eyebrow">Ready?</p>
+    <h2 class="display h-lg" data-lines><span class="ln"><span>Your Donne is a</span></span><span class="ln"><span><i>tap away.</i></span></span></h2>
+    <a class="btn gold" href={site.order.direct} target="_blank" rel="noopener">Order now <span class="arr" aria-hidden="true">→</span></a>
+  </section>
+</Base>
+
+<style>
+  .hero-ctas { margin-top: 30px; }
+  .tabs { position: sticky; top: 62px; z-index: 30; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px var(--gutter); background: rgba(243, 235, 221, .92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid rgba(10, 29, 60, .12); }
+  .tabs-in { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+  .tabs-in::-webkit-scrollbar { display: none; }
+  .tabs-in a { padding: 10px 18px; border-radius: 999px; font-weight: 600; font-size: 14px; white-space: nowrap; border: 1px solid transparent; transition: background .3s, color .3s; }
+  .tabs-in a:hover { border-color: rgba(10, 29, 60, .3); }
+  .tabs-in a[aria-current="true"] { background: var(--ink); color: var(--paper); }
+  .vegbtn { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px; border: 1px solid rgba(10, 29, 60, .3); font-weight: 600; font-size: 14px; white-space: nowrap; }
+  .vegbtn[aria-pressed="true"] { background: var(--veg); border-color: var(--veg); color: #fff; }
+  .vegbtn[aria-pressed="true"] .vg { color: #fff; }
+
+  .cat { padding: clamp(70px, 9vw, 120px) var(--gutter) 0; scroll-margin-top: 130px; }
+  .cat:last-of-type { padding-bottom: clamp(70px, 9vw, 120px); }
+  .cat-head { display: flex; justify-content: space-between; align-items: end; gap: 20px; flex-wrap: wrap; margin-bottom: 44px; }
+  .grid { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 48px clamp(20px, 3vw, 40px); }
+  .card { display: flex; flex-direction: column; gap: 10px; }
+  .card[hidden] { display: none; }
+  .ph-img { aspect-ratio: 4 / 4.6; margin-bottom: 10px; }
+  .ph-img img { transition: transform 1s var(--ease-out); }
+  .card:hover .ph-img img { transform: scale(1.06); }
+  .meta { display: flex; justify-content: space-between; align-items: start; gap: 12px; }
+  h3 { font-family: var(--serif); font-weight: 400; font-size: 26px; line-height: 1.08; letter-spacing: -.01em; }
+  .meta .vg { margin-top: 6px; }
+  .card > p { font-size: 15px; }
+  .foot { margin-top: auto; padding-top: 12px; border-top: 1px solid rgba(10, 29, 60, .15); display: flex; justify-content: space-between; align-items: center; font-size: 13px; }
+  .price { color: var(--ink-soft); }
+  .add { font-weight: 600; letter-spacing: .12em; text-transform: uppercase; font-size: 12px; color: var(--clay); }
+  .add span { display: inline-block; transition: transform .3s; }
+  .add:hover span { transform: translateX(4px); }
+  .empty { padding: 20px 0; }
+  .band { background: var(--ink); color: var(--paper); text-align: center; padding: clamp(90px, 12vw, 160px) var(--gutter); display: flex; flex-direction: column; align-items: center; gap: 28px; }
+  .band .eyebrow { color: var(--gold); }
+  .band h2 :global(i) { color: var(--gold-soft); }
+  @media (max-width: 900px) { .tabs { top: 56px; } }
+  @media (max-width: 520px) { .vegbtn { padding: 9px 12px; } .tabs-in a { padding: 9px 13px; } }
+</style>

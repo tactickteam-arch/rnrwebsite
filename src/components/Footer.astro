@@ -1,0 +1,46 @@
+---
+import { site } from '../data/site';
+const year = new Date().getFullYear();
+---
+<footer class="footer">
+  <div class="top">
+    <div class="word" data-footword aria-hidden="true">RNR<i>.</i></div>
+    <div class="cols">
+      <nav aria-label="Footer">
+        <p class="eyebrow">Explore</p>
+        <a href="/menu/">Menu</a><a href="/story/">Our Story</a><a href="/visit/">Visit &amp; contact</a><a href="/press/">Press</a>
+      </nav>
+      <div>
+        <p class="eyebrow">Order</p>
+        <a href={site.order.direct} target="_blank" rel="noopener">Order direct</a>
+        {site.order.swiggy && <a href={site.order.swiggy} target="_blank" rel="noopener">Swiggy</a>}
+        {site.order.zomato && <a href={site.order.zomato} target="_blank" rel="noopener">Zomato</a>}
+        <a href={site.phoneHref}>{site.phone}</a>
+      </div>
+      <div>
+        <p class="eyebrow">Follow</p>
+        <a href={site.social.instagram} target="_blank" rel="noopener">Instagram</a>
+        <a href={site.social.facebook} target="_blank" rel="noopener">Facebook</a>
+        <a href={`mailto:${site.email}`}>{site.email}</a>
+      </div>
+    </div>
+  </div>
+  <div class="base">
+    <span>© {year} {site.legalName}</span>
+    <span>RNR · Taste of 1953 · Bengaluru</span>
+  </div>
+</footer>
+
+<style>
+  .footer { background: var(--ink); color: #b9c1d3; padding: 80px var(--gutter) 30px; position: relative; overflow: hidden; }
+  .top { display: flex; justify-content: space-between; gap: 48px; flex-wrap: wrap; align-items: end; }
+  .word { font-family: var(--serif); font-size: clamp(90px, 17vw, 260px); line-height: .8; color: var(--paper); font-weight: 500; letter-spacing: -.04em; }
+  .word i { color: var(--gold); font-weight: 300; }
+  .cols { display: grid; grid-template-columns: repeat(3, auto); gap: 24px 56px; font-size: 15px; }
+  .cols > * { display: flex; flex-direction: column; gap: 8px; }
+  .cols .eyebrow { color: var(--gold); margin-bottom: 6px; font-size: 11px; }
+  .cols a { transition: color .3s; }
+  .cols a:hover { color: var(--gold-soft); }
+  .base { margin-top: 56px; padding-top: 22px; border-top: 1px solid rgba(228, 199, 122, .18); display: flex; justify-content: space-between; font-size: 13px; flex-wrap: wrap; gap: 12px; opacity: .7; }
+  @media (max-width: 700px) { .cols { grid-template-columns: 1fr 1fr; } .footer { padding-bottom: 100px; } }
+</style>

@@ -1,0 +1,19 @@
+---
+import { site } from '../data/site';
+---
+<div class="orderbar" data-orderbar>
+  <a class="btn gold" href={site.order.direct} target="_blank" rel="noopener">Order your Donne <span class="arr" aria-hidden="true">→</span></a>
+  <a class="call" href={site.phoneHref} aria-label={`Call RNR on ${site.phone}`}>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
+  </a>
+</div>
+
+<style>
+  .orderbar { display: none; }
+  @media (max-width: 900px) {
+    .orderbar { position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 45; display: flex; gap: 8px; transform: translateY(140%); transition: transform .6s var(--ease-io); }
+    .orderbar:global(.show) { transform: none; }
+    .orderbar .btn { flex: 1; padding: 16px; box-shadow: 0 12px 30px -10px rgba(10, 29, 60, .5); }
+    .call { width: 52px; border-radius: 50%; background: var(--ink); color: var(--paper); display: grid; place-items: center; box-shadow: 0 12px 30px -10px rgba(10, 29, 60, .5); }
+  }
+</style>
