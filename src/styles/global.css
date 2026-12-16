@@ -128,3 +128,9 @@ html.anim .ln > span { transform: translateY(110%); }
   html.anim .ln > span { transform: none; }
   ::view-transition-old(root), ::view-transition-new(root) { animation: none !important; }
 }
+
+/* 3D tin (homepage) */
+.tin-canvas { position: fixed; left: 0; top: 0; z-index: 40; pointer-events: none; opacity: 0; transition: opacity 1.2s var(--ease-out); }
+html.tin-on .tin-canvas { opacity: 1; }
+
+html.tin-on .tin-fallback { visibility: hidden; }

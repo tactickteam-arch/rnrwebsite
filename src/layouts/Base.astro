@@ -14,8 +14,8 @@ import { site } from '../data/site';
 import ogSrc from '../assets/img/donne-mutton-biryani-scaled.jpg';
 import emblem from '../assets/img/emblem-mark.png';
 
-interface Props { title?: string; description?: string; schema?: boolean }
-const { title, description = site.description, schema = false } = Astro.props;
+interface Props { title?: string; description?: string; schema?: boolean; navDark?: boolean }
+const { title, description = site.description, schema = false, navDark = false } = Astro.props;
 const fullTitle = title ? `${title} · RNR Biryani` : 'RNR Biryani · Namma Donne Biryani, Taste of 1953';
 const canonical = new URL(Astro.url.pathname, site.url).href;
 const og = await getImage({ src: ogSrc, width: 1200, height: 630, format: 'jpg', fit: 'cover' });
@@ -70,7 +70,7 @@ const ld = {
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <Nav />
+  <Nav dark={navDark} />
   <main id="main">
     <slot />
   </main>

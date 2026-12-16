@@ -13,14 +13,18 @@ let ctx: gsap.Context | null = null;
 let mm: gsap.MatchMedia | null = null;
 let ac: AbortController | null = null;
 let tick: ((t: number) => void) | null = null;
+let tin: { destroy(): void } | null = null;
+let tinToken = 0;
 
 function setupNav(signal: AbortSignal) {
   const nav = document.querySelector<HTMLElement>('[data-nav]');
   const bar = document.querySelector<HTMLElement>('[data-orderbar]');
   const hero = document.querySelector<HTMLElement>('[data-hero-section]');
+  const dark = !!hero?.hasAttribute('data-dark');
   const onScroll = () => {
     const y = window.scrollY;
     nav?.classList.toggle('scrolled', y > 40);
+    nav?.classList.toggle('on-dark', dark && y <= 40);
     const limit = hero ? hero.offsetHeight * 0.7 : 300;
     bar?.classList.toggle('show', y > limit);
   };
@@ -209,11 +213,18 @@ function init() {
   setupLenis(signal);
   ctx = gsap.context(() => { animations(signal); menuSpy(signal); });
   responsive();
+  if (document.querySelector('[data-tin-anchor]')) {
+    const my = ++tinToken;
+    import('./tin3d').then((m) => m.mountTin()).then((h) => {
+      if (my !== tinToken) h?.destroy(); else tin = h;
+    }).catch(() => {});
+  }
   window.addEventListener('load', () => ScrollTrigger.refresh(), { signal, once: true });
   document.fonts?.ready.then(() => ScrollTrigger.refresh());
 }
 
 function destroy() {
+  tinToken++; tin?.destroy(); tin = null;
   ac?.abort(); ac = null;
   mm?.revert(); mm = null;
   ctx?.revert(); ctx = null;

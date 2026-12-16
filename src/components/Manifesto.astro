@@ -1,14 +1,17 @@
 ---
 import { Image } from 'astro:assets';
 import emblem from '../assets/img/emblem-mark.png';
-interface Props { eyebrow?: string; sign?: string; id?: string }
-const { eyebrow = 'Our story', sign = 'The RNR family', id } = Astro.props;
+interface Props { eyebrow?: string; sign?: string; id?: string; tin?: boolean }
+const { eyebrow = 'Our story', sign = 'The RNR family', id, tin = false } = Astro.props;
 ---
-<section class="manifesto" id={id}>
-  <Image class="bg-mark" src={emblem} alt="" width={560} data-spin-scroll />
-  <p class="eyebrow">{eyebrow}</p>
-  <p class="big" data-words><slot /></p>
-  <p class="sign">{sign}</p>
+<section class:list={['manifesto', { 'has-tin': tin }]} id={id}>
+  {!tin && <Image class="bg-mark" src={emblem} alt="" width={560} data-spin-scroll />}
+  <div class="text">
+    <p class="eyebrow">{eyebrow}</p>
+    <p class="big" data-words><slot /></p>
+    <p class="sign">{sign}</p>
+  </div>
+  {tin && <div class="stage" data-tin-anchor="rest" aria-hidden="true"></div>}
 </section>
 
 <style>
@@ -19,4 +22,13 @@ const { eyebrow = 'Our story', sign = 'The RNR family', id } = Astro.props;
   .bg-mark { position: absolute; right: -120px; top: 15%; width: 560px; opacity: .06; pointer-events: none; }
   .sign { margin-top: 48px; display: flex; align-items: center; gap: 16px; color: var(--gold-soft); font-family: var(--serif); font-style: italic; font-size: 20px; }
   .sign::before { content: ""; width: 48px; height: 1px; background: currentColor; }
+
+  .has-tin { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, .65fr); gap: clamp(24px, 5vw, 80px); align-items: center;
+    background: radial-gradient(38% 50% at 82% 55%, rgba(214, 162, 62, .2), rgba(214, 162, 62, 0) 70%), var(--ink); }
+  .has-tin .big { font-size: clamp(30px, 3.7vw, 60px); }
+  .stage { width: 100%; aspect-ratio: 1 / 1.05; }
+  @media (max-width: 900px) {
+    .has-tin { grid-template-columns: minmax(0, 1fr); background: radial-gradient(60% 34% at 50% 82%, rgba(214, 162, 62, .2), rgba(214, 162, 62, 0) 70%), var(--ink); }
+    .stage { width: min(100%, 400px); justify-self: center; }
+  }
 </style>
