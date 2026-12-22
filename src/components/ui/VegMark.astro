@@ -1,0 +1,5 @@
+---
+interface Props { veg: boolean }
+const { veg } = Astro.props;
+---
+<i class:list={['mark', veg ? 'veg' : 'non']} role="img" aria-label={veg ? 'Vegetarian' : 'Non-vegetarian'}></i>

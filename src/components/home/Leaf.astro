@@ -1,0 +1,96 @@
+---
+// The starters and curries, laid out on a banana leaf. Every dish can be picked up and slid around (scripts/home/leaf.ts).
+import { Image } from 'astro:assets';
+import { dishes } from '../../data/menu';
+
+// x, y: centre in % of the leaf; w: width in % of the leaf; m*: the same on phones
+const table = [
+  { name: 'Paneer Tikka Masala', x: 62, y: 21, w: 17.5, r: -4, mx: 27, my: 33.5, mw: 44 },
+  { name: 'Guntur Chicken Dry', x: 87, y: 24, w: 22, r: 8, mx: 73, my: 39.5, mw: 48 },
+  { name: 'Nati Chicken Curry', x: 38, y: 66, w: 22, r: -5, mx: 28, my: 50, mw: 50 },
+  { name: 'Paneer Ghee Roast', x: 64, y: 54, w: 18, r: 6, mx: 75, my: 55, mw: 42 },
+  { name: 'Mutton Kurma', x: 88, y: 58, w: 15.5, r: 3, mx: 27, my: 66, mw: 42 },
+  { name: 'Egg Sholay', x: 17.5, y: 62, w: 19, r: -10, mx: 74, my: 71, mw: 48 },
+  { name: 'Mutton Chops Curry', x: 57, y: 84, w: 18.5, r: 4, mx: 28, my: 83, mw: 45 },
+  { name: 'Chicken 65 Boneless', x: 81, y: 86, w: 21, r: -6, mx: 72, my: 88, mw: 48 },
+];
+const placed = table.map((t) => {
+  const d = dishes.find((x) => x.name === t.name);
+  if (!d) throw new Error(`Leaf.astro: "${t.name}" is not in menu.ts`);
+  return { ...t, img: d.cut };
+});
+
+// a banana leaf: pointed tip on the diner's left, midrib across, fine veins curving off it
+const veins = Array.from({ length: 74 }, (_, i) => 60 + i * 19.5);
+const W = 1440, H = 1000, M = H / 2;
+const leaf = `M14 ${M} C 46 210 210 34 660 14 L ${W} 0 V ${H} L 660 986 C 210 966 46 790 14 ${M} Z`;
+---
+<section class="table" data-leaf data-hdr="var(--night)" data-hdr-ink="pale">
+  <div class="bed">
+    {[false, true].map((tall) => (
+      <svg class:list={['leaf', { tall }]} viewBox={tall ? `0 0 ${H} ${W}` : `0 0 ${W} ${H}`} preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id={`lf${+tall}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17703b" /><stop offset=".47" stop-color="#258a4a" /><stop offset=".5" stop-color="#156a37" /><stop offset="1" stop-color="#0e5129" /></linearGradient>
+          <clipPath id={`lc${+tall}`}><path d={leaf} /></clipPath>
+        </defs>
+        <g transform={tall ? `matrix(0 1 1 0 0 0)` : undefined}>
+          <path d={leaf} fill={`url(#lf${+tall})`} />
+          <g clip-path={`url(#lc${+tall})`} fill="none" stroke-width="1.6">
+            {veins.map((x, i) => (
+              <>
+                <path d={`M${x} ${M} C ${x + 26} ${M * 0.6} ${x + 60} ${M * 0.25} ${x + 130} -20`} stroke={i % 3 ? 'rgb(255 255 255 / .09)' : 'rgb(6 60 30 / .26)'} />
+                <path d={`M${x} ${M} C ${x + 26} ${H - M * 0.6} ${x + 60} ${H - M * 0.25} ${x + 130} ${H + 20}`} stroke={i % 3 ? 'rgb(255 255 255 / .07)' : 'rgb(4 44 22 / .28)'} />
+              </>
+            ))}
+            <path d={`M0 ${M} H${W}`} stroke="#a9c77c" stroke-width="9" /><path d={`M0 ${M + 5} H${W}`} stroke="rgb(6 60 30 / .35)" stroke-width="3" />
+          </g>
+        </g>
+      </svg>
+    ))}
+
+    <div class="head">
+      <h2 class="say">There’s more.<br />Make some room.</h2>
+      <p>Curries and starters, on the leaf. Go on, move them around.</p>
+      <a class="pill" href="/menu/">See the full menu</a>
+    </div>
+
+    <ul>
+      {placed.map((t, i) => (
+        <li data-dish style={`--x:${t.x}%;--y:${t.y}%;--w:${t.w}%;--mx:${t.mx}%;--my:${t.my}%;--mw:${t.mw}%;--r:${t.r}deg;--i:${i}`}>
+          <div class="drop"><Image src={t.img} alt="" widths={[320, 520, 800]} sizes="(max-width: 760px) 48vw, 22vw" /><span>{t.name}</span></div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .table { background: var(--night); --focus: var(--gilt); isolation: isolate; padding: calc(var(--header-h) + 24px) 0 clamp(24px, 4vw, 56px); overflow: hidden; }
+  .bed { position: relative; margin-left: 2vw; aspect-ratio: 1440 / 1000; min-height: 760px; width: 98vw; }
+  .leaf { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 30px 30px rgb(0 0 0 / .55)); }
+  .tall { display: none; }
+  .head { position: absolute; left: 16.5%; top: 15%; width: 37%; color: var(--rice); }
+  h2 { font-size: clamp(32px, 4.1vw, 72px); }
+  .head p { margin: 16px 0 24px; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.45; font-weight: 500; max-width: 22em; }
+  .head .pill { background: var(--gold); color: var(--night); position: relative; z-index: 60; }
+  li { position: absolute; left: var(--x); top: var(--y); width: var(--w); translate: -50% -50%; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; will-change: transform; }
+  li:global(.held) { cursor: grabbing; }
+  .drop { transition: scale .25s var(--ease); }
+  li:global(.held) .drop { scale: 1.07; }
+  .drop :global(img) { width: 100%; height: auto; rotate: var(--r); filter: drop-shadow(0 14px 10px rgb(0 40 18 / .42)); -webkit-user-drag: none; pointer-events: none; }
+  .drop span { position: relative; z-index: 1; display: block; margin-top: 6px; text-align: center; color: var(--rice); font: 700 clamp(15px, 1.25vw, 18px)/1.15 var(--loud); font-stretch: 105%; letter-spacing: -.01em; }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.js) li:not(:global(.down)) .drop { opacity: 0; scale: 1.5; }
+    .drop { transition: scale .5s cubic-bezier(.3, 1.5, .5, 1), opacity .2s; transition-delay: calc(var(--i) * 70ms); }
+    li:global(.set) .drop { transition-delay: 0s; }
+  }
+  @media (max-width: 760px) {
+    .bed { margin-left: 0; width: 100vw; aspect-ratio: auto; height: 1230px; min-height: 0; }
+    .leaf { display: none; }
+    .tall { display: block; }
+    .head { left: 0; right: 0; width: auto; top: 7%; text-align: center; padding-inline: 13vw; }
+    h2 { font-size: min(10.4vw, 46px); }
+    .head p { margin-inline: auto; }
+    li { left: var(--mx); top: var(--my); width: var(--mw); }
+  }
+</style>

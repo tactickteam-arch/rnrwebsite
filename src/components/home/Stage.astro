@@ -1,0 +1,226 @@
+---
+// The opening. "Oota aytha?" with an RNR tin as its O. Scrolling rolls that tin out of the word,
+// and each biryani takes over the screen in its own colour. Motion lives in scripts/home/stage.ts.
+import { Image } from 'astro:assets';
+import { site } from '../../data/site';
+import { dishes } from '../../data/menu';
+import { stageDishes, greetingProps } from '../../data/home';
+import VegMark from '../ui/VegMark.astro';
+import lidTop from '../../assets/cut/lid-top.webp';
+
+const items = stageDishes.map((s) => ({ ...s, info: dishes.find((d) => d.name === s.dish)! }));
+const greet = [
+  { img: greetingProps.leaf, cls: 'g1' },
+  { img: greetingProps.chilli, cls: 'g2' },
+  { img: greetingProps.lime, cls: 'g3' },
+];
+---
+<section class="stage" data-stage data-hdr="none" data-theme="var(--rice)" style={`--n:${items.length}`}>
+  <div class="pin" data-pin>
+    <!-- colours and giant words -->
+    <div class="wash hello" data-wash>
+      <h1 class="big ask" data-ask>
+        <span class="sr-only">Oota aytha? Have you eaten? RNR Donne Biryani, Bengaluru</span>
+        <span class="l1" aria-hidden="true"><span class="o" data-o>O</span>ota</span>
+        <span class="l2" aria-hidden="true">aytha?</span>
+      </h1>
+    </div>
+    {items.map((s) => (
+      <div class="wash" data-wash data-bg={s.bg} data-dark={s.dark ? '1' : undefined} style={`--wash:${s.bg};--word:${s.fg};--narrow:${s.narrow};--wide:${s.wide}`}>
+        <span class="big word" data-word aria-hidden="true">{s.word}</span>
+      </div>
+    ))}
+
+    <!-- pieces that jump out when the lid comes off -->
+    {greet.map((g) => (
+      <span class={`g ${g.cls}`} data-greet aria-hidden="true"><Image src={g.img} alt="" width={300} loading="eager" /></span>
+    ))}
+
+    <!-- the tins -->
+    {items.map((s, i) => (
+      <div class:list={['tin', { flat: s.flat }]} data-tin data-flat={s.flat ? '1' : undefined}>
+        <i class="shade" aria-hidden="true"></i>
+        <Image src={s.tin} alt={s.info.name} widths={[420, 700, 1000]} sizes="(max-width: 760px) 86vw, 44vw" loading="eager" fetchpriority={i === 0 ? 'high' : 'low'} />
+        {i === 0 && <span class="lid" data-lid aria-hidden="true"><Image src={lidTop} alt="" widths={[420, 890]} sizes="(max-width: 760px) 50vw, 26vw" loading="eager" fetchpriority="high" /></span>}
+      </div>
+    ))}
+    {items.map((s, i) => s.props.map((p) => (
+      <span class="prop" data-prop={i + 1} data-x={p.x} data-y={p.y} data-size={p.size} data-rot={p.rot} data-depth={p.depth} aria-hidden="true">
+        <Image src={p.img} alt="" width={360} loading="eager" fetchpriority="low" />
+      </span>
+    )))}
+
+    <canvas class="steam" data-steam aria-hidden="true"></canvas>
+
+    <!-- the conversation -->
+    <div class="talk" data-talk>
+      <p class="means"><b>Oota aytha?</b> <span class="kn" lang="kn">ಊಟ ಆಯ್ತಾ?</span><br />It’s Kannada for “have you eaten?” In Bengaluru, that’s how we say hello.</p>
+      <div class="answers" data-answers>
+        <button class="pill" type="button" data-answer="no">Not yet</button>
+        <button class="pill line" type="button" data-answer="yes">Yes, I have</button>
+      </div>
+      <div class="reply" data-reply aria-live="polite"></div>
+      <template data-reply-no>
+        <p class="say">Banni, banni. Come, sit.</p>
+        <p class="acts"><a class="pill" href={site.order.direct} target="_blank" rel="noopener">Order now</a><button class="under" type="button" data-go="1">See the six biryanis</button></p>
+      </template>
+      <template data-reply-yes>
+        <p class="say">Swalpa? Just a little, then.</p>
+        <p class="acts"><a class="pill" href={site.order.direct} target="_blank" rel="noopener">Order a little</a><button class="under" type="button" data-go="1">See the six biryanis</button></p>
+      </template>
+    </div>
+    <p class="now" data-now data-hours="11-23">Open every day, 11 am to 11 pm.</p>
+
+    <!-- one panel per biryani -->
+    {items.map((s) => (
+      <div class:list={['panel', { dark: s.dark }]} data-panel>
+        <div>
+          <h2 class="say">{s.info.name}</h2>
+          <p><VegMark veg={s.info.veg} /> {s.info.desc}</p>
+        </div>
+        <a class="pill" href={site.order.direct} target="_blank" rel="noopener" aria-label={`Order ${s.info.name}`}>Order this one</a>
+      </div>
+    ))}
+    <ul class="pick" data-pick aria-label="Choose a biryani">
+      {items.map((s, i) => <li><button type="button" data-go={i + 1} aria-label={s.info.name}><span>{s.word}</span></button></li>)}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .stage { position: relative; background: var(--rice); }
+  .pin { position: relative; min-height: 100svh; overflow: hidden; }
+  .wash { background: var(--wash, var(--rice)); color: var(--word, var(--ink)); }
+
+  /* ---- the greeting */
+  .ask { font-size: min(24vw, 38svh); color: var(--ink); padding: calc(var(--header-h) + 2.5svh) 0 0 var(--side); white-space: nowrap; }
+  .l1, .l2 { display: block; }
+  .l2 { margin-top: -.03em; }
+  .o { display: inline-block; width: 1.06em; margin-right: .02em; text-align: center; }
+
+  /* ---- plain layout, used when JavaScript is off */
+  .tin, .prop, .g, .steam, .pick, .now { display: none; }
+  .panel { padding: 20px var(--side); }
+  .wash:not(.hello), .answers { display: none; }
+  :global(.js) .wash:not(.hello) { display: block; }
+  :global(.js) .answers { display: flex; }
+
+  :global(.js) .stage { height: calc(100svh + var(--n) * 78svh); }
+  :global(.js) .pin { position: sticky; top: 0; height: 100svh; }
+  :global(.js) .wash { position: absolute; inset: 0; }
+  :global(.js) .wash:not(.hello) { clip-path: circle(0px at 50% 60%); visibility: hidden; }
+  :global(.js) .o { color: transparent; }
+
+  .word { position: absolute; left: 50%; bottom: calc(100% - var(--base, 40svh)); transform: translateX(-50%); white-space: nowrap; line-height: .7; font-size: min(calc(93vw / var(--wide)), 41svh); }
+
+  :global(.js) .tin { display: block; position: absolute; left: 0; top: 0; width: var(--s); will-change: transform; visibility: hidden; }
+  .tin > :global(img) { position: relative; width: 100%; height: auto; user-select: none; -webkit-user-drag: none; }
+  .shade { position: absolute; left: 3%; right: 3%; bottom: -5%; height: 34%; border-radius: 50%; background: radial-gradient(closest-side, rgb(16 20 60 / .42), rgb(16 20 60 / 0)); }
+  .flat .shade { inset: 6% -3% -8% 3%; height: auto; }
+
+  .lid { position: absolute; inset: -2.6% -3.6% auto; cursor: pointer; }
+  .lid :global(img) { width: 100%; height: auto; border-radius: 50%; }
+  @media (prefers-reduced-motion: no-preference) {
+    .lid { animation: rattle 1.9s infinite; }
+    @keyframes rattle {
+      0%, 52%, 100% { transform: none; }
+      56% { transform: translate(-1%, -2.5%) rotate(-3deg); }
+      60% { transform: translate(1.2%, .5%) rotate(2.4deg); }
+      64% { transform: translate(-.8%, -3%) rotate(-2.4deg); }
+      68% { transform: translate(1%, 0) rotate(3deg); }
+      72% { transform: translate(-.5%, -1.8%) rotate(-1.4deg); }
+      76% { transform: none; }
+    }
+  }
+  .stage:global(.open) .lid { animation: fly .95s cubic-bezier(.32, 0, .5, 1) forwards; pointer-events: none; }
+  @keyframes fly { 0% { transform: none; } 14% { transform: translateY(6%) scale(.97); } 100% { transform: translate(120%, -260%) rotate(310deg) scale(1.35); visibility: hidden; } }
+
+  :global(.js) .g { display: block; position: absolute; left: 0; top: 0; transform: translate(var(--ox, 20vw), var(--oy, 30vh)) translate(-50%, -50%) scale(.1) rotate(-200deg); opacity: 0; transition: transform .95s cubic-bezier(.2, 1.35, .4, 1), opacity .15s; }
+  .g :global(img) { width: 100%; height: auto; }
+  .g1 { width: clamp(80px, 11vw, 170px); --gx: 83vw; --gy: 24svh; --gr: 160deg; }
+  .g2 { width: clamp(44px, 5.6vw, 88px); --gx: 94vw; --gy: 45svh; --gr: 24deg; }
+  .g3 { width: clamp(80px, 11vw, 170px); --gx: 66vw; --gy: 85svh; --gr: -12deg; }
+  .stage:global(.open) .g { opacity: 1; transform: translate(var(--gx), var(--gy)) translate(-50%, -50%) scale(1) rotate(var(--gr)); }
+  .tin:global(.hop) > :global(img) { animation: hop .7s cubic-bezier(.3, .6, .4, 1); }
+  @keyframes hop { 0% { transform: none; } 35% { transform: translateY(-12%) rotate(150deg) scale(1.06); } 100% { transform: rotate(360deg); } }
+  .stage:global(.gone) .g { opacity: 0; transform: translate(calc(var(--gx) + 30vw), calc(var(--gy) - 20vh)) translate(-50%, -50%) scale(1.2) rotate(calc(var(--gr) + 90deg)); transition: transform .6s ease-in, opacity .3s .15s; }
+
+  :global(.js) .prop { display: block; position: absolute; left: 0; top: 0; visibility: hidden; will-change: transform; }
+  .prop :global(img) { width: 100%; height: auto; }
+  :global(.js) .steam { display: block; position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+  /* ---- words */
+  .talk { padding: 20px var(--side); }
+  :global(.js) .talk { padding: 0; position: absolute; left: var(--side); right: var(--pad); bottom: clamp(28px, 6svh, 60px); max-width: 620px; transition: opacity .3s, transform .4s var(--ease), visibility 0s; }
+  .means { font-size: clamp(17px, 1.4vw, 21px); line-height: 1.45; font-weight: 500; max-width: 27em; text-wrap: pretty; }
+  .means b { font: 800 1.3em/1 var(--loud); font-stretch: 115%; letter-spacing: -.03em; }
+  .means .kn { font-size: 1.12em; margin-left: .3em; }
+  .answers, .acts { flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 20px; }
+  .answers .pill { min-width: 148px; }
+  .reply .say, .reply :global(.say) { font-size: clamp(30px, 3.3vw, 50px); }
+  .reply :global(.acts) { margin-top: 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; }
+  :global(.js) .stage:global(.told) .answers, .stage:global(.told) .means { display: none; }
+  .now { position: absolute; right: var(--side); bottom: clamp(28px, 6svh, 60px); font-size: clamp(16px, 1.25vw, 18px); line-height: 1.45; font-weight: 500; text-align: right; max-width: 15em; transition: opacity .3s; }
+  :global(.js) .now { display: block; }
+  .stage:global(.gone) .talk, .stage:global(.gone) .now { opacity: 0; visibility: hidden; transform: translateY(20px); transition: opacity .2s, transform .3s, visibility 0s .3s; }
+
+  .panel h2 { font-size: clamp(28px, 2.9vw, 44px); max-width: 9.5em; }
+  .panel p { display: flex; align-items: center; gap: 10px; margin-top: 12px; font-size: 18px; font-weight: 500; line-height: 1.35; }
+  .panel :global(.mark) { background: #fff; }
+  .panel.dark .pill { background: var(--gold); color: var(--night); }
+  .stage:global(.on-dark) .pick { color: var(--rice); }
+  :global(.js) .panel { position: absolute; left: var(--side); right: var(--side); bottom: clamp(28px, 6svh, 60px); padding: 0; display: flex; justify-content: space-between; align-items: end; gap: 24px; pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .2s, visibility 0s .2s; }
+  .panel > * { transform: translateY(24px); transition: transform .45s var(--ease); }
+  .panel > div { max-width: 25vw; }
+  :global(.js) .panel:global(.on) { opacity: 1; visibility: visible; transition: opacity .3s .05s; }
+  .panel:global(.on) > * { transform: none; pointer-events: auto; }
+  .stage:global(.moving) .panel { opacity: 0 !important; }
+  .stage:global(.moving) .panel > * { transform: translateY(24px); pointer-events: none; }
+  @media (hover: hover) { .panel:global(.on) > .pill:hover { transform: scale(1.04) rotate(-1deg); } }
+
+  :global(.js) .pick { display: grid; gap: 2px; position: absolute; right: var(--side); top: 50%; transform: translateY(-50%); text-align: right; opacity: 0; visibility: hidden; transition: opacity .3s, visibility 0s .3s; }
+  .stage:global(.gone) .pick { opacity: 1; visibility: visible; transition: opacity .3s; }
+  .pick button { min-height: 34px; padding: 4px 0 4px 24px; font: 600 17px/1 var(--loud); font-stretch: 100%; letter-spacing: -.01em; opacity: .62; transition: font-stretch .35s var(--ease), opacity .2s, font-size .35s var(--ease); }
+  .pick button:hover { opacity: 1; }
+  .pick button[aria-current="true"] { opacity: 1; font-weight: 800; font-stretch: 125%; font-size: 23px; }
+
+  @media (max-width: 760px), (max-aspect-ratio: 4/5) {
+    .ask { font-stretch: 75%; font-size: min(44vw, 30svh); line-height: .8; padding: calc(var(--header-h) + 12svh) 0 0 var(--pad); }
+    .o { width: 1em; }
+    .word { font-stretch: 75%; font-size: min(calc(92vw / var(--narrow)), 29svh); }
+    .g1 { --gx: 80vw; --gy: 64svh; }
+    .g2 { --gx: 47vw; --gy: 62svh; --gr: 70deg; }
+    .g3 { --gx: 17vw; --gy: 65svh; }
+    :global(.js) .talk { bottom: calc(clamp(22px, 4svh, 40px) + 52px); }
+    .means { font-size: 19px; }
+    .answers { margin-top: 16px; }
+    .answers .pill { flex: 1; min-width: 0; padding: 0 16px; }
+    .now { left: var(--pad); right: var(--pad); text-align: left; max-width: none; font-size: 15px; bottom: clamp(18px, 3svh, 32px); }
+    :global(.js) .panel { flex-direction: column; align-items: stretch; gap: 16px; bottom: clamp(44px, 7svh, 64px); }
+    .panel > div { max-width: none; text-align: center; }
+    .panel:global(.on) > .pill:hover { transform: none; }
+    .panel h2 { margin-inline: auto; font-size: min(7.6vw, 34px); max-width: 11em; }
+    .panel p { justify-content: center; margin-top: 8px; font-size: 16px; }
+    :global(.js) .pick { top: auto; bottom: 8px; right: auto; left: 50%; transform: translateX(-50%); display: flex; gap: 0; }
+    .pick button { width: 40px; min-height: 44px; padding: 0; display: grid; place-items: center; }
+    .pick button span { width: 26px; height: 5px; border-radius: 9px; background: currentColor; overflow: hidden; text-indent: -99px; }
+    .pick button, .pick button[aria-current="true"] { font-size: 10px; }
+    .pick button { opacity: .3; }
+  }
+  @media (max-height: 800px) and (min-aspect-ratio: 4/5) and (min-width: 761px) {
+    .ask { font-size: min(24vw, 34svh); }
+    .means { max-width: 40em; }
+    :global(.js) .talk { max-width: 760px; }
+    .panel h2 { font-size: min(2.9vw, 34px); }
+  }
+  /* a phone held sideways: the question on one line, so it clears the words under it */
+  @media (max-height: 500px) and (min-aspect-ratio: 3/2) {
+    .ask { font-size: min(calc((100vw - 2 * var(--side)) / 6.7), 31svh); padding-top: calc(var(--header-h) + 2svh); }
+    .l1, .l2 { display: inline; }
+    .l2 { margin: 0; }
+    .means { font-size: 16px; }
+    .answers { margin-top: 12px; }
+    .answers .pill, .reply :global(.pill) { min-height: 48px; }
+    .word { font-size: min(calc(93vw / var(--wide)), 29svh); }
+  }
+</style>

@@ -1,74 +1,97 @@
 ---
-import { Image } from 'astro:assets';
+import { getImage } from 'astro:assets';
 import emblem from '../assets/img/emblem-mark.png';
-import emblemGold from '../assets/img/emblem-gold.png';
 import { site } from '../data/site';
 
 const links = [
   { href: '/menu/', label: 'Menu' },
-  { href: '/story/', label: 'Our Story' },
+  { href: '/story/', label: 'Our story' },
   { href: '/visit/', label: 'Visit' },
   { href: '/press/', label: 'Press' },
 ];
-interface Props { dark?: boolean }
-const { dark = false } = Astro.props;
+// the RNR emblem as a mask, so it takes the header's colour: navy on light fields, gold on dark ones
+const mark = await getImage({ src: emblem, width: 96, format: 'png' });
 const path = Astro.url.pathname;
 const isCurrent = (href: string) => path === href || path === href.slice(0, -1);
 ---
-<header class:list={["nav", { "on-dark": dark }]} data-nav>
-  <a href="/" class="brand" aria-label="RNR Biryani, home">
-    <Image class="em-ink" src={emblem} alt="" width={68} height={68} loading="eager" />
-    {dark && <Image class="em-gold" src={emblemGold} alt="" width={68} height={68} loading="eager" />}
-    <span><b>RNR</b><small>TASTE OF 1953</small></span>
-  </a>
-  <nav aria-label="Primary">
-    <ul>
-      {links.map((l) => <li><a class="link-u" href={l.href} aria-current={isCurrent(l.href) ? 'page' : undefined}>{l.label}</a></li>)}
-    </ul>
-  </nav>
-  <a class="btn nav-order" href={site.order.direct} target="_blank" rel="noopener">Order now <span class="arr" aria-hidden="true">→</span></a>
-  <button class="menu-btn" data-menu-open aria-expanded="false" aria-controls="site-menu">Menu</button>
+<header class="hdr" data-header>
+  <div class="in">
+    <a href="/" class="logo" aria-label="RNR Biryani, home">
+      <i class="emblem" style={`--mark:url(${mark.src})`} aria-hidden="true"></i>
+      <span class="word">RNR <span>Biryani</span></span>
+    </a>
+    <nav class="links" aria-label="Primary">
+      <ul>
+        {links.map((l) => <li><a href={l.href} aria-current={isCurrent(l.href) ? 'page' : undefined}>{l.label}</a></li>)}
+      </ul>
+    </nav>
+    <div class="actions">
+      <a class="pill sm order" href={site.order.direct} target="_blank" rel="noopener">Order now</a>
+      <button class="burger" type="button" data-drawer-open aria-expanded="false" aria-controls="drawer">
+        <span class="sr-only">Open menu</span><i></i><i></i>
+      </button>
+    </div>
+  </div>
 </header>
 
-<div class="overlay" id="site-menu" data-overlay aria-hidden="true" inert>
-  <button class="close" data-menu-close>Close <span aria-hidden="true">✕</span></button>
-  <nav aria-label="Mobile">
-    <a class="big" href="/">Home</a>
-    {links.map((l) => <a class="big" href={l.href} aria-current={isCurrent(l.href) ? 'page' : undefined}>{l.label}</a>)}
+<div class="drawer" id="drawer" data-drawer aria-hidden="true" inert>
+  <div class="drawer-top wrap">
+    <span class="word">RNR <span>Biryani</span></span>
+    <button class="close" type="button" data-drawer-close><span class="sr-only">Close menu</span><span aria-hidden="true">✕</span></button>
+  </div>
+  <nav class="wrap" aria-label="Mobile">
+    <a href="/" aria-current={path === '/' ? 'page' : undefined}>Home</a>
+    {links.map((l) => <a href={l.href} aria-current={isCurrent(l.href) ? 'page' : undefined}>{l.label}</a>)}
   </nav>
-  <div class="ov-foot">
-    <a class="btn gold" href={site.order.direct} target="_blank" rel="noopener">Order now →</a>
+  <div class="drawer-foot wrap">
+    <a class="pill" href={site.order.direct} target="_blank" rel="noopener">Order now</a>
     <p>{site.hours}<br /><a href={site.phoneHref}>{site.phone}</a></p>
   </div>
 </div>
 
 <style>
-  .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 50; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 18px var(--gutter); transition: background .4s, padding .4s, box-shadow .4s; }
-  .nav:global(.scrolled) { background: rgba(243, 235, 221, .86); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); padding-block: 12px; box-shadow: 0 1px 0 rgba(10, 29, 60, .08); }
-  .brand { display: flex; align-items: center; gap: 10px; }
-  .brand img { width: 34px; height: auto; transition: transform .8s var(--ease-out); }
-  .brand:hover img { transform: rotate(60deg); }
-  .brand b { font-family: var(--serif); font-size: 22px; font-weight: 600; letter-spacing: .04em; display: block; line-height: 1.1; }
-  .brand small { display: block; font-size: 9.5px; letter-spacing: .24em; font-weight: 600; }
-  ul { display: flex; gap: 34px; list-style: none; }
-  ul a { font-size: 14px; font-weight: 500; }
-  .brand .em-gold { display: none; }
-  .nav:global(.on-dark) { color: var(--paper); }
-  .nav:global(.on-dark) .em-ink { display: none; }
-  .nav:global(.on-dark) .em-gold { display: block; }
-  .nav:global(.on-dark) .brand small { color: var(--gold-soft); }
-  .nav:global(.on-dark) .nav-order { --bg: var(--gold); --fg: var(--ink); --hover: var(--paper); --hover-fg: var(--ink); }
-  .menu-btn { display: none; font: 600 13px var(--sans); letter-spacing: .2em; text-transform: uppercase; padding: 8px 0; }
+  /* No bar over a page's opening: the header sits on the page's colour, then takes the colour of
+     whatever section is under it (site.ts reads data-hdr). Over dark sections its type turns rice-coloured,
+     the emblem gold and the Order button gold. */
+  .hdr { position: fixed; inset: 0 0 auto; z-index: 50; view-transition-name: hdr; height: var(--header-h); background: var(--hdr, transparent); color: var(--hdr-ink, var(--ink)); transition: background-color .25s, color .25s; }
+  .hdr:global(.pale) { --focus: var(--gilt); }
+  .in { height: 100%; width: calc(100% - 2 * var(--side)); margin-inline: auto; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .logo { display: flex; align-items: center; gap: 10px; min-height: 44px; }
+  .emblem { display: block; width: 40px; height: 40px; background: currentColor; -webkit-mask: var(--mark) center / contain no-repeat; mask: var(--mark) center / contain no-repeat; transition: background-color .25s; }
+  .hdr:global(.pale) .emblem { background: var(--gold); }
+  .word { font: 800 22px/1 var(--loud); font-stretch: 115%; letter-spacing: -.03em; }
+  .word span { font-weight: 500; }
+  .links ul { display: flex; gap: 4px; }
+  .links a { display: block; padding: 10px 14px; border-radius: 999px; font-weight: 600; font-size: 16px; transition: background-color .2s; }
+  .links a:hover { background: rgb(27 31 78 / .09); }
+  .hdr:global(.pale) .links a:hover { background: rgb(244 236 219 / .14); }
+  .links a[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+  .actions { display: flex; align-items: center; gap: 10px; }
+  .hdr:global(.pale) .order { background: var(--gold); color: var(--night); }
+  .burger { display: none; width: 44px; height: 44px; border-radius: 50%; place-content: center; gap: 6px; }
+  .burger i { display: block; width: 20px; height: 2px; border-radius: 2px; background: currentColor; }
+  .burger:hover { background: rgb(27 31 78 / .09); }
 
-  .overlay { position: fixed; inset: 0; z-index: 60; background: var(--ink); color: var(--paper); display: flex; flex-direction: column; justify-content: center; gap: 40px; padding: 90px var(--gutter) 40px; clip-path: inset(0 0 100% 0); transition: clip-path .7s var(--ease-io); }
-  .overlay:global(.open) { clip-path: inset(0); }
-  .overlay .big { font-family: var(--serif); font-size: clamp(44px, 12vw, 80px); line-height: 1.08; font-weight: 350; display: block; }
-  .overlay .big[aria-current="page"] { color: var(--gold); font-style: italic; }
-  .close { position: absolute; top: 22px; right: var(--gutter); color: var(--paper); font: 600 13px var(--sans); letter-spacing: .2em; text-transform: uppercase; }
-  .ov-foot { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; font-size: 14px; color: #b9c1d3; }
+  .drawer { position: fixed; inset: 0; z-index: 60; background: var(--night); color: var(--rice); --focus: var(--gilt); display: flex; flex-direction: column; opacity: 0; visibility: hidden; transform: translateY(-8px); transition: opacity .25s, transform .25s var(--ease), visibility 0s .25s; }
+  .drawer:global(.open) { opacity: 1; visibility: visible; transform: none; transition: opacity .25s, transform .25s var(--ease); }
+  .drawer-top { height: var(--header-h); display: flex; align-items: center; justify-content: space-between; }
+  .close { width: 44px; height: 44px; border-radius: 50%; font-size: 18px; }
+  .close:hover { background: rgb(244 236 219 / .12); }
+  .drawer nav { display: flex; flex-direction: column; padding-top: 16px; }
+  .drawer nav a { font: 800 clamp(36px, 10vw, 48px)/1.1 var(--loud); font-stretch: 112%; letter-spacing: -.035em; padding: 10px 0; border-bottom: 1px solid rgb(201 162 76 / .3); }
+  .drawer nav a[aria-current="page"] { color: var(--gold); }
+  .drawer-foot { margin-top: auto; padding-block: 28px calc(36px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 18px; }
+  .drawer-foot .pill { width: 100%; background: var(--gold); color: var(--night); }
+  .drawer-foot p { font-size: 16px; font-weight: 500; color: var(--dim); }
+  .drawer-foot p a { color: var(--rice); }
+  .drawer-foot p a { font-weight: 700; }
+  .wrap { width: calc(100% - 2 * var(--side)); margin-inline: auto; }
 
   @media (max-width: 900px) {
-    nav[aria-label="Primary"], .nav-order { display: none; }
-    .menu-btn { display: block; }
+    .links { display: none; }
+    .burger { display: grid; }
+    .emblem { width: 34px; height: 34px; }
+    .word { font-size: 20px; }
   }
+  @media (max-width: 380px) { .word span { display: none; } }
 </style>

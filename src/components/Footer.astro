@@ -1,46 +1,83 @@
 ---
-import { site } from '../data/site';
+import { site, liveOutlets } from '../data/site';
+// `ask` is the sign-off every inner page ends on. The homepage closes with its own, so it turns this off.
+interface Props { ask?: boolean }
+const { ask = true } = Astro.props;
 const year = new Date().getFullYear();
+const path = Astro.url.pathname;
+const pages = [
+  { href: '/', label: 'Home' }, { href: '/menu/', label: 'Menu' }, { href: '/story/', label: 'Our story' },
+  { href: '/visit/', label: 'Visit & contact' }, { href: '/press/', label: 'Press' },
+];
+const main = liveOutlets[0];
+const mapLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(main.mapsQuery)}`;
 ---
-<footer class="footer">
-  <div class="top">
-    <div class="word" data-footword aria-hidden="true">RNR<i>.</i></div>
-    <div class="cols">
-      <nav aria-label="Footer">
-        <p class="eyebrow">Explore</p>
-        <a href="/menu/">Menu</a><a href="/story/">Our Story</a><a href="/visit/">Visit &amp; contact</a><a href="/press/">Press</a>
-      </nav>
-      <div>
-        <p class="eyebrow">Order</p>
-        <a href={site.order.direct} target="_blank" rel="noopener">Order direct</a>
-        {site.order.swiggy && <a href={site.order.swiggy} target="_blank" rel="noopener">Swiggy</a>}
-        {site.order.zomato && <a href={site.order.zomato} target="_blank" rel="noopener">Zomato</a>}
-        <a href={site.phoneHref}>{site.phone}</a>
-      </div>
-      <div>
-        <p class="eyebrow">Follow</p>
-        <a href={site.social.instagram} target="_blank" rel="noopener">Instagram</a>
-        <a href={site.social.facebook} target="_blank" rel="noopener">Facebook</a>
-        <a href={`mailto:${site.email}`}>{site.email}</a>
+<footer class="ftr dark">
+  {ask && (
+    <div class="ask">
+      <p class="q big" lang="kn-Latn">Oota aytha?</p>
+      <div class="ask-row">
+        <p class="lead">It’s Kannada for “have you eaten?” If the answer is no, your Donne is a tap away.</p>
+        <p class="acts"><a class="pill pale" href={site.order.direct} target="_blank" rel="noopener">Order now</a><a class="pill line" href={site.phoneHref}>Call {site.phone}</a></p>
       </div>
     </div>
+  )}
+
+  <div class="cols">
+    <nav class="pages" aria-label="Footer">
+      {pages.map((l) => <a href={l.href} aria-current={path === l.href ? 'page' : undefined}>{l.label}</a>)}
+    </nav>
+    <address>
+      <b>{main.name}</b>
+      <span>{main.address}</span>
+      <span>{main.hours}</span>
+      <a class="under" href={mapLink} target="_blank" rel="noopener">Get directions</a>
+    </address>
+    <div class="social">
+      <a href={site.social.instagram} target="_blank" rel="noopener">Instagram</a>
+      <a href={site.social.facebook} target="_blank" rel="noopener">Facebook</a>
+      <a href={`mailto:${site.email}`}>{site.email}</a>
+      <a href={site.phoneHref}>{site.phone}</a>
+    </div>
   </div>
+
   <div class="base">
     <span>© {year} {site.legalName}</span>
-    <span>RNR · Taste of 1953 · Bengaluru</span>
+    <span>Namma Donne Biryani, from a family recipe of 1953</span>
   </div>
 </footer>
 
 <style>
-  .footer { background: var(--ink); color: #b9c1d3; padding: 80px var(--gutter) 30px; position: relative; overflow: hidden; }
-  .top { display: flex; justify-content: space-between; gap: 48px; flex-wrap: wrap; align-items: end; }
-  .word { font-family: var(--serif); font-size: clamp(90px, 17vw, 260px); line-height: .8; color: var(--paper); font-weight: 500; letter-spacing: -.04em; }
-  .word i { color: var(--gold); font-weight: 300; }
-  .cols { display: grid; grid-template-columns: repeat(3, auto); gap: 24px 56px; font-size: 15px; }
-  .cols > * { display: flex; flex-direction: column; gap: 8px; }
-  .cols .eyebrow { color: var(--gold); margin-bottom: 6px; font-size: 11px; }
-  .cols a { transition: color .3s; }
-  .cols a:hover { color: var(--gold-soft); }
-  .base { margin-top: 56px; padding-top: 22px; border-top: 1px solid rgba(228, 199, 122, .18); display: flex; justify-content: space-between; font-size: 13px; flex-wrap: wrap; gap: 12px; opacity: .7; }
-  @media (max-width: 700px) { .cols { grid-template-columns: 1fr 1fr; } .footer { padding-bottom: 100px; } }
+  .ftr { background: var(--night); color: var(--dim); padding: clamp(64px, 8vw, 120px) var(--side) 28px; font-size: 16px; }
+  .ask { container-type: inline-size; padding-bottom: clamp(48px, 6vw, 96px); margin-bottom: clamp(40px, 5vw, 72px); border-bottom: 1px solid rgb(201 162 76 / .28); }
+  .q { color: var(--gold); font-size: min(calc(100cqi / 6.451 * .97), 34svh); white-space: nowrap; }
+  .ask-row { display: flex; justify-content: space-between; align-items: end; gap: 28px 48px; flex-wrap: wrap; margin-top: clamp(28px, 3.4vw, 52px); }
+  .ask-row .lead { color: var(--rice); max-width: 26em; }
+  .ask .pill.line { color: var(--rice); }
+
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1fr); gap: 40px clamp(32px, 5vw, 80px); }
+  .pages { display: flex; flex-direction: column; align-items: flex-start; }
+  .pages a { font: 800 clamp(26px, 2.4vw, 34px)/1.15 var(--loud); font-stretch: 112%; letter-spacing: -.03em; color: var(--rice); transition: color .2s; display: flex; align-items: center; min-height: 44px; }
+  .pages a:hover, .pages a[aria-current="page"] { color: var(--gold); }
+  address { font-style: normal; display: grid; gap: 6px; justify-items: start; line-height: 1.5; max-width: 24em; }
+  address b { font: 800 22px/1.2 var(--loud); letter-spacing: -.02em; color: var(--gold); margin-bottom: 4px; }
+  address .under { color: var(--rice); margin-top: -2px; }
+  .social { display: flex; flex-direction: column; align-items: flex-start; margin-top: -10px; }
+  .social a { color: var(--rice); font-weight: 600; overflow-wrap: anywhere; display: flex; align-items: center; min-height: 44px; }
+  .social a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+  .base { display: flex; justify-content: space-between; gap: 8px 24px; flex-wrap: wrap; margin-top: clamp(48px, 6vw, 88px); padding-top: 22px; border-top: 1px solid rgb(201 162 76 / .28); font-size: 15px; }
+
+  @media (max-width: 900px) {
+    .cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .pages { grid-row: span 2; }
+  }
+  @media (max-width: 760px) {
+    .q { font-stretch: 75%; font-size: calc(100cqi / 3.455 * .97); line-height: .84; }
+    .ask .acts .pill { width: 100%; }
+  }
+  @media (max-width: 560px) {
+    .cols { grid-template-columns: minmax(0, 1fr); }
+    .pages { grid-row: auto; }
+  }
 </style>

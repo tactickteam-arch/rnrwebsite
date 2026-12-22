@@ -1,68 +1,161 @@
 ---
+// Our story. It opens on the red of the homepage's "good biryani makes you wait", then tells the
+// three chapters the way the homepage shows a biryani: a field of colour, a giant word that widens
+// as it comes up the screen, and something round in front of it (a closed tin, a table, an open tin).
+// Heritage copy is a draft. RNR to confirm dates and facts (asset checklist 07).
 import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import Base from '../layouts/Base.astro';
-import PageHero from '../components/PageHero.astro';
-import Manifesto from '../components/Manifesto.astro';
-import DonneWay from '../components/DonneWay.astro';
-import Chapters from '../components/Chapters.astro';
+import BigRows from '../components/ui/BigRows.astro';
 import { press, site } from '../data/site';
-import about from '../assets/img/about.jpg';
-import rice from '../assets/img/donne-biryani-ricee.jpg';
-const quotes = press.slice(0, 4);
+import mutton from '../assets/img/donne-mutton-biryani-scaled.jpg';
+import spread from '../assets/img/donne-egg-biryani.jpg';
+import kebab from '../assets/img/donne-chicken-kebab-biryani.jpg';
+import lidTop from '../assets/cut/lid-top.webp';
+import lid from '../assets/cut/lid.webp';
+import veg from '../assets/cut/veg.webp';
+import rice from '../assets/cut/rice.webp';
+import anise from '../assets/cut/anise2.webp';
+import chilli from '../assets/cut/chilli.webp';
+import leaf from '../assets/cut/leaf.webp';
+
+const years = new Date().getFullYear() - 1953;
+// wide: the word's width in em at 125% font width (Anek 800), so it can fill the screen without spilling
+type Chapter = { word: string; wide: number; bg: string; fg: string; dark: boolean; title: string; text: string; cut?: ImageMetadata; photo?: { img: ImageMetadata; alt: string; at: string } };
+const chapters: Chapter[] = [
+  { word: '1953', wide: 2.451, bg: 'var(--gold)', fg: 'var(--ink)', dark: false, title: 'The recipe', text: "It began with a grandmother's Donne Biryani: short-grain rice and a green masala, cooked low and slow in the family kitchen.", cut: lidTop },
+  { word: 'Then', wide: 2.696, bg: 'var(--peacock)', fg: 'var(--rice)', dark: true, title: 'The gatherings', text: 'It was cooked for weddings, festivals and family occasions, and it was always the dish everyone remembered.', photo: { img: spread, alt: 'Donne Egg Biryani laid out with raita, salna and dessert to share', at: '18% 50%' } },
+  { word: 'Today', wide: 3.224, bg: 'var(--forest)', fg: 'var(--gold)', dark: true, title: 'Shared with Bengaluru', text: 'The next generation brought the family recipe to the whole city, cooked the same way and sealed in a tin.', cut: veg },
+];
+const method = [
+  { title: 'The grain', text: 'Short-grain rice soaks up every drop of masala. The result is lighter and more fragrant than a long-grain biryani.' },
+  { title: 'The masala', text: 'Mint, coriander and green chilli, ground with whole spices. This is what makes a Donne taste of Bengaluru.' },
+  { title: 'The seal', text: 'Cooked low and slow, then packed hot in our navy tin, so it arrives the way it left the pot.' },
+];
+const rows = press.slice(0, 4).map((p) => ({ big: p.outlet, small: p.title, href: p.url, ext: true }));
 ---
-<Base title="Our Story" description="RNR Biryani began with a grandmother's Donne Biryani recipe in 1953. Seventy years on, we still cook it her way, for all of Bengaluru.">
-  <PageHero eyebrow="Our story · Since 1953" lines={['A recipe', 'passed <i>down,</i>', 'not written down.']} lede="RNR is a family recipe that grew into a Bengaluru favourite, and we've kept it faithful to the original at every step." image={about} alt="RNR Donne Biryani in its tin" />
+<Base title="Our Story" description="RNR Biryani began with a grandmother's Donne Biryani recipe in 1953. Seventy years on, we still cook it her way, for all of Bengaluru." themeColor="#5c1828">
+  <section class="intro dark top" data-hdr="var(--wine)" data-hdr-ink="pale" style="--wd:7.52;--wm:4.209;--cap:22svh;--capm:15svh">
+    <h1 class="title breathe"><span>A recipe</span><span>worth passing</span><span>down.</span></h1>
+    <p class="lead">RNR is a family recipe that grew into a Bengaluru favourite, and we’ve stayed faithful to the original at every step.</p>
+  </section>
 
-  <Manifesto eyebrow="Where it began" sign="The RNR family">
-    In 1953, in a family kitchen, a grandmother made a Donne Biryani that became the centrepiece of every <i>gathering.</i> Her grandchildren grew up on it, and decided Bengaluru deserved to taste it too.
-  </Manifesto>
+  <section class="band began" data-hdr="var(--rice)" aria-labelledby="began-h">
+    <h2 class="sr-only" id="began-h">Where it began</h2>
+    <p class="say">In 1953, in a family kitchen, a grandmother made a Donne Biryani that became the centrepiece of every gathering. Her grandchildren grew up on it, and decided Bengaluru deserved to taste it&nbsp;too.</p>
+    <div class="disc" data-iris><Image src={mutton} alt="Donne Mutton Biryani in the RNR tin, with raita, salna, bread halwa and whole spices" widths={[480, 800, 1200, 1600]} sizes="(max-width: 760px) 80vw, 40vw" style="object-position: 2% 50%" /></div>
+  </section>
 
-  <section class="section split">
-    <div class="arch lined img"><Image src={rice} alt="Freshly made Donne biryani" widths={[500, 900]} sizes="(max-width: 900px) 90vw, 40vw" data-parallax="14" /></div>
-    <div class="txt">
-      <p class="eyebrow rule reveal">A modern makeover</p>
-      <h2 class="display h-md" data-lines><span class="ln"><span>Same recipe.</span></span><span class="ln"><span><i>New table.</i></span></span></h2>
-      <p class="muted reveal">Today RNR brings the Donne to homes across Bengaluru, with authenticity, experience and convenience at the centre of everything we do. The masala is ground fresh, the rice is cooked slowly, and every order is sealed hot in our navy tin.</p>
-      <p class="muted reveal">Some things changed: the kitchen, the packaging, the way you order. The taste didn't.</p>
-      <div class="reveal" style="margin-top:28px"><a class="btn" href={site.order.direct} target="_blank" rel="noopener">Taste it yourself <span class="arr" aria-hidden="true">→</span></a></div>
+  <h2 class="sr-only">{years} years, one recipe</h2>
+  {chapters.map((c) => (
+    <section class:list={['ch', { dark: c.dark }]} data-hdr={c.bg} data-hdr-ink={c.dark ? 'pale' : undefined} style={`--bg:${c.bg};--fg:${c.fg};--wide:${c.wide}`}>
+      <div class="scene">
+        <span class="big word" data-stretch aria-hidden="true">{c.word}</span>
+        <div class="art">
+          {c.photo
+            ? <div class="disc" data-iris><Image src={c.photo.img} alt={c.photo.alt} widths={[480, 800, 1200, 1600]} sizes="(max-width: 760px) 78vw, 42vw" style={`object-position:${c.photo.at}`} /></div>
+            : <div class="roll" data-roll><Image src={c.cut!} alt="" widths={[420, 700, 900]} sizes="(max-width: 760px) 78vw, 42vw" /></div>}
+        </div>
+      </div>
+      <div class="cap">
+        <h3 class="h3"><span class="sr-only">{c.word}: </span>{c.title}</h3>
+        <p>{c.text}</p>
+      </div>
+    </section>
+  ))}
+
+  <section class="band table" data-hdr="var(--rice)" aria-labelledby="table-h">
+    <div class="disc" data-iris><Image src={kebab} alt="Donne Chicken Kebab Biryani in the RNR tin, ready to eat" widths={[480, 800, 1200, 1600]} sizes="(max-width: 760px) 80vw, 40vw" style="object-position: 27% 50%" /></div>
+    <div>
+      <h2 class="h2" id="table-h">Same recipe. New table.</h2>
+      <p class="lead">Today RNR brings the Donne to homes across Bengaluru. The masala is ground fresh, the rice is cooked slowly, and every order is sealed hot in our navy tin.</p>
+      <p class="lead">Some things changed: the kitchen, the packaging, the way you order. The taste didn’t.</p>
+      <p class="acts"><a class="pill" href={site.order.direct} target="_blank" rel="noopener">Order now</a></p>
     </div>
   </section>
 
-  <Chapters />
-  <DonneWay />
-
-  <section class="section said">
-    <div class="sec-head">
-      <h2 class="display h-lg" data-lines><span class="ln"><span>As told by <i>the press</i></span></span></h2>
-      <a class="btn ghost reveal" href="/press/">All coverage <span class="arr" aria-hidden="true">→</span></a>
-    </div>
-    <ul class="quotes" data-stagger>
-      {quotes.map((q) => (
-        <li><a href={q.url} target="_blank" rel="noopener"><span class="eyebrow">{q.outlet}</span><span class="t">{q.title}</span><span class="go" aria-hidden="true">↗</span></a></li>
+  <section class="band dark how" data-hdr="var(--night)" data-hdr-ink="pale" aria-labelledby="how-h">
+    <h2 class="h2" id="how-h">How it’s made.</h2>
+    <ol>
+      {method.map((m, i) => (
+        <li>
+          <div class="still" aria-hidden="true">
+            {i === 0 && <Image class="s-rice" src={rice} alt="" widths={[360, 560]} sizes="260px" />}
+            {i === 1 && <><Image class="s-leaf" src={leaf} alt="" width={240} /><Image class="s-chilli" src={chilli} alt="" width={200} /><Image class="s-anise" src={anise} alt="" width={180} /></>}
+            {i === 2 && <Image class="s-lid" src={lid} alt="" widths={[360, 560]} sizes="260px" />}
+          </div>
+          <h3 class="h3">{m.title}</h3>
+          <p>{m.text}</p>
+        </li>
       ))}
-    </ul>
+    </ol>
+  </section>
+
+  <section class="band press" data-hdr="var(--gold)" aria-labelledby="press-h">
+    <div class="press-top">
+      <h2 class="h2" id="press-h">As told by the press.</h2>
+      <a class="under" href="/press/">All coverage</a>
+    </div>
+    <BigRows rows={rows} />
   </section>
 </Base>
 
 <style>
-  .split { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(32px, 6vw, 100px); align-items: center; }
-  .img { aspect-ratio: 4 / 5; max-width: 520px; }
-  .img img { height: 116%; margin-top: -8%; }
-  .txt p.muted { max-width: 520px; margin-top: 18px; }
-  .txt h2 { margin: 18px 0 8px; }
-  .quotes { list-style: none; display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid rgba(10, 29, 60, .2); }
-  .quotes li { border-bottom: 1px solid rgba(10, 29, 60, .2); }
-  .quotes li:nth-child(odd) { border-right: 1px solid rgba(10, 29, 60, .2); }
-  .quotes a { display: grid; grid-template-columns: 1fr auto; gap: 10px 20px; padding: 32px 28px; transition: background .4s; height: 100%; }
-  .quotes a:hover { background: var(--paper-2); }
-  .quotes .eyebrow { color: var(--clay); grid-column: 1; }
-  .quotes .t { font-family: var(--serif); font-size: clamp(22px, 2.2vw, 32px); line-height: 1.15; grid-column: 1; }
-  .quotes .go { grid-column: 2; grid-row: 1 / span 2; align-self: center; font-size: 22px; transition: transform .4s var(--ease-out); }
-  .quotes a:hover .go { transform: translate(4px, -4px); }
+  .top { background: var(--wine); color: var(--gold); }
+  .top .lead { color: var(--rice); }
+
+  .began { background: var(--rice); display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: center; gap: 48px clamp(40px, 6vw, 112px); }
+  .began .say { font-size: clamp(30px, 3.6vw, 60px); line-height: 1.06; text-wrap: pretty; max-width: 15em; }
+  .began .disc { width: min(100%, 560px); justify-self: end; }
+
+  /* a chapter, built like a biryani on the homepage: the round thing sits in front of the lower half of the word */
+  .ch { position: relative; container-type: inline-size; background: var(--bg); color: var(--ink); padding: calc(var(--header-h) + 28px) var(--side) clamp(40px, 6svh, 64px); overflow: hidden; }
+  .scene { --F: min(calc(93cqi / var(--wide)), 41svh); display: flex; flex-direction: column; align-items: center; }
+  .word { color: var(--fg); font-size: var(--F); line-height: .78; white-space: nowrap; }
+  .art { position: relative; width: min(78cqi, 46svh); margin-top: calc(var(--F) * -.36); }
+  .ch.dark { color: var(--rice); --focus: var(--gilt); }
+  .roll :global(img) { width: 100%; height: auto; filter: drop-shadow(0 26px 22px rgb(14 10 20 / .4)); }
+  .ch .disc { border: clamp(8px, 1vw, 14px) solid var(--rice); }
+  .cap { max-width: 25em; margin-top: 32px; }
+  .cap .h3 { font-size: clamp(26px, 2.4vw, 38px); }
+  .cap p { margin-top: 8px; font-size: clamp(17px, 1.3vw, 19px); line-height: 1.45; font-weight: 500; }
+  /* on wide screens each chapter fills the screen and its caption sits bottom left, like a biryani's */
+  @media (min-width: 761px) and (min-aspect-ratio: 1 / 1) {
+    .ch { min-height: min(100svh, 1040px); padding-top: calc(var(--header-h) + 2svh); }
+    .art { width: min(42cqi, 54svh); }
+    .cap { position: absolute; left: var(--side); bottom: clamp(32px, 6svh, 64px); max-width: min(25em, 28cqi); margin: 0; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .roll { rotate: calc((1 - var(--p, 1)) * -70deg); scale: calc(.82 + var(--p, 1) * .18); }
+  }
+
+  .table { background: var(--rice); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; gap: 48px clamp(40px, 6vw, 112px); }
+  .table .disc { width: min(100%, 560px); }
+  .table .h2 { color: var(--wine); max-width: 8em; }
+  .table .lead { margin-top: 20px; }
+  .table .acts { margin-top: 30px; }
+
+  .how { background: var(--night); }
+  .how .h2 { color: var(--gold); }
+  .how ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px clamp(28px, 4vw, 72px); margin-top: clamp(40px, 5vw, 80px); }
+  .still { position: relative; height: clamp(170px, 15vw, 230px); margin-bottom: 24px; }
+  .still :global(img) { position: absolute; height: auto; filter: drop-shadow(0 16px 14px rgb(0 0 0 / .45)); }
+  .still :global(:is(.s-rice, .s-lid)) { width: auto; height: auto; max-width: 100%; max-height: 100%; bottom: 0; left: 0; }
+  .still :global(.s-leaf) { width: 42%; max-width: 150px; left: 0; bottom: 18%; rotate: -24deg; }
+  .still :global(.s-chilli) { width: 15%; max-width: 64px; left: 36%; bottom: 4%; rotate: 52deg; }
+  .still :global(.s-anise) { width: 26%; max-width: 96px; left: 58%; bottom: 30%; rotate: 18deg; }
+  .how .h3 { color: var(--gold); font-size: clamp(24px, 2vw, 32px); }
+  .how p { margin-top: 10px; color: var(--dim); font-size: 17px; line-height: 1.5; max-width: 24em; }
+
+  .press { background: var(--gold); --row-big: var(--wine); }
+  .press-top { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 16px 40px; margin-bottom: clamp(32px, 4vw, 56px); }
+  .press .h2 { color: var(--ink); max-width: 9em; }
+  .press .under { font-size: 18px; }
+
   @media (max-width: 900px) {
-    .split { grid-template-columns: 1fr; }
-    .quotes { grid-template-columns: 1fr; }
-    .quotes li:nth-child(odd) { border-right: 0; }
-    .quotes a { padding: 26px 0; }
+    .began, .table { grid-template-columns: minmax(0, 1fr); }
+    .began .disc { justify-self: center; width: min(86%, 480px); }
+    .table .disc { justify-self: center; width: min(86%, 480px); }
+    .how ol { grid-template-columns: minmax(0, 1fr); }
   }
 </style>

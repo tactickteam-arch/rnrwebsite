@@ -1,92 +1,224 @@
 ---
+// The menu. It opens on the tin's own navy with gold type, like the lid. The seven biryanis sit on
+// the colours they wear on the homepage, each word stretching out as its row passes the middle of
+// the screen. Starters come on rice and curries on curry-leaf green.
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import PageHero from '../components/PageHero.astro';
+import VegMark from '../components/ui/VegMark.astro';
 import { categories, dishes } from '../data/menu';
 import { site } from '../data/site';
-import kebab from '../assets/img/donne-chicken-kebab-biryani.jpg';
+
+const of = (id: string) => dishes.filter((d) => d.category === id);
+const cat = Object.fromEntries(categories.map((c) => [c.id, c]));
+const biryanis = of('biryani');
+const plates = [
+  { ...cat.starters, items: of('starters'), cls: 'starters', hdr: 'var(--rice)', pale: false },
+  { ...cat.curries, items: of('curries'), cls: 'curries dark', hdr: 'var(--forest)', pale: true },
+];
 ---
-<Base title="Menu" description="The RNR Biryani menu: Donne Mutton, Chicken, Kebab, Lollipop, Egg and Veg Biryani, plus starters and Naati-style curries. Order online in Bengaluru.">
-  <PageHero eyebrow="The menu" lines={['Everything,', '<i>slow-cooked.</i>']} lede="Donne Biryanis, starters to share and Naati-style curries. Prices and today's availability are on our order page." image={kebab} alt="Donne Chicken Kebab Biryani">
-    <div class="hero-ctas reveal">
-      <a class="btn" href={site.order.direct} target="_blank" rel="noopener">Order online <span class="arr" aria-hidden="true">→</span></a>
+<Base title="Menu" description="The RNR Biryani menu: Donne Mutton, Chicken, Kebab, Lollipop, Egg and Veg Biryani, plus starters and Naati-style curries. Order online in Bengaluru." themeColor="#1b1f4e">
+  <section class="intro dark top" data-hdr="var(--ink)" data-hdr-ink="pale" style="--wd:4.87;--wm:2.716">
+    <h1 class="title breathe"><span>Pick your</span><span>Donne.</span></h1>
+    <div class="row">
+      <p class="lead">Seven biryanis from the family recipe, starters to share and Naati-style curries to go with them. You’ll see prices and today’s availability when you order.</p>
+      <p class="acts"><a class="pill pale" href={site.order.direct} target="_blank" rel="noopener">Order online</a></p>
     </div>
-  </PageHero>
+  </section>
 
-  <nav class="tabs" aria-label="Menu categories">
-    <div class="tabs-in">
-      {categories.map((c, i) => <a href={`#${c.id}`} data-menu-tab={c.id} aria-current={i === 0 ? 'true' : 'false'}>{c.label}</a>)}
+  <div class="menu" data-menu>
+    <div class="bar">
+      <div class="bar-in">
+        <nav class="tabs" aria-label="Menu sections">
+          {categories.map((c, i) => <a href={`#${c.id}`} data-tab={c.id} aria-current={i === 0 ? 'true' : undefined}>{c.label}</a>)}
+        </nav>
+        <button class="vegbtn" type="button" data-veg-toggle aria-pressed="false"><i class="mark veg" aria-hidden="true"></i>Veg<span class="only"> only</span></button>
+      </div>
     </div>
-    <button class="vegbtn" data-veg-toggle aria-pressed="false"><i class="vg veg" aria-hidden="true"></i> Veg only</button>
-  </nav>
 
-  {categories.map((c) => (
-    <section class="cat" id={c.id} data-menu-section>
-      <header class="cat-head">
-        <h2 class="display h-lg" data-lines><span class="ln"><span set:html={c.label.replace('Donne ', '<i>Donne</i> ')} /></span></h2>
-        <p class="muted reveal">{c.blurb}</p>
+    <section class="cat biryani dark" id="biryani" data-section data-hdr="var(--ink)" data-hdr-ink="pale" aria-labelledby="biryani-h">
+      <header class="cat-top">
+        <h2 class="h2" id="biryani-h">{cat.biryani.label}</h2>
+        <p class="lead">{cat.biryani.blurb}</p>
       </header>
-      <ul class="grid" data-stagger>
-        {dishes.filter((d) => d.category === c.id).map((d) => (
-          <li class="card" data-dish data-veg={String(d.veg)}>
-            <div class="arch ph-img"><Image src={d.image} alt={d.name} widths={[360, 600]} sizes="(max-width: 600px) 90vw, (max-width: 1100px) 45vw, 28vw" /></div>
-            <div class="meta">
-              <h3>{d.name}</h3>
-              <i class={`vg ${d.veg ? 'veg' : 'non'}`} role="img" aria-label={d.veg ? 'Vegetarian' : 'Non-vegetarian'}></i>
+      <ul class="tins">
+        {biryanis.map((d) => (
+          <li class:list={{ dark: d.look!.dark }} data-dish data-veg={String(d.veg)} style={`--bg:${d.look!.bg};--fg:${d.look!.fg};--wide:${d.look!.wide}`}>
+            <div class="show" aria-hidden="true">
+              <span class="big word">{d.look!.word}</span>
+              <Image class="cut" src={d.cut} alt="" widths={[320, 520, 760, 1000]} sizes="(max-width: 999px) 40vw, 21vw" />
             </div>
-            <p class="muted">{d.desc}</p>
-            <div class="foot">
-              <span class="price">{d.price ? `₹${d.price}` : 'See price on order page'}</span>
-              <a class="add" href={site.order.direct} target="_blank" rel="noopener" aria-label={`Order ${d.name}`}>Order <span aria-hidden="true">→</span></a>
+            <div class="info">
+              <h3 class="h3">{d.name}</h3>
+              <p><VegMark veg={d.veg} /> {d.desc}</p>
+              <a class:list={['pill', 'sm', { pale: d.look!.dark }]} href={site.order.direct} target="_blank" rel="noopener" aria-label={`Order ${d.name}`}>Order</a>
             </div>
           </li>
         ))}
+        <li class="crowd">
+          <p class="say">Feeding a crowd?</p>
+          <p>Call us for bulk orders and events, and we’ll plan the tins with you.</p>
+          <a class="pill sm pale" href={site.phoneHref} aria-label={`Call us on ${site.phone}`}>Call us</a>
+        </li>
       </ul>
-      <p class="empty muted" data-empty hidden>No vegetarian dishes in this section.</p>
     </section>
-  ))}
 
-  <section class="band">
-    <p class="eyebrow">Ready?</p>
-    <h2 class="display h-lg" data-lines><span class="ln"><span>Your Donne is a</span></span><span class="ln"><span><i>tap away.</i></span></span></h2>
-    <a class="btn gold" href={site.order.direct} target="_blank" rel="noopener">Order now <span class="arr" aria-hidden="true">→</span></a>
-  </section>
+    {plates.map((c) => (
+      <section class:list={['cat', 'plates', c.cls]} id={c.id} data-section data-hdr={c.hdr} data-hdr-ink={c.pale ? 'pale' : undefined} aria-labelledby={`${c.id}-h`}>
+        <header class="cat-top">
+          <h2 class="h2" id={`${c.id}-h`}>{c.label}</h2>
+          <p class="lead">{c.blurb}</p>
+        </header>
+        <ul class="dishes">
+          {c.items.map((d) => (
+            <li data-dish data-veg={String(d.veg)}>
+              <div class="pic"><Image src={d.cut} alt="" widths={[260, 420, 520]} sizes="240px" /></div>
+              <h3 class="h3">{d.name}</h3>
+              <p><VegMark veg={d.veg} /> {d.desc}</p>
+              <a class:list={['pill', 'sm', { pale: c.pale }]} href={site.order.direct} target="_blank" rel="noopener" aria-label={`Order ${d.name}`}>Order</a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
 </Base>
 
-<style>
-  .hero-ctas { margin-top: 30px; }
-  .tabs { position: sticky; top: 62px; z-index: 30; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px var(--gutter); background: rgba(243, 235, 221, .92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid rgba(10, 29, 60, .12); }
-  .tabs-in { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
-  .tabs-in::-webkit-scrollbar { display: none; }
-  .tabs-in a { padding: 10px 18px; border-radius: 999px; font-weight: 600; font-size: 14px; white-space: nowrap; border: 1px solid transparent; transition: background .3s, color .3s; }
-  .tabs-in a:hover { border-color: rgba(10, 29, 60, .3); }
-  .tabs-in a[aria-current="true"] { background: var(--ink); color: var(--paper); }
-  .vegbtn { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px; border: 1px solid rgba(10, 29, 60, .3); font-weight: 600; font-size: 14px; white-space: nowrap; }
-  .vegbtn[aria-pressed="true"] { background: var(--veg); border-color: var(--veg); color: #fff; }
-  .vegbtn[aria-pressed="true"] .vg { color: #fff; }
+<script>
+  const menu = document.querySelector<HTMLElement>('[data-menu]')!;
+  const strip = menu.querySelector<HTMLElement>('.tabs')!;
+  const tabs = [...menu.querySelectorAll<HTMLAnchorElement>('[data-tab]')];
+  const sections = [...menu.querySelectorAll<HTMLElement>('[data-section]')];
+  let current = sections[0];
 
-  .cat { padding: clamp(70px, 9vw, 120px) var(--gutter) 0; scroll-margin-top: 130px; }
-  .cat:last-of-type { padding-bottom: clamp(70px, 9vw, 120px); }
-  .cat-head { display: flex; justify-content: space-between; align-items: end; gap: 20px; flex-wrap: wrap; margin-bottom: 44px; }
-  .grid { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 48px clamp(20px, 3vw, 40px); }
-  .card { display: flex; flex-direction: column; gap: 10px; }
-  .card[hidden] { display: none; }
-  .ph-img { aspect-ratio: 4 / 4.6; margin-bottom: 10px; }
-  .ph-img img { transition: transform 1s var(--ease-out); }
-  .card:hover .ph-img img { transform: scale(1.06); }
-  .meta { display: flex; justify-content: space-between; align-items: start; gap: 12px; }
-  h3 { font-family: var(--serif); font-weight: 400; font-size: 26px; line-height: 1.08; letter-spacing: -.01em; }
-  .meta .vg { margin-top: 6px; }
-  .card > p { font-size: 15px; }
-  .foot { margin-top: auto; padding-top: 12px; border-top: 1px solid rgba(10, 29, 60, .15); display: flex; justify-content: space-between; align-items: center; font-size: 13px; }
-  .price { color: var(--ink-soft); }
-  .add { font-weight: 600; letter-spacing: .12em; text-transform: uppercase; font-size: 12px; color: var(--clay); }
-  .add span { display: inline-block; transition: transform .3s; }
-  .add:hover span { transform: translateX(4px); }
-  .empty { padding: 20px 0; }
-  .band { background: var(--ink); color: var(--paper); text-align: center; padding: clamp(90px, 12vw, 160px) var(--gutter); display: flex; flex-direction: column; align-items: center; gap: 28px; }
-  .band .eyebrow { color: var(--gold); }
-  .band h2 :global(i) { color: var(--gold-soft); }
-  @media (max-width: 900px) { .tabs { top: 56px; } }
-  @media (max-width: 520px) { .vegbtn { padding: 9px 12px; } .tabs-in a { padding: 9px 13px; } }
+  // The active tab is the last section whose top has passed the upper third of the screen.
+  function spy() {
+    const line = window.innerHeight * 0.35;
+    const next = sections.filter((s) => s.getBoundingClientRect().top <= line).pop() ?? sections[0];
+    if (next === current) return;
+    current = next;
+    for (const t of tabs) {
+      const on = t.dataset.tab === current.id;
+      if (on) t.setAttribute('aria-current', 'true'); else t.removeAttribute('aria-current');
+      if (on) strip.scrollTo({ left: t.offsetLeft - (strip.clientWidth - t.offsetWidth) / 2, behavior: 'smooth' });
+    }
+  }
+  window.addEventListener('scroll', spy, { passive: true });
+  spy();
+
+  const veg = menu.querySelector<HTMLButtonElement>('[data-veg-toggle]')!;
+  veg.addEventListener('click', () => {
+    const on = veg.getAttribute('aria-pressed') !== 'true';
+    const stuck = menu.getBoundingClientRect().top < 0;
+    const keep = current;
+    veg.setAttribute('aria-pressed', String(on));
+    menu.classList.toggle('veg-only', on);
+    menu.querySelectorAll<HTMLElement>('[data-dish]').forEach((d) => { d.hidden = on && d.dataset.veg !== 'true'; });
+    // the page just changed height: stay on the section being read
+    if (stuck) keep.scrollIntoView({ behavior: 'instant', block: 'start' });
+    spy();
+  });
+
+  // each row of tins stretches its words out while it crosses the middle of the screen
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('on', e.isIntersecting)), { rootMargin: '-38% 0px -38% 0px' });
+    menu.querySelectorAll('.tins > li[data-dish]').forEach((el) => io.observe(el));
+  }
+</script>
+
+<style>
+  .top { background: var(--ink); color: var(--gold); padding-bottom: 32px; }
+  .row { display: flex; justify-content: space-between; align-items: end; gap: 24px 48px; flex-wrap: wrap; }
+  .row .lead { color: var(--rice); }
+
+  /* the section tabs float as one rice-coloured capsule under the header */
+  .bar { position: sticky; top: calc(var(--header-h) + 8px); z-index: 30; display: flex; justify-content: center; padding: 0 var(--side); margin-bottom: -60px; pointer-events: none; }
+  .bar-in { pointer-events: auto; display: flex; align-items: center; gap: 6px; max-width: 100%; padding: 5px; border-radius: 999px; background: var(--rice); color: var(--ink); box-shadow: 0 0 0 1px rgb(201 162 76 / .4), 0 12px 30px -14px rgb(14 17 51 / .7); }
+  .tabs { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; border-radius: 999px; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tabs a, .vegbtn { display: inline-flex; align-items: center; height: 44px; padding: 0 18px; border-radius: 999px; font-weight: 600; font-size: 15px; white-space: nowrap; transition: background-color .2s, color .2s, box-shadow .2s; }
+  .tabs a:hover { background: rgb(27 31 78 / .08); }
+  .tabs a[aria-current="true"] { background: var(--ink); color: var(--rice); }
+  .vegbtn { gap: 8px; flex-shrink: 0; box-shadow: inset 0 0 0 2px rgb(27 31 78 / .18); }
+  .vegbtn .only { margin-left: -4px; }
+  .vegbtn:hover { box-shadow: inset 0 0 0 2px var(--ink); }
+  .vegbtn[aria-pressed="true"] { background: var(--leaf); color: var(--rice); box-shadow: none; }
+
+  /* a tab click parks the heading just under the capsule */
+  .cat { --top: clamp(96px, 9vw, 140px); padding: var(--top) var(--side) clamp(64px, 8vw, 120px); scroll-margin-top: calc(84px - var(--top)); }
+  .cat-top { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 12px 48px; margin-bottom: clamp(28px, 3.4vw, 52px); }
+  .cat-top .lead { max-width: 22em; }
+
+  /* ---- biryanis: a wall of the seven colours, edge to edge */
+  .biryani { --top: 92px; background: var(--ink); padding-inline: 0; padding-bottom: 0; }
+  .biryani .cat-top { padding-inline: var(--side); color: var(--gold); }
+  .biryani .cat-top .lead { color: var(--rice); }
+  .tins { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .tins > li { container-type: inline-size; position: relative; display: flex; flex-direction: column; background: var(--bg); color: var(--ink); --focus: var(--ink); overflow: hidden; }
+  .tins > li.dark { color: var(--rice); --focus: var(--gilt); }
+  .show { position: relative; aspect-ratio: 1 / .84; }
+  .word { position: absolute; left: 50%; top: 7cqi; translate: -50% 0; font-size: calc(90cqi / var(--wide)); font-stretch: 75%; line-height: .8; white-space: nowrap; color: var(--fg); }
+  .show :global(.cut) { position: absolute; left: 12%; top: 25%; width: 76%; height: 75%; object-fit: contain; object-position: 50% 100%; filter: drop-shadow(0 18px 16px rgb(8 4 10 / .4)); }
+  .info { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto 1fr; align-items: end; gap: 6px 14px; padding: 4cqi 7cqi 7cqi; }
+  .info .h3 { grid-column: 1 / -1; align-self: start; }
+  .info p { font-size: 15px; line-height: 1.4; font-weight: 500; }
+  .info .pill { align-self: end; }
+  @media (prefers-reduced-motion: no-preference) {
+    .word { transition: font-stretch .7s var(--ease); }
+    .show :global(.cut) { transition: transform .6s var(--spring); }
+    .tins > li:global(.on) .word { font-stretch: 125%; }
+    @media (hover: hover) {
+      .tins > li:hover .word { font-stretch: 125%; }
+      .tins > li:hover :global(.cut) { transform: translateY(-4%) rotate(-4deg); }
+    }
+  }
+  @media (prefers-reduced-motion: reduce) { .word { font-stretch: 100%; } }
+  .tins > .crowd { justify-content: flex-end; gap: 14px; padding: clamp(18px, 2.4vw, 36px); background: var(--ink); color: var(--rice); --focus: var(--gilt); box-shadow: inset 0 0 0 1px rgb(201 162 76 / .3); }
+  .crowd .say { font-size: clamp(30px, 11cqi, 48px); color: var(--gold); }
+  .crowd p:not(.say) { font-weight: 500; max-width: 22em; }
+  .crowd .pill { align-self: flex-start; margin-top: 6px; }
+  .menu:global(.veg-only) .crowd { display: none; }
+  .menu:global(.veg-only) .tins { grid-template-columns: repeat(2, minmax(0, 25%)); justify-content: center; }
+
+  /* ---- starters and curries: the dishes straight on the colour */
+  .starters { background: var(--rice); }
+  .starters .h2 { color: var(--wine); }
+  .curries { background: var(--forest); }
+  .curries .h2 { color: var(--gold); }
+  .dishes { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 48px clamp(20px, 2.4vw, 40px); }
+  .curries .dishes { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .dishes li { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+  .pic { width: 100%; max-width: 260px; aspect-ratio: 1; display: grid; place-items: center; margin-bottom: 8px; }
+  .pic :global(img) { max-height: 100%; width: auto; max-width: 100%; object-fit: contain; filter: drop-shadow(0 16px 14px rgb(40 20 0 / .28)); }
+  .curries .pic :global(img) { filter: drop-shadow(0 16px 14px rgb(0 12 6 / .5)); }
+  .dishes p { font-size: 15px; line-height: 1.4; font-weight: 500; }
+  .dishes .pill { margin-top: auto; }
+  .dishes p + .pill { margin-top: 10px; }
+  @media (prefers-reduced-motion: no-preference) and (hover: hover) {
+    .pic :global(img) { transition: transform .5s var(--spring); }
+    .dishes li:hover .pic :global(img) { transform: rotate(-5deg) scale(1.05); }
+  }
+
+  @media (max-width: 1100px) {
+    .dishes, .curries .dishes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 999px) {
+    .tins { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .menu:global(.veg-only) .tins { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 640px) {
+    .dishes, .curries .dishes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 16px; }
+    .info { grid-template-columns: minmax(0, 1fr); padding: 3cqi 6cqi 7cqi; }
+    .info .h3 { font-size: 18px; }
+    .info p, .dishes p { font-size: 15px; }
+    .crowd p:not(.say) { font-size: 15px; }
+    .bar-in { gap: 4px; }
+    .tabs a, .vegbtn { height: 44px; padding: 0 13px; font-size: 15px; }
+    .vegbtn .only { display: none; }
+  }
+  @media (max-width: 400px) {
+    .tabs a, .vegbtn { padding: 0 11px; }
+  }
+  @media (max-width: 380px) {
+    .tabs { padding-right: 16px; mask-image: linear-gradient(to right, #000 calc(100% - 16px), transparent); -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 16px), transparent); }
+  }
 </style>

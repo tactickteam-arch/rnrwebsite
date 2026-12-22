@@ -3,27 +3,27 @@ import { reviews } from '../data/site';
 // Renders only once real reviews are added to src/data/site.ts
 ---
 {reviews.length > 0 && (
-  <section class="section reviews">
-    <div class="sec-head">
-      <h2 class="display h-lg" data-lines><span class="ln"><span>Said at <i>the table</i></span></span></h2>
-    </div>
-    <div class="grid" data-stagger>
+  <section class="reviews band" data-hdr="var(--gold)" aria-labelledby="reviews-h">
+    <h2 class="sr-only" id="reviews-h">Reviews</h2>
+    <ul>
       {reviews.map((r) => (
-        <figure>
-          <div class="stars" aria-label={`${r.rating} out of 5`}>{'★'.repeat(r.rating)}</div>
-          <blockquote>"{r.quote}"</blockquote>
-          <figcaption><b>{r.name}</b> · {r.source}</figcaption>
-        </figure>
+        <li>
+          <figure>
+            <div class="stars" role="img" aria-label={`${r.rating} out of 5`}>{'★'.repeat(r.rating)}</div>
+            <blockquote class="say">“{r.quote}”</blockquote>
+            <figcaption>{r.name}, on {r.source}</figcaption>
+          </figure>
+        </li>
       ))}
-    </div>
+    </ul>
   </section>
 )}
 
 <style>
-  .reviews { background: var(--paper); }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
-  figure { border-top: 1px solid rgba(10, 29, 60, .25); padding-top: 24px; }
-  .stars { color: var(--gold); letter-spacing: 4px; }
-  blockquote { font-family: var(--serif); font-size: 26px; line-height: 1.2; font-weight: 350; margin: 14px 0 18px; }
-  figcaption { font-size: 14px; color: var(--ink-soft); }
+  .reviews { background: var(--gold); padding-top: 0; }
+  ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 48px clamp(32px, 4vw, 64px); }
+  figure { display: flex; flex-direction: column; gap: 14px; padding-top: 24px; border-top: 1px solid rgb(27 31 78 / .3); }
+  .stars { color: var(--wine); letter-spacing: 3px; font-size: 20px; }
+  blockquote { font-size: clamp(24px, 2.2vw, 32px); line-height: 1.12; text-wrap: pretty; }
+  figcaption { font-weight: 600; }
 </style>
