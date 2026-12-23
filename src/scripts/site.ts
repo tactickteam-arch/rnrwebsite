@@ -283,5 +283,13 @@ form?.addEventListener('submit', (e) => {
   const note = $('[data-note]', form); if (note) note.textContent = 'Your email app should open with your message. If it doesn’t, write to feedback@rnrbiryani.com.';
 });
 
+/* ---------- recommendations row: arrows scroll it a card at a time ---------- */
+const recs = $('[data-recs]');
+if (recs) {
+  const by = (d: number) => recs.scrollBy({ left: d * (recs.querySelector('li')?.getBoundingClientRect().width ?? 300) * 2, behavior: calm ? 'auto' : 'smooth' });
+  $('[data-recs-prev]')?.addEventListener('click', () => by(-1));
+  $('[data-recs-next]')?.addEventListener('click', () => by(1));
+}
+
 /* ---------- the book ---------- */
 initBook();

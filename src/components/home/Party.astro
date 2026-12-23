@@ -1,0 +1,66 @@
+---
+// "Perfect treat for your celebration!": parties and get-togethers, with RNR's film (YouTube, loaded only when played).
+import { Image } from 'astro:assets';
+import poster from '../../assets/v/recs/party.jpg';
+import { site } from '../../data/site';
+---
+<section class="party stack card on-navy" data-zone="contact" aria-labelledby="party-h">
+  <div class="p-in">
+    <div class="p-text">
+      <p class="eyebrow p-eye fade" data-reveal>Perfect treat for your celebration</p>
+      <h2 class="h-serif p-h" id="party-h"><span class="mask rise" data-reveal><span>Catch the</span></span><span class="mask rise" data-reveal style="--i:1"><span><em>biryani party.</em></span></span></h2>
+      <p class="p-p fade" data-reveal style="--d:.25s">Want a vivid and an enticing take on your taste buds, a flavourful journey with authentic Donne Biryani? Want to be left satisfied with scrumptious side dishes and servings? Look no more, as we’re here to serve your get-together.</p>
+      <p class="p-acts fade" data-reveal style="--d:.35s">
+        <a class="pill gold" href="/#contact">Plan a get-together</a>
+        <a class="pill line-gold" href={site.phoneHref}>Call {site.phone}</a>
+      </p>
+    </div>
+    <div class="p-film fade" data-reveal style="--d:.15s" data-film>
+      <button class="p-play" type="button" data-film-play aria-label="Play RNR’s film (YouTube)">
+        <Image src={poster} alt="" widths={[420, 840]} sizes="(max-width: 900px) 80vw, 420px" quality={82} loading="lazy" />
+        <span class="p-ring" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>
+        <span class="p-cap">Watch the film</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<script>
+  const box = document.querySelector<HTMLElement>('[data-film]');
+  box?.querySelector('[data-film-play]')?.addEventListener('click', () => {
+    const f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/5uqubBeH9xo?autoplay=1&rel=0&playsinline=1';
+    f.title = 'RNR Biryani film';
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.allowFullscreen = true;
+    box.replaceChildren(f);
+  });
+</script>
+
+<style>
+  .party { z-index: 6; min-height: 100vh; min-height: 100lvh; display: flex; align-items: center; background: radial-gradient(60% 70% at 78% 40%, #12305e 0%, rgba(18, 48, 94, 0) 70%), var(--navy); color: var(--cream); overflow: hidden; }
+  .p-in { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) 420px; gap: 80px; align-items: center; padding: 120px 140px 80px var(--side); }
+  .p-eye { color: #c9a64a; }
+  .p-h { margin-top: 24px; font-size: 84px; line-height: .98; font-weight: 400; color: #ece9e0; }
+  .p-p { max-width: 560px; margin: 34px 0 0; font-size: 18px; line-height: 1.65; color: var(--muted); }
+  .p-acts { display: flex; flex-wrap: wrap; gap: 14px; margin: 42px 0 0; }
+  .p-acts .pill { height: 58px; padding: 0 30px; font-size: 13px; }
+  .p-film { position: relative; width: 420px; aspect-ratio: 9 / 16; max-height: 76vh; justify-self: end; border-radius: 28px; overflow: hidden; background: #071431; box-shadow: 0 0 0 1px rgba(212, 176, 74, .35), 0 40px 80px -30px rgba(0, 0, 0, .7); }
+  .p-film :global(iframe) { width: 100%; height: 100%; border: 0; }
+  .p-play { position: relative; display: block; width: 100%; height: 100%; padding: 0; border: 0; cursor: pointer; background: none; color: var(--navy); }
+  .p-play :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease), filter .6s; filter: brightness(.82); }
+  .p-play::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7, 20, 49, 0) 50%, rgba(7, 20, 49, .75)); }
+  .p-ring { position: absolute; z-index: 1; left: 50%; top: 50%; width: 92px; height: 92px; margin: -46px 0 0 -46px; display: grid; place-items: center; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 10px rgba(212, 176, 74, .25), 0 20px 40px rgba(0, 0, 0, .4); transition: transform .45s var(--ease), box-shadow .45s; padding-left: 4px; }
+  .p-cap { position: absolute; z-index: 1; left: 0; right: 0; bottom: 30px; text-align: center; font: 700 12.5px/1 var(--sans); letter-spacing: .3em; text-transform: uppercase; color: #f1e9d6; }
+  .p-play:hover :global(img) { transform: scale(1.05); filter: brightness(.95); }
+  .p-play:hover .p-ring { transform: scale(1.1); box-shadow: 0 0 0 16px rgba(212, 176, 74, .22), 0 24px 48px rgba(0, 0, 0, .45); }
+  @media (max-width: 1180px) { .p-in { padding: 120px 40px 80px; grid-template-columns: minmax(0, 1fr) 340px; gap: 40px; } .p-film { width: 340px; } .p-h { font-size: 64px; } }
+  @media (max-width: 900px) {
+    .party { min-height: 0; }
+    .p-in { grid-template-columns: 1fr; padding: calc(96px + env(safe-area-inset-top)) var(--side) 70px; gap: 40px; }
+    .p-h { font-size: 50px; }
+    .p-p { font-size: 16px; margin-top: 20px; }
+    .p-acts .pill { flex: 1 1 100%; height: 54px; }
+    .p-film { width: min(78vw, 330px); justify-self: center; max-height: none; }
+  }
+</style>

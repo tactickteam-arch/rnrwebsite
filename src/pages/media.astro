@@ -1,13 +1,21 @@
 ---
 import Base from '../layouts/Base.astro';
 import Footer from '../components/Footer.astro';
+import { Image, getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import { press, site } from '../data/site';
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/v/press/*.jpg', { eager: true });
+const clip = (n: string) => files[Object.keys(files).find((k) => k.endsWith(`/${n}.jpg`)) ?? '']!.default;
+const clips = await Promise.all([
+  ['news-trail', 'News Trail, 3 March 2022'], ['prajavani', 'Prajavani, 23 April 2022'], ['eenadu', 'Eenadu (Telugu), Vasundhara'],
+  ['eesanje', 'Eesanje (Kannada)'], ['vt-news', 'VT News (Kannada)'], ['kannada', 'In Kannada print'],
+].map(async ([n, cap]) => ({ n, cap, src: clip(n), big: (await getImage({ src: clip(n), width: 1400, format: 'webp', quality: 85 })).src })));
 ---
 <Base title="Media" description="RNR Biryani in the news: The Better India, YourStory, ET Hospitality, Hotelier India, Curly Tales and more." current="media">
   <section class="m-top on-navy">
     <p class="eyebrow">In the media</p>
     <h1 class="h-serif">People are <em>talking.</em></h1>
-    <p class="m-lead">Stories about RNR, the grandmother’s recipe and the women who brought Donne Biryani to Bengaluru.</p>
+    <p class="m-lead">News has covered it all: stories about RNR, the grandmother’s recipe and the women who brought Donne Biryani to Bengaluru.</p>
   </section>
   <section class="m-list stack card paper">
     <ul>
@@ -15,10 +23,25 @@ import { press, site } from '../data/site';
         <li><a href={p.url} target="_blank" rel="noopener"><span class="m-out">{p.outlet}</span><span class="m-title">{p.title}</span><span class="m-go" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
       ))}
     </ul>
+    <h2 class="h-serif m-print">In <em>print</em></h2>
+    <ul class="m-clips">
+      {clips.map((c) => (
+        <li><button type="button" data-clip={c.big} data-cap={c.cap}><Image src={c.src} alt={`${c.cap}: newspaper article about RNR`} widths={[320, 640]} sizes="(max-width: 900px) 44vw, 320px" quality={80} loading="lazy" /><span>{c.cap}</span></button></li>
+      ))}
+    </ul>
     <p class="m-note">Writing about us? Email <a href={`mailto:${site.email}`}>{site.email}</a> or call <a href={site.phoneHref}>{site.phone}</a>.</p>
   </section>
   <Footer />
+  <dialog class="m-view" data-view slot="after"><button class="m-x" type="button" data-view-close aria-label="Close">×</button><img alt="" data-view-img /><p data-view-cap></p></dialog>
 </Base>
+
+<script>
+  const dlg = document.querySelector<HTMLDialogElement>('[data-view]')!;
+  const im = dlg.querySelector<HTMLImageElement>('[data-view-img]')!, cap = dlg.querySelector<HTMLElement>('[data-view-cap]')!;
+  document.querySelectorAll<HTMLButtonElement>('[data-clip]').forEach((b) => b.addEventListener('click', () => { im.src = b.dataset.clip!; im.alt = b.dataset.cap!; cap.textContent = b.dataset.cap!; dlg.showModal(); }));
+  dlg.querySelector('[data-view-close]')!.addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+</script>
 
 <style>
   .m-top { position: relative; z-index: 1; padding: 220px var(--side) 120px; background: var(--navy); color: var(--cream); text-align: center; }
@@ -36,7 +59,22 @@ import { press, site } from '../data/site';
   .m-go { justify-self: end; font-size: 20px; color: var(--gold-deep); }
   .m-note { max-width: 1100px; margin: 50px auto 0; color: var(--para); }
   .m-note a { color: var(--gold-deep); }
+  .m-print { max-width: 1100px; margin: 90px auto 0; font-size: 52px; line-height: 1; color: var(--navy-ink); }
+  .m-clips { list-style: none; max-width: 1100px; margin: 34px auto 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+  .m-clips button { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; text-align: left; color: var(--navy-ink); }
+  .m-clips :global(img) { width: 100%; height: 300px; object-fit: cover; object-position: top; border-radius: 14px; box-shadow: 0 24px 40px -24px rgba(40, 30, 10, .45); transition: transform .6s var(--ease); }
+  .m-clips button:hover :global(img) { transform: translateY(-6px); }
+  .m-clips span { display: block; margin-top: 14px; font: 500 20px/1.2 var(--serif); }
+  .m-view { max-width: min(92vw, 1000px); max-height: 92vh; padding: 0; border: 0; border-radius: 16px; background: var(--navy); color: var(--cream); overflow: auto; }
+  .m-view::backdrop { background: rgba(9, 22, 50, .88); }
+  .m-view img { width: 100%; height: auto; }
+  .m-view p { margin: 0; padding: 14px 20px 18px; font: 500 18px/1.3 var(--serif); }
+  .m-x { position: sticky; top: 10px; float: right; margin: 10px 10px -56px 0; width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(212, 176, 74, .7); background: rgba(10, 28, 60, .85); color: var(--gold-2); font-size: 26px; line-height: 1; cursor: pointer; z-index: 1; }
   @media (max-width: 900px) {
+    .m-print { margin-top: 60px; font-size: 38px; }
+    .m-clips { grid-template-columns: 1fr 1fr; gap: 16px; }
+    .m-clips :global(img) { height: 220px; }
+    .m-clips span { font-size: 16px; }
     .m-top { padding: 150px var(--side) 80px; }
     .m-top h1 { font-size: 52px; }
     .m-list { padding: 50px var(--side) 90px; }
