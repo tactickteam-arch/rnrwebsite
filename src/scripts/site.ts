@@ -70,15 +70,26 @@ const story = $('[data-story]');
 const states = $$('[data-st]');
 const emblem = $('[data-emblem]');
 const emSvg = emblem?.querySelector('svg') as SVGSVGElement | null;
-let stateNow = 0, rot = 0;
+let stateNow = 0, shown = 0, swapTimer = 0, spinTo = 0;
+// One chapter on screen at a time: the old one leaves completely before the next one comes in.
+const show = (n: number) => {
+  states.forEach((st, i) => {
+    const on = i === n;
+    st.classList.toggle('now', on); if (!on) st.classList.remove('out');
+    on ? st.removeAttribute('aria-hidden') : st.setAttribute('aria-hidden', 'true');
+    const b = st.querySelector<HTMLElement>('[data-open-menu]'); if (b) on ? b.removeAttribute('tabindex') : b.setAttribute('tabindex', '-1');
+  });
+  shown = n;
+};
 const setState = (n: number) => {
   if (n === stateNow) return;
-  const old = states[stateNow], next = states[n];
-  old.classList.remove('now'); old.classList.add('out'); old.setAttribute('aria-hidden', 'true');
-  old.querySelector<HTMLElement>('[data-open-menu]')?.setAttribute('tabindex', '-1');
-  setTimeout(() => old.classList.remove('out'), 650);
-  setTimeout(() => { next.classList.add('now'); next.removeAttribute('aria-hidden'); next.querySelector<HTMLElement>('[data-open-menu]')?.removeAttribute('tabindex'); }, calm ? 0 : 380);
-  stateNow = n;
+  spinTo += 30 * Math.sign(n - stateNow); stateNow = n;
+  clearTimeout(swapTimer);
+  if (calm) { show(n); return; }
+  const leaving = states[shown];
+  states.forEach((st) => st.classList.remove('out'));
+  leaving.classList.remove('now'); leaving.classList.add('out'); leaving.setAttribute('aria-hidden', 'true');
+  swapTimer = window.setTimeout(() => show(stateNow), 460);
 };
 const buildEmblem = () => {
   if (!emblem || emblem.classList.contains('built')) return;
@@ -105,15 +116,10 @@ const frame = () => {
     const k = Math.min(1, Math.max(0, (vh - r.top) / vh));
     stacks[i].style.setProperty('--dim', (k * .62).toFixed(3));
   }
-  // story chapters follow the scroll through the run below it
+  // the story's chapter is set by where the page sits in its run (each scroll step moves one chapter, see below)
   if (story && storyRun) {
-    const start = flowTop(story), run = storyRun.offsetHeight;
-    const p = (y - start) / run;
-    setState(p < .3 ? 0 : p < .64 ? 1 : 2);
-    const target = ((y - start) / vh) * 14 + stateNow * 30;
-    rot = calm ? target : rot + (target - rot) * .1;
-    emSvg?.style.setProperty('--rot', `${rot.toFixed(2)}deg`);
-    if (Math.abs(target - rot) > .05) tick();
+    const s0 = flowTop(story);
+    setState(y < s0 + vh * .5 ? 0 : y < s0 + vh * 1.5 ? 1 : 2);
   }
   // the bar arrives once the hero has gone
   if (bar && !bar.dataset.fixed) bar.classList.toggle('on', phone() || !hero || y > hero.offsetHeight - 110);
@@ -129,6 +135,72 @@ addEventListener('scroll', tick, { passive: true });
 addEventListener('resize', () => { sizeStacks(); tick(); });
 sizeStacks(); frame();
 addEventListener('load', () => { sizeStacks(); tick(); });
+
+/* ---------- the emblem keeps turning; it spins one figure further at each chapter ---------- */
+let spin = 0, turn = 0, last = 0, spinning = false;
+const spinLoop = (t: number) => {
+  const dt = last ? Math.min(64, t - last) : 16; last = t;
+  turn += dt * .006; // 6° a second, always
+  spin += (spinTo - spin) * Math.min(1, dt * .006);
+  emSvg?.style.setProperty('--rot', `${(turn + spin).toFixed(2)}deg`);
+  if (spinning) requestAnimationFrame(spinLoop); else last = 0;
+};
+if (story && emSvg && !calm) new IntersectionObserver(([e]) => {
+  if (e.isIntersecting && !spinning) { spinning = true; requestAnimationFrame(spinLoop); } else if (!e.isIntersecting) spinning = false;
+}).observe(story);
+
+/* ---------- story: every scroll gesture moves exactly one chapter, three in all ---------- */
+if (story && storyRun) {
+  const vh = () => innerHeight;
+  const snaps = () => { const s0 = flowTop(story); return [s0, s0 + vh(), s0 + vh() * 2]; };
+  let lock = 0, lastWheel = 0, lastDelta = 0, held = false;
+  const busy = () => html.style.overflow === 'hidden';
+  // where should a step in this direction take the page? null = let it scroll normally
+  const stepTarget = (dir: number): number | null => {
+    const [a, b, c] = snaps(), y = scrollY, e = 4;
+    if (dir > 0) {
+      if (y > a - vh() * 1.02 && y < a - e) return a;           // arriving from the hero
+      if (y >= a - e && y < b - e) return b;
+      if (y >= b - e && y < c - e) return c;
+      if (y >= c - e && y < c + vh() - e) return c + vh();      // last chapter: the next section slides fully over
+      return null;
+    }
+    if (y > c + e && y <= c + vh() + e) return c;              // coming back up from the next section
+    if (y > b + e && y <= c + e) return b;
+    if (y > a + e && y <= b + e) return a;
+    return null;
+  };
+  const step = (t: number) => { lock = performance.now() + (calm ? 300 : 1050); scrollTo({ top: t, behavior: calm ? 'auto' : 'smooth' }); };
+  const inZone = () => { const [a, , c] = snaps(); return scrollY > a - vh() * 1.02 && scrollY < c + vh() * 1.02; };
+  addEventListener('wheel', (e) => {
+    if (busy() || e.ctrlKey) return;
+    const now = performance.now(), d = Math.abs(e.deltaY);
+    const fresh = now - lastWheel > 180 || d > lastDelta * 1.7 + 6; // a new flick, not the tail of the last one
+    lastWheel = now; lastDelta = d;
+    if (!d) return;
+    if (!fresh || now < lock) { if (held || (now < lock && inZone())) e.preventDefault(); return; } // the rest of a flick we already used
+    const t = stepTarget(Math.sign(e.deltaY));
+    held = t !== null;
+    if (t === null) return;
+    e.preventDefault(); step(t);
+  }, { passive: false });
+  let ty = 0, tDir = 0, tCaught = false;
+  addEventListener('touchstart', (e) => { ty = e.touches[0].clientY; tDir = 0; tCaught = false; }, { passive: true });
+  addEventListener('touchmove', (e) => {
+    if (busy()) return;
+    const dy = ty - e.touches[0].clientY;
+    if (!tDir && Math.abs(dy) > 6) { tDir = Math.sign(dy); tCaught = performance.now() < lock ? inZone() : stepTarget(tDir) !== null; }
+    if (tCaught) e.preventDefault();
+  }, { passive: false });
+  addEventListener('touchend', () => { if (!tCaught || performance.now() < lock) return; const t = stepTarget(tDir); if (t !== null) step(t); });
+  addEventListener('keydown', (e) => {
+    if (busy() || (e.target as HTMLElement).closest('input, textarea, select, [contenteditable]')) return;
+    const dir = ['ArrowDown', 'PageDown', ' '].includes(e.key) ? (e.shiftKey && e.key === ' ' ? -1 : 1) : ['ArrowUp', 'PageUp'].includes(e.key) ? -1 : 0;
+    if (!dir) return;
+    if (performance.now() < lock && inZone()) { e.preventDefault(); return; }
+    const t = stepTarget(dir); if (t !== null) { e.preventDefault(); step(t); }
+  });
+}
 
 /* ---------- reveals ---------- */
 const io = new IntersectionObserver((entries) => {
