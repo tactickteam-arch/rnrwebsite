@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import Footer from '../components/Footer.astro';
+import { press, site } from '../data/site';
+---
+<Base title="Media" description="RNR Biryani in the news: The Better India, YourStory, ET Hospitality, Hotelier India, Curly Tales and more." current="media">
+  <section class="m-top on-navy">
+    <p class="eyebrow">In the media</p>
+    <h1 class="h-serif">People are <em>talking.</em></h1>
+    <p class="m-lead">Stories about RNR, the grandmother’s recipe and the women who brought Donne Biryani to Bengaluru.</p>
+  </section>
+  <section class="m-list stack card paper">
+    <ul>
+      {press.map((p) => (
+        <li><a href={p.url} target="_blank" rel="noopener"><span class="m-out">{p.outlet}</span><span class="m-title">{p.title}</span><span class="m-go" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+      ))}
+    </ul>
+    <p class="m-note">Writing about us? Email <a href={`mailto:${site.email}`}>{site.email}</a> or call <a href={site.phoneHref}>{site.phone}</a>.</p>
+  </section>
+  <Footer />
+</Base>
+
+<style>
+  .m-top { position: relative; z-index: 1; padding: 220px var(--side) 120px; background: var(--navy); color: var(--cream); text-align: center; }
+  .m-top .eyebrow { color: #c9a64a; letter-spacing: .45em; }
+  .m-top h1 { margin-top: 24px; font-size: 84px; line-height: 1; font-weight: 400; color: #ece9e0; }
+  .m-lead { max-width: 560px; margin: 28px auto 0; font-size: 18px; line-height: 1.6; color: var(--muted); }
+  .m-list { z-index: 2; padding: 90px var(--side) 140px; }
+  .m-list ul { list-style: none; margin: 0 auto; padding: 0; max-width: 1100px; }
+  .m-list li { border-top: 1px solid rgba(12, 26, 51, .16); }
+  .m-list li:last-child { border-bottom: 1px solid rgba(12, 26, 51, .16); }
+  .m-list a { display: grid; grid-template-columns: 340px 1fr 40px; align-items: center; gap: 24px; padding: 26px 8px; text-decoration: none; color: var(--navy-ink); transition: background-color .3s, padding .4s var(--ease); }
+  .m-list a:hover { background: rgba(196, 154, 50, .12); padding-left: 20px; }
+  .m-out { font: 500 36px/1.1 var(--serif); }
+  .m-title { font-size: 16px; color: var(--para); }
+  .m-go { justify-self: end; font-size: 20px; color: var(--gold-deep); }
+  .m-note { max-width: 1100px; margin: 50px auto 0; color: var(--para); }
+  .m-note a { color: var(--gold-deep); }
+  @media (max-width: 900px) {
+    .m-top { padding: 150px var(--side) 80px; }
+    .m-top h1 { font-size: 52px; }
+    .m-list { padding: 50px var(--side) 90px; }
+    .m-list a { grid-template-columns: 1fr 24px; gap: 6px 12px; padding: 20px 4px; }
+    .m-out { font-size: 28px; }
+    .m-title { grid-column: 1; font-size: 14.5px; }
+    .m-go { grid-row: 1; grid-column: 2; }
+  }
+</style>

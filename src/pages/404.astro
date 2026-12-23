@@ -1,50 +1,24 @@
 ---
-// Page not found: the lid comes off and the tin is empty, apart from one curry leaf.
-import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import lidTop from '../assets/cut/lid-top.webp';
-import leaf from '../assets/cut/leaf.webp';
+import emblem from '../assets/v/emblem.svg?raw';
 ---
 <Base title="Page not found">
-  <section class="intro lost" data-hdr="var(--rice)" data-lost>
-    <div class="say-col">
-      <h1 class="title breathe" style="--wd:4.76;--wm:2.655;--cap:24svh"><span>This tin</span><span>is empty.</span></h1>
-      <p class="lead">The page you were looking for has moved or never existed. The biryani is still here.</p>
-      <p class="acts"><a class="pill" href="/menu/">See the menu</a><a class="pill line" href="/">Back home</a></p>
-    </div>
-    <div class="tin" aria-hidden="true">
-      <div class="tin-in inside"><Image class="leaf" src={leaf} alt="" width={240} /></div>
-      <button class="lid" type="button" tabindex="-1" data-lid><Image src={lidTop} alt="" widths={[420, 700]} sizes="(max-width: 760px) 80vw, 36vw" loading="eager" /></button>
-    </div>
+  <section class="lost on-navy">
+    <div class="l-em" set:html={emblem} />
+    <p class="eyebrow">Error 404</p>
+    <h1 class="h-serif">This page has <em>moved.</em></h1>
+    <p class="l-lead">The page you were looking for isn’t here. The biryani still is.</p>
+    <p class="l-acts"><a class="pill gold" href="/">Back home</a><a class="pill line-gold" href="/#menu">See the menu</a></p>
   </section>
 </Base>
-
-<script>
-  const root = document.querySelector<HTMLElement>('[data-lost]');
-  if (root) {
-    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    setTimeout(() => root.classList.add('open'), calm ? 0 : 1400);
-    root.querySelector('[data-lid]')?.addEventListener('click', () => root.classList.toggle('open'));
-  }
-</script>
-
 <style>
-  .lost { background: var(--rice); min-height: 100svh; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; gap: 48px clamp(40px, 6vw, 112px); }
-  .say-col { container-type: inline-size; }
-  .lost .title { color: var(--wine); }
-  .tin { position: relative; width: min(100%, 520px); aspect-ratio: 1; justify-self: center; }
-  .inside { display: grid; place-items: center; }
-  .inside :global(.leaf) { width: 30%; height: auto; rotate: -28deg; translate: 8% 14%; filter: drop-shadow(0 6px 6px rgb(0 0 0 / .5)); }
-  .lid { position: absolute; inset: -1.5%; border-radius: 50%; transform-origin: 85% 70%; transition: transform .9s var(--spring); }
-  .lid :global(img) { width: 100%; height: 100%; filter: drop-shadow(0 22px 22px rgb(16 20 60 / .4)); }
-  .lost:global(.open) .lid { transform: translate(58%, -42%) rotate(50deg) scale(.9); }
-  @media (prefers-reduced-motion: no-preference) {
-    .lost:not(:global(.open)) .lid { animation: rattle 1.4s ease-in-out infinite; }
-    @keyframes rattle { 0%, 60%, 100% { transform: none; } 68% { transform: rotate(-3deg) translateY(-2%); } 76% { transform: rotate(3deg); } 84% { transform: rotate(-1.5deg); } }
-  }
-  @media (max-width: 760px) {
-    .lost { grid-template-columns: minmax(0, 1fr); min-height: 0; }
-    .tin { width: min(76%, 360px); grid-row: 2; margin-block: 8px 24px; }
-    .lost:global(.open) .lid { transform: translate(46%, -40%) rotate(50deg) scale(.7); }
-  }
+  .lost { position: relative; min-height: 100vh; min-height: 100svh; display: grid; place-content: center; justify-items: center; gap: 0; padding: 140px var(--side) 80px; text-align: center; background: var(--navy); color: var(--cream); overflow: hidden; }
+  .l-em { position: absolute; width: 760px; aspect-ratio: 1; left: 50%; top: 50%; transform: translate(-50%, -50%); opacity: .06; animation: turn 90s linear infinite; }
+  .l-em :global(svg) { width: 100%; height: 100%; fill: var(--gold); }
+  @keyframes turn { to { transform: translate(-50%, -50%) rotate(360deg); } }
+  .lost .eyebrow { position: relative; color: #c9a64a; letter-spacing: .45em; }
+  .lost h1 { position: relative; margin-top: 22px; font-size: 76px; line-height: 1; font-weight: 400; color: #ece9e0; }
+  .l-lead { position: relative; margin: 24px 0 0; color: var(--muted); font-size: 18px; }
+  .l-acts { position: relative; display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; margin-top: 36px; }
+  @media (max-width: 900px) { .lost h1 { font-size: 46px; } .l-em { width: 140vw; } }
 </style>

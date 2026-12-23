@@ -1,34 +1,38 @@
 ---
 import { getImage } from 'astro:assets';
-import '@fontsource/hanken-grotesk/400.css';
-import '@fontsource/hanken-grotesk/500.css';
-import '@fontsource/hanken-grotesk/600.css';
-import '@fontsource/hanken-grotesk/700.css';
+import '@fontsource/cormorant-garamond/400.css';
+import '@fontsource/cormorant-garamond/500.css';
+import '@fontsource/cormorant-garamond/400-italic.css';
+import '@fontsource/cormorant-garamond/500-italic.css';
+import '@fontsource/cormorant-garamond/600-italic.css';
+import '@fontsource/manrope/400.css';
+import '@fontsource/manrope/500.css';
+import '@fontsource/manrope/600.css';
+import '@fontsource/manrope/700.css';
+import '@fontsource/montserrat/600.css';
+import '@fontsource/montserrat/700.css';
 import '../styles/global.css';
-import anek from '../assets/fonts/anek-latin.woff2?url';
-import Nav from '../components/Nav.astro';
-import Footer from '../components/Footer.astro';
-import OrderBar from '../components/OrderBar.astro';
-import { site, liveOutlets } from '../data/site';
-import ogSrc from '../assets/img/og.jpg'; // pink "Oota aytha?" card, made from the homepage type and the egg tin
-import emblem from '../assets/img/emblem-mark.png';
+import Header from '../components/Header.astro';
+import Gold from '../components/Gold.astro';
+import { site } from '../data/site';
+import ogSrc from '../assets/v/hero-1.jpg';
+import emblem from '../assets/img/emblem-gold.png';
 
 interface Props {
   title?: string;
   description?: string;
   schema?: boolean;
-  /** the colour the page opens on, for the browser bar on phones */
-  themeColor?: string;
-  /** the footer's closing question; the homepage ends on its own */
-  ask?: boolean;
+  /** which nav item is lit when the page opens */
+  current?: 'home' | 'story' | 'menu' | 'media' | 'contact';
+  /** the header starts as the floating bar (every page but home) */
+  bar?: boolean;
 }
-const { title, description = site.description, schema = false, themeColor = '#f4ecdb', ask = true } = Astro.props;
+const { title, description = site.description, schema = false, current = 'home', bar = true } = Astro.props;
 const fullTitle = title ? `${title} · RNR Biryani` : 'RNR Biryani · Namma Donne Biryani, Taste of 1953';
 const canonical = new URL(Astro.url.pathname, site.url).href;
 const og = await getImage({ src: ogSrc, width: 1200, height: 630, format: 'jpg', fit: 'cover' });
 const fav = await getImage({ src: emblem, width: 64, format: 'png' });
 const touch = await getImage({ src: emblem, width: 180, format: 'png' });
-const main = liveOutlets[0];
 
 const ld = {
   '@context': 'https://schema.org',
@@ -41,23 +45,21 @@ const ld = {
   telephone: site.phone,
   email: site.email,
   priceRange: '₹₹',
-  acceptsReservations: false,
-  hasMenu: new URL('/menu/', site.url).href,
-  address: { '@type': 'PostalAddress', streetAddress: main.street, addressLocality: 'Bengaluru', addressRegion: 'Karnataka', postalCode: main.postcode, addressCountry: 'IN' },
+  address: { '@type': 'PostalAddress', streetAddress: 'No 11, Koramangala 4th B Block, Near BDA Complex', addressLocality: 'Bengaluru', addressRegion: 'Karnataka', postalCode: '560034', addressCountry: 'IN' },
   openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], opens: '11:00', closes: '23:00' }],
   sameAs: [site.social.instagram, site.social.facebook],
   potentialAction: { '@type': 'OrderAction', target: site.order.direct },
 };
 ---
 <!doctype html>
-<html lang="en-IN" style={`background-color:${themeColor}`}>
+<html lang="en-IN">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>{fullTitle}</title>
   <meta name="description" content={description} />
   <link rel="canonical" href={canonical} />
-  <meta name="theme-color" content={themeColor} />
+  <meta name="theme-color" content="#0a1c3c" />
   <link rel="icon" type="image/png" href={fav.src} />
   <link rel="apple-touch-icon" href={touch.src} />
   <link rel="sitemap" href="/sitemap-index.xml" />
@@ -70,19 +72,18 @@ const ld = {
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="preload" href={anek} as="font" type="font/woff2" crossorigin />
   <script is:inline>document.documentElement.classList.add('js');</script>
   <slot name="head" />
   {schema && <script type="application/ld+json" set:html={JSON.stringify(ld)} />}
 </head>
 <body>
+  <Gold />
   <a class="skip" href="#main">Skip to content</a>
-  <Nav />
+  <Header current={current} bar={bar} />
   <main id="main">
     <slot />
   </main>
-  <Footer ask={ask} />
-  <OrderBar />
+  <slot name="after" />
   <script>
     import '../scripts/site.ts';
   </script>

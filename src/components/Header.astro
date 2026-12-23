@@ -1,0 +1,66 @@
+---
+// The floating bar. On the homepage it slides in once the hero has scrolled away; elsewhere it is always there.
+import Logo from './Logo.astro';
+import NavLinks, { links } from './NavLinks.astro';
+import { site } from '../data/site';
+interface Props { current?: string; bar?: boolean }
+const { current = 'home', bar = true } = Astro.props;
+---
+<header class:list={['bar', { on: bar }]} data-bar data-fixed={bar ? 'true' : undefined}>
+  <a class="bar-logo" href="/" aria-label="RNR Biryani, home"><Logo /></a>
+  <NavLinks current={current} class="bar-links" />
+  <a class="pill gold order" href={site.order.direct} target="_blank" rel="noopener">Order now</a>
+  <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="drawer" data-burger><i></i><i></i></button>
+</header>
+
+<div class="drawer" id="drawer" data-drawer hidden>
+  <nav aria-label="Mobile">
+    {links.map((l) => <a href={l.href} data-nav={l.key} aria-current={l.key === current ? 'true' : undefined}>{l.label}</a>)}
+  </nav>
+  <div class="drawer-foot">
+    <a class="pill gold" href={site.order.direct} target="_blank" rel="noopener">Order online</a>
+    <a class="pill line-gold" href={site.phoneHref}>{site.phone}</a>
+    <p>Open every day, 11:00 AM – 11:00 PM</p>
+  </div>
+</div>
+
+<style>
+  .bar { position: fixed; z-index: 80; top: 16px; left: 40px; right: 40px; height: 76px; display: flex; align-items: center; padding: 0 22px 0 40px; border-radius: 38px;
+    background: rgba(11, 23, 48, .91); -webkit-backdrop-filter: blur(12px) saturate(1.2); backdrop-filter: blur(12px) saturate(1.2);
+    border: 1px solid rgba(214, 196, 150, .16); box-shadow: 0 22px 44px -14px rgba(8, 14, 34, .45);
+    transform: translateY(calc(-100% - 30px)); transition: transform .6s var(--ease); }
+  .bar.on { transform: none; }
+  .bar-logo { display: flex; text-decoration: none; }
+  .bar-logo :global(.logo) { --h: 50px; }
+  .bar :global(.bar-links) { margin-left: auto; }
+  .order { margin-left: 69px; height: 47px; padding: 0 26px; }
+  .burger { display: none; }
+
+  .drawer { position: fixed; inset: 0; z-index: 79; background: var(--navy); color: var(--cream); display: flex; flex-direction: column; justify-content: space-between;
+    padding: calc(110px + env(safe-area-inset-top)) 28px calc(28px + env(safe-area-inset-bottom)); opacity: 0; transition: opacity .35s; }
+  .drawer[hidden] { display: none; }
+  .drawer.open { opacity: 1; }
+  .drawer nav { display: grid; gap: 4px; }
+  .drawer nav a { font: 400 40px/1.25 var(--serif); color: var(--cream); text-decoration: none; padding: 4px 0; }
+  .drawer nav a[aria-current='true'] { color: var(--gold-2); font-style: italic; }
+  .drawer-foot { display: grid; gap: 12px; }
+  .drawer-foot .pill { height: 54px; width: 100%; }
+  .drawer-foot p { margin: 6px 0 0; font: 500 13px/1.4 var(--sans); letter-spacing: .08em; color: var(--muted); text-align: center; }
+
+  @media (max-width: 1180px) {
+    .bar { left: 20px; right: 20px; padding-left: 26px; }
+    .bar :global(.bar-links) { gap: 26px; }
+    .order { margin-left: 32px; }
+  }
+  @media (max-width: 900px) {
+    .bar { top: calc(10px + env(safe-area-inset-top)); left: 12px; right: 12px; height: 62px; padding: 0 8px 0 18px; border-radius: 31px; }
+    .bar-logo :global(.logo) { --h: 40px; }
+    .bar :global(.bar-links) { display: none; }
+    .order { margin-left: auto; height: 44px; padding: 0 18px; font-size: 11.5px; }
+    .burger { display: grid; place-content: center; gap: 6px; width: 46px; height: 46px; margin-left: 6px; border-radius: 50%; border: 1px solid rgba(214, 196, 150, .35); background: none; cursor: pointer; }
+    .burger i { display: block; width: 18px; height: 1.5px; background: var(--gold-2); transition: transform .3s var(--ease); }
+    .burger[aria-expanded='true'] i:first-child { transform: translateY(3.75px) rotate(45deg); }
+    .burger[aria-expanded='true'] i:last-child { transform: translateY(-3.75px) rotate(-45deg); }
+  }
+  @media (max-width: 380px) { .order { display: none; } .burger { margin-left: auto; } }
+</style>

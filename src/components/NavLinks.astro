@@ -1,0 +1,25 @@
+---
+interface Props { current?: string; class?: string }
+const { current = 'home', class: cls } = Astro.props;
+export const links = [
+  { key: 'home', label: 'Home', href: '/#top' },
+  { key: 'story', label: 'Our story', href: '/#story' },
+  { key: 'menu', label: 'Menu', href: '/#menu' },
+  { key: 'media', label: 'Media', href: '/media/' },
+  { key: 'contact', label: 'Contact', href: '/#contact' },
+];
+---
+<nav class:list={['links', cls]} aria-label="Primary">
+  {links.map((l) => (
+    <a href={l.href} data-nav={l.key} aria-current={l.key === current ? 'true' : undefined}>{l.label}</a>
+  ))}
+</nav>
+
+<style>
+  .links { display: flex; align-items: center; gap: 41px; }
+  .links a { position: relative; font: 500 13.5px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--nav-ink, #e6e3da); text-decoration: none; padding: 10px 0; transition: color .25s; }
+  .links a::after { content: ''; position: absolute; left: 0; right: 0; bottom: 1px; height: 1px; background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform .35s var(--ease); }
+  .links a:hover { color: #fff; }
+  .links a[aria-current='true'] { color: var(--gold-2); }
+  .links a[aria-current='true']::after { transform: none; }
+</style>

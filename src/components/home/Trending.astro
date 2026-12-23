@@ -1,0 +1,53 @@
+---
+// Slides over the story like a card. Words come out of a blur, whole spices tumble through once, DONNE rests underneath.
+import { Image } from 'astro:assets';
+import trending from '../../assets/v/trending.jpg';
+---
+<section class="trend stack card" data-trend data-zone="home" aria-labelledby="trend-h">
+  <div class="trend-in">
+    <div class="trend-text">
+      <p class="eyebrow fade" data-reveal>Since 1953 · One recipe</p>
+      <h2 class="h-serif trend-h" id="trend-h" data-blur>
+        <span class="w">Bangalore’s</span> <span class="w">most</span><br /><em class="w">trending</em><br /><span class="w">biryani.</span>
+      </h2>
+      <p class="trend-p fade" data-reveal style="--d:.5s">Experience “Namma Donne Biryani” in all its glory, with house special sides &amp; a few brave duos of classic Bengaluru favourites.</p>
+    </div>
+    <div class="arch" data-arch>
+      <Image src={trending} alt="Donne Biryani in the navy RNR tin on a wooden table, with raita, chutney and coriander" widths={[400, 800]} sizes="(max-width: 900px) 72vw, 400px" quality={88} />
+    </div>
+  </div>
+  <p class="donne" aria-hidden="true" data-reveal>DONNE</p>
+  <div class="spices" data-spices aria-hidden="true"></div>
+</section>
+
+<style>
+  .trend { z-index: 3; height: 100vh; height: 100lvh; min-height: 640px; overflow: hidden; color: var(--navy-ink);
+    background: radial-gradient(70% 60% at 62% 38%, #f5eee0 0%, rgba(245, 238, 224, 0) 70%), radial-gradient(60% 70% at 12% 90%, #e6d9bf 0%, rgba(230, 217, 191, 0) 70%), #ede4d1; }
+  .trend-in { position: relative; z-index: 2; height: 100%; display: grid; grid-template-columns: minmax(0, 1fr) 400px; align-items: center; column-gap: 60px; padding: 96px 230px 0 110px; }
+  .trend-text { margin-top: -30px; }
+  .trend-h { margin-top: 26px; font-size: 76px; line-height: 78px; color: var(--navy-ink); }
+  .trend-h em { color: var(--gold-deep); }
+  :global(.js) .trend-h .w { display: inline-block; opacity: 0; filter: blur(10px); transform: translateY(8px); }
+  .trend-h.in .w { opacity: 1; filter: blur(0); transform: none; transition: opacity .9s ease var(--d, 0s), filter .9s ease var(--d, 0s), transform .9s var(--ease) var(--d, 0s); }
+  .trend-p { margin: 34px 0 0; max-width: 600px; font-size: 17.5px; line-height: 27px; color: #6b665f; }
+  .arch { width: 400px; height: 500px; margin-top: -2px; border-radius: 200px 200px 26px 26px; overflow: hidden; box-shadow: 0 34px 60px -24px rgba(70, 48, 12, .35), 0 8px 20px -10px rgba(70, 48, 12, .2); background: #d9c8a6; }
+  .arch :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  :global(.js) .arch { transform: translateY(80px) scale(.96); opacity: 0; transition: transform 1.2s var(--ease), opacity .9s ease; }
+  :global(.js) .arch.in { transform: none; opacity: 1; }
+  .donne { position: absolute; z-index: 1; left: 150px; bottom: 14px; margin: 0; font: 500 166px/1 var(--serif); letter-spacing: .24em; color: rgba(205, 170, 96, .32); white-space: nowrap; pointer-events: none; }
+  :global(.js) .donne { opacity: 0; transform: translateY(30px); transition: opacity 1.4s ease .3s, transform 1.4s var(--ease) .3s; }
+  :global(.js) .donne.in { opacity: 1; transform: none; }
+  .spices { position: absolute; inset: 0; z-index: 3; pointer-events: none; overflow: hidden; }
+  .spices :global(img), .spices :global(svg) { position: absolute; left: 0; top: 0; will-change: transform; }
+
+  @media (max-width: 1180px) { .trend-in { padding: 0 60px; grid-template-columns: minmax(0, 1fr) 340px; } .arch { width: 340px; height: 425px; border-radius: 170px 170px 24px 24px; } .trend-h { font-size: 62px; line-height: 66px; } }
+  @media (max-width: 900px) {
+    .trend { height: auto; min-height: 100svh; }
+    .trend-in { display: flex; flex-direction: column; align-items: flex-start; gap: 34px; padding: calc(110px + env(safe-area-inset-top)) var(--side) 140px; }
+    .trend-text { margin: 0; }
+    .trend-h { margin-top: 16px; font-size: clamp(40px, 12vw, 54px); line-height: 1.04; }
+    .trend-p { margin-top: 18px; font-size: 16px; line-height: 1.55; }
+    .arch { width: min(78vw, 320px); height: calc(min(78vw, 320px) * 1.25); border-radius: 999px 999px 22px 22px; align-self: center; }
+    .donne { left: 22px; bottom: 26px; font-size: 64px; letter-spacing: .28em; }
+  }
+</style>

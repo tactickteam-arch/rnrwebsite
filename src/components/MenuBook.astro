@@ -1,0 +1,69 @@
+---
+// The menu as a book: a navy cover, a quote page, RNR's printed menu pages and a back cover. Turned with StPageFlip, with a paper sound.
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Logo from './Logo.astro';
+import emblem from '../assets/v/emblem.svg?raw';
+import { site } from '../data/site';
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/v/menu/*.jpg', { eager: true });
+const order = ['soups', 'veg-starter', 'nonveg-starter-1', 'nonveg-starter-2', 'nonveg-starter-3', 'natikoli-combo', 'biryani-1', 'biryani-2', 'main-veg'];
+const pages = await Promise.all(order.map(async (n) => {
+  const m = files[Object.keys(files).find((k) => k.endsWith(`/${n}.jpg`)) ?? '']?.default;
+  return m ? { n, img: await getImage({ src: m, width: 560, format: 'webp', quality: 90 }) } : null;
+}));
+---
+<div class="book-ov" data-book hidden role="dialog" aria-modal="true" aria-label="The RNR menu">
+  <button class="b-btn b-close" type="button" data-book-close aria-label="Close the menu"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></button>
+  <button class="b-btn b-prev" type="button" data-book-prev aria-label="Previous page"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M14.5 6l-6 6 6 6" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <button class="b-btn b-next" type="button" data-book-next aria-label="Next page"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M9.5 6l6 6-6 6" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <div class="b-stage" data-book-stage>
+    <div class="b-shift" data-book-shift>
+      <div class="b-flip" data-book-flip>
+        <div class="page cover" data-density="soft"><div class="cv"><Logo /><span class="cv-menu">Menu</span></div></div>
+        <div class="page quote"><div class="q-em" set:html={emblem} /><p class="q-text">“Our grandmother’s special<br />Donne style Biryani recipe.”</p><p class="q-sub">Taste of 1953</p></div>
+        {pages.map((p) => p && <div class="page photo"><img src={p.img.src} width="560" height="662" alt={`RNR menu: ${p.n.replace(/-\d$/, '').replace(/-/g, ' ')}`} loading="lazy" decoding="async" /></div>)}
+        <div class="page cover back"><div class="cv"><Logo /><span class="cv-menu">Order online</span><a class="cv-link" href={site.order.direct} target="_blank" rel="noopener">rnr.dotpe.in</a></div></div>
+      </div>
+    </div>
+  </div>
+  <p class="b-hint">Use the arrows to turn the pages</p>
+</div>
+
+<style>
+  .book-ov { position: fixed; inset: 0; z-index: 120; display: grid; place-items: center; background: rgba(9, 22, 50, .9); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); opacity: 0; transition: opacity .45s ease; }
+  .book-ov[hidden] { display: none; }
+  .book-ov.open { opacity: 1; }
+  .b-stage { width: calc(var(--pw) * 2); height: var(--ph); transform: scale(.94); transition: transform .5s var(--ease); }
+  .book-ov.open .b-stage { transform: none; }
+  .b-shift { width: 100%; height: 100%; transition: transform .7s var(--ease); }
+  .b-shift.closed-front { transform: translateX(calc(var(--pw) * -.5)); }
+  .b-shift.closed-back { transform: translateX(calc(var(--pw) * .5)); }
+  .b-flip { width: 100%; height: 100%; filter: drop-shadow(0 30px 40px rgba(0, 0, 0, .45)); }
+  .page { background: #fff; overflow: hidden; }
+  .photo img { width: 100%; height: 100%; object-fit: cover; }
+  .cover { background: radial-gradient(70% 60% at 50% 46%, #15305c 0%, #0e254f 45%, #0a1c40 100%); }
+  .cv { position: absolute; inset: 18px; border: 1px solid rgba(201, 164, 74, .75); display: grid; place-items: center; align-content: center; gap: 46px; }
+  .cv::before { content: ''; position: absolute; inset: 7px; border: 1px solid rgba(201, 164, 74, .45); pointer-events: none; }
+  .cv :global(.logo) { --h: calc(var(--ph) * .128); }
+  .cv-menu { font: 600 15px/1 var(--sans); letter-spacing: .55em; padding-left: .55em; text-transform: uppercase; color: #c9a64a; }
+  .cv-link { position: relative; z-index: 1; margin-top: -30px; font: 500 13px/1 var(--sans); letter-spacing: .2em; color: #b0b9c4; text-decoration: none; }
+  .quote { background: radial-gradient(80% 70% at 50% 50%, #142f5e, #0d2350 60%, #0a1d44); color: #d9bd6f; display: grid; place-items: center; align-content: center; text-align: center; }
+  .q-em { position: absolute; left: 50%; top: 50%; width: 64%; aspect-ratio: 1; transform: translate(-50%, -50%) rotate(8deg); opacity: .14; }
+  .q-em :global(svg) { width: 100%; height: 100%; fill: #8fa0c4; }
+  .q-text { position: relative; margin: 0; font: italic 500 calc(var(--ph) * .045)/1.25 var(--serif); color: #dcc078; transform: rotate(-1.5deg); }
+  .q-sub { position: relative; margin: 26px 0 0; font: 600 12px/1 var(--sans); letter-spacing: .45em; text-transform: uppercase; color: rgba(220, 192, 120, .8); }
+  .b-btn { position: absolute; z-index: 2; display: grid; place-items: center; border-radius: 50%; border: 1px solid rgba(201, 164, 74, .7); background: rgba(10, 22, 48, .35); color: #d4b04a; cursor: pointer; transition: background-color .3s, color .3s, opacity .3s; }
+  .b-btn:hover { background: rgba(201, 164, 74, .9); color: var(--navy); }
+  .b-btn:disabled { opacity: .3; pointer-events: none; }
+  .b-close { top: 34px; right: 44px; width: 54px; height: 54px; }
+  .b-prev, .b-next { top: 50%; margin-top: -32px; width: 64px; height: 64px; }
+  .b-prev { left: 52px; } .b-next { right: 52px; }
+  .b-hint { position: absolute; bottom: 22px; left: 0; right: 0; margin: 0; text-align: center; font: 600 11.5px/1 var(--sans); letter-spacing: .35em; text-transform: uppercase; color: rgba(176, 185, 196, .5); }
+  @media (max-width: 900px) {
+    .b-close { top: calc(14px + env(safe-area-inset-top)); right: 14px; width: 48px; height: 48px; }
+    .b-prev, .b-next { top: auto; bottom: calc(54px + env(safe-area-inset-bottom)); width: 54px; height: 54px; }
+    .b-prev { left: calc(50% - 70px); } .b-next { right: calc(50% - 70px); }
+    .b-hint { bottom: calc(20px + env(safe-area-inset-bottom)); font-size: 10px; }
+    .b-stage { margin-bottom: 70px; }
+  }
+</style>

@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import Footer from '../components/Footer.astro';
+import raw from '../assets/v/privacy.md?raw';
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const body = raw.split(/\n{2,}/).map((b) => b.trim()).filter(Boolean).filter((b) => !/^##\s*Privacy Policy$/i.test(b))
+  .map((b) => (b.startsWith('## ') ? `<h2>${esc(b.slice(3))}</h2>` : b.startsWith('- ') ? `<ul>${b.split('\n').map((l) => `<li>${esc(l.replace(/^- /, ''))}</li>`).join('')}</ul>` : `<p>${esc(b)}</p>`)).join('');
+---
+<Base title="Privacy Policy" description="How SRR Foods India Private Limited collects and uses personal information on rnrbiryani.com.">
+  <section class="pp stack paper">
+    <p class="eyebrow">SRR Foods India Private Limited</p>
+    <h1 class="h-serif">Privacy <em>policy</em></h1>
+    <div class="pp-body" set:html={body} />
+  </section>
+  <Footer />
+</Base>
+<style>
+  .pp { z-index: 1; padding: 200px var(--side) 140px; color: var(--navy-ink); }
+  .pp h1 { margin-top: 20px; font-size: 76px; line-height: 1; }
+  .pp-body { max-width: 720px; margin-top: 50px; color: var(--para); }
+  .pp-body :global(h2) { margin: 46px 0 12px; font: 500 32px/1.15 var(--serif); color: var(--navy-ink); }
+  .pp-body :global(p), .pp-body :global(li) { font-size: 16.5px; line-height: 1.7; }
+  @media (max-width: 900px) { .pp { padding: 140px var(--side) 90px; } .pp h1 { font-size: 50px; } }
+</style>

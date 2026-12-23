@@ -1,83 +1,83 @@
 ---
-import { site, liveOutlets } from '../data/site';
-// `ask` is the sign-off every inner page ends on. The homepage closes with its own, so it turns this off.
-interface Props { ask?: boolean }
-const { ask = true } = Astro.props;
-const year = new Date().getFullYear();
-const path = Astro.url.pathname;
-const pages = [
-  { href: '/', label: 'Home' }, { href: '/menu/', label: 'Menu' }, { href: '/story/', label: 'Our story' },
-  { href: '/visit/', label: 'Visit & contact' }, { href: '/press/', label: 'Press' },
-];
-const main = liveOutlets[0];
-const mapLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(main.mapsQuery)}`;
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { site } from '../data/site';
+const all = import.meta.glob<{ default: ImageMetadata }>(['../assets/v/outlets/*.jpg', '../assets/v/courses/*.jpg', '../assets/v/trending.jpg'], { eager: true });
+const imgs = Object.values(all).map((m) => m.default);
+const colA = imgs.filter((_, i) => i % 2 === 0);
+const colB = imgs.filter((_, i) => i % 2 === 1);
 ---
-<footer class="ftr dark">
-  {ask && (
-    <div class="ask">
-      <p class="q big" lang="kn-Latn">Oota aytha?</p>
-      <div class="ask-row">
-        <p class="lead">It’s Kannada for “have you eaten?” If the answer is no, your Donne is a tap away.</p>
-        <p class="acts"><a class="pill pale" href={site.order.direct} target="_blank" rel="noopener">Order now</a><a class="pill line" href={site.phoneHref}>Call {site.phone}</a></p>
+<footer class="foot stack card on-navy" data-zone="contact">
+  <div class="f-photos" aria-hidden="true">
+    {[colA, colB].map((col, c) => (
+      <div class:list={['f-col', `f-col-${c}`]}>
+        <div class="f-track">
+          {[...col, ...col].map((img) => <Image src={img} alt="" widths={[162, 324]} sizes="162px" quality={80} loading="lazy" />)}
+        </div>
+      </div>
+    ))}
+  </div>
+  <div class="f-main">
+    <div class="f-cols">
+      <div><h3 class="h-serif">Explore</h3><ul><li><a href="/#top">Home</a></li><li><a href="/#story">Our Story</a></li><li><a href="/#menu">Menu</a></li><li><a href="/media/">Media</a></li><li><a href="/privacy-policy/">Privacy Policy</a></li></ul></div>
+      <div><h3 class="h-serif">Grievance <em>cell</em></h3><ul><li><b>Customer support</b></li><li><a href={site.phoneHref}>{site.phone}</a></li><li class="gap"><b>Nodal &amp; Grievance Officer</b></li><li>Mr. Vimal</li><li><a href="tel:+919742721949">+91 97427 21949</a></li></ul></div>
+      <div><h3 class="h-serif">Contact <em>us</em></h3><ul><li><b>SRR Foods India Pvt Ltd</b></li><li>No 11, Koramangala 4th B Block,</li><li>Near BDA Complex,</li><li>Bengaluru 560034</li><li class="gap"><a href={`mailto:${site.email}`}>{site.email}</a></li></ul></div>
+      <div><h3 class="h-serif">Join the <em>fun</em></h3>
+        <p class="f-soc"><a href={site.social.facebook} target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M13.5 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H8v3h2.4V21h3.1z"/></svg></a><a href={site.social.instagram} target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M12 7.3A4.7 4.7 0 1 0 12 16.7 4.7 4.7 0 0 0 12 7.3zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm4.9-7.9a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0zM12 4.6c2.4 0 2.7 0 3.6.1 2.4.1 3.6 1.3 3.7 3.7.1.9.1 1.2.1 3.6s0 2.7-.1 3.6c-.1 2.4-1.3 3.6-3.7 3.7-.9.1-1.2.1-3.6.1s-2.7 0-3.6-.1c-2.4-.1-3.6-1.3-3.7-3.7-.1-.9-.1-1.2-.1-3.6s0-2.7.1-3.6C4.8 6 6 4.8 8.4 4.7c.9-.1 1.2-.1 3.6-.1zM12 3c-2.4 0-2.8 0-3.7.1-3.3.2-5 1.9-5.2 5.2C3 9.2 3 9.6 3 12s0 2.8.1 3.7c.2 3.3 1.9 5 5.2 5.2.9.1 1.3.1 3.7.1s2.8 0 3.7-.1c3.3-.2 5-1.9 5.2-5.2.1-.9.1-1.3.1-3.7s0-2.8-.1-3.7c-.2-3.3-1.9-5-5.2-5.2C14.8 3 14.4 3 12 3z"/></svg></a></p>
+        <ul><li><a href={site.social.instagram} target="_blank" rel="noopener">Instagram ·</a></li><li><a href={site.social.facebook} target="_blank" rel="noopener">Facebook</a></li></ul>
       </div>
     </div>
-  )}
-
-  <div class="cols">
-    <nav class="pages" aria-label="Footer">
-      {pages.map((l) => <a href={l.href} aria-current={path === l.href ? 'page' : undefined}>{l.label}</a>)}
-    </nav>
-    <address>
-      <b>{main.name}</b>
-      <span>{main.address}</span>
-      <span>{main.hours}</span>
-      <a class="under" href={mapLink} target="_blank" rel="noopener">Get directions</a>
-    </address>
-    <div class="social">
-      <a href={site.social.instagram} target="_blank" rel="noopener">Instagram</a>
-      <a href={site.social.facebook} target="_blank" rel="noopener">Facebook</a>
-      <a href={`mailto:${site.email}`}>{site.email}</a>
-      <a href={site.phoneHref}>{site.phone}</a>
+    <div class="f-hungry">
+      <p class="h-serif">Hungry <em>already?</em></p>
+      <a class="pill gold" href={site.order.direct} target="_blank" rel="noopener">Order online</a>
+      <a class="pill line-gold" href={site.phoneHref}>{site.phone}</a>
     </div>
-  </div>
-
-  <div class="base">
-    <span>© {year} {site.legalName}</span>
-    <span>Namma Donne Biryani, from a family recipe of 1953</span>
+    <div class="f-base">
+      <span>© 2026 SRR Foods India Pvt Ltd</span>
+      <span>Bengaluru · Chennai</span>
+      <a href="#top" data-top>Back to top ↑</a>
+    </div>
   </div>
 </footer>
 
 <style>
-  .ftr { background: var(--night); color: var(--dim); padding: clamp(64px, 8vw, 120px) var(--side) 28px; font-size: 16px; }
-  .ask { container-type: inline-size; padding-bottom: clamp(48px, 6vw, 96px); margin-bottom: clamp(40px, 5vw, 72px); border-bottom: 1px solid rgb(201 162 76 / .28); }
-  .q { color: var(--gold); font-size: min(calc(100cqi / 6.451 * .97), 34svh); white-space: nowrap; }
-  .ask-row { display: flex; justify-content: space-between; align-items: end; gap: 28px 48px; flex-wrap: wrap; margin-top: clamp(28px, 3.4vw, 52px); }
-  .ask-row .lead { color: var(--rice); max-width: 26em; }
-  .ask .pill.line { color: var(--rice); }
+  .foot { z-index: 6; min-height: 100vh; min-height: 100lvh; display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 64px; padding: 0 97px 0 var(--side); background: var(--navy); color: #b0b9c4; overflow: hidden; }
+  .f-photos { display: grid; grid-template-columns: 162px 162px; gap: 16px; height: 100vh; height: 100lvh; overflow: hidden; -webkit-mask: linear-gradient(180deg, transparent 0, #000 12%, #000 88%, transparent); mask: linear-gradient(180deg, transparent 0, #000 12%, #000 88%, transparent); }
+  .f-track { display: grid; gap: 20px; animation: up 60s linear infinite; }
+  .f-col-1 .f-track { animation-name: down; padding-top: 22px; }
+  .f-track :global(img) { width: 162px; height: 212px; object-fit: cover; border-radius: 10px; }
+  @keyframes up { from { transform: translateY(0); } to { transform: translateY(-50%); } }
+  @keyframes down { from { transform: translateY(-50%); } to { transform: translateY(0); } }
+  .f-main { display: flex; flex-direction: column; padding: 150px 0 50px; }
+  .f-cols { display: grid; grid-template-columns: 166px 242px 279px 1fr; }
+  .f-cols h3 { margin: 0 0 30px; font-size: 34px; font-weight: 400; color: #e2e5e3; white-space: nowrap; }
+  .f-cols ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+  .f-cols li { font-size: 17px; line-height: 35px; color: #b0b9c4; }
+  .f-cols li.gap { margin-top: 35px; }
+  .f-cols b { font-weight: 600; color: #eef0ef; }
+  .f-cols a { text-decoration: none; transition: color .25s; }
+  .f-cols a:hover { color: var(--gold-2); }
+  .f-soc { display: flex; gap: 14px; margin: -2px 0 14px; }
+  .f-soc a { display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%; background: var(--gold); color: #071a3c; transition: transform .3s var(--ease), background-color .3s; }
+  .f-soc a:hover { transform: translateY(-3px); background: #d6ae45; }
+  .f-hungry { display: flex; align-items: center; gap: 16px; margin-top: auto; padding: 36px 0 104px; border-top: 1px solid rgba(255, 255, 255, .1); }
+  .f-hungry p { margin: 0 auto 0 0; font-size: 60px; line-height: 1; font-weight: 400; color: #e8e7e0; }
+  .f-hungry .pill { height: 60px; padding: 0 32px; font-size: 13px; letter-spacing: .2em; }
+  .f-base { display: flex; justify-content: space-between; padding-top: 30px; border-top: 1px solid rgba(255, 255, 255, .1); font: 600 12px/1 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: #6f7e93; }
+  .f-base a { text-decoration: none; }
+  .f-base a:hover { color: var(--gold-2); }
 
-  .cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1fr); gap: 40px clamp(32px, 5vw, 80px); }
-  .pages { display: flex; flex-direction: column; align-items: flex-start; }
-  .pages a { font: 800 clamp(26px, 2.4vw, 34px)/1.15 var(--loud); font-stretch: 112%; letter-spacing: -.03em; color: var(--rice); transition: color .2s; display: flex; align-items: center; min-height: 44px; }
-  .pages a:hover, .pages a[aria-current="page"] { color: var(--gold); }
-  address { font-style: normal; display: grid; gap: 6px; justify-items: start; line-height: 1.5; max-width: 24em; }
-  address b { font: 800 22px/1.2 var(--loud); letter-spacing: -.02em; color: var(--gold); margin-bottom: 4px; }
-  address .under { color: var(--rice); margin-top: -2px; }
-  .social { display: flex; flex-direction: column; align-items: flex-start; margin-top: -10px; }
-  .social a { color: var(--rice); font-weight: 600; overflow-wrap: anywhere; display: flex; align-items: center; min-height: 44px; }
-  .social a:hover { text-decoration: underline; text-underline-offset: 4px; }
-
-  .base { display: flex; justify-content: space-between; gap: 8px 24px; flex-wrap: wrap; margin-top: clamp(48px, 6vw, 88px); padding-top: 22px; border-top: 1px solid rgb(201 162 76 / .28); font-size: 15px; }
-
+  @media (max-width: 1180px) { .foot { grid-template-columns: 1fr; padding: 0 40px; } .f-photos { display: none; } .f-cols { grid-template-columns: repeat(2, 1fr); row-gap: 40px; } }
   @media (max-width: 900px) {
-    .cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-    .pages { grid-row: span 2; }
-  }
-  @media (max-width: 760px) {
-    .q { font-stretch: 75%; font-size: calc(100cqi / 3.455 * .97); line-height: .84; }
-    .ask .acts .pill { width: 100%; }
-  }
-  @media (max-width: 560px) {
-    .cols { grid-template-columns: minmax(0, 1fr); }
-    .pages { grid-row: auto; }
+    .foot { padding: 0 var(--side); gap: 0; }
+    .f-main { padding: calc(100px + env(safe-area-inset-top)) 0 calc(36px + env(safe-area-inset-bottom)); }
+    .f-cols { grid-template-columns: 1fr 1fr; column-gap: 18px; }
+    .f-cols h3 { font-size: 28px; margin-bottom: 16px; white-space: normal; }
+    .f-cols li { font-size: 15px; line-height: 28px; }
+    .f-cols li.gap { margin-top: 18px; }
+    .f-hungry { flex-wrap: wrap; padding: 30px 0 40px; margin-top: 44px; }
+    .f-hungry p { flex: 1 1 100%; font-size: 44px; margin-bottom: 10px; }
+    .f-hungry .pill { flex: 1 1 100%; height: 54px; }
+    .f-base { flex-direction: column; gap: 16px; font-size: 11px; }
   }
 </style>

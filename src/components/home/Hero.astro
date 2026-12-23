@@ -1,0 +1,59 @@
+---
+import { Image } from 'astro:assets';
+import Logo from '../Logo.astro';
+import NavLinks from '../NavLinks.astro';
+import { site } from '../../data/site';
+import h1 from '../../assets/v/hero-1.jpg';
+import h2 from '../../assets/v/hero-2.jpg';
+import h3 from '../../assets/v/hero-3.jpg';
+const slides = [
+  { src: h1, alt: 'Donne Mutton Biryani in the navy RNR tin, with salan, raita and lemon' },
+  { src: h2, alt: 'A starter served on a banana leaf on a wooden board' },
+  { src: h3, alt: 'Donne Chicken Kebab Biryani with a boiled egg and kebabs' },
+];
+---
+<section class="hero" id="top" data-hero data-zone="home">
+  <div class="slides" data-slides>
+    {slides.map((s, i) => (
+      <div class:list={['slide', { on: i === 0 }]} data-slide>
+        <Image src={s.src} alt={s.alt} widths={[960, 1440, 1920, 2560]} sizes="100vw" quality={82} loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'auto'} />
+      </div>
+    ))}
+  </div>
+  <div class="shade" aria-hidden="true"></div>
+  <div class="hero-top" data-hero-top>
+    <a class="hero-logo" href="/" aria-label="RNR Biryani, home" data-hero-logo><Logo /></a>
+    <NavLinks current="home" class="hero-links" />
+    <a class="pill gold order" href={site.order.direct} target="_blank" rel="noopener">Order now</a>
+  </div>
+  <p class="caption">Namma Donne Biryani · Sealed hot</p>
+</section>
+
+<style>
+  .hero { position: relative; z-index: 1; height: 100vh; height: 100lvh; min-height: 560px; overflow: hidden; background: #0b1328; color: var(--cream); }
+  .slides, .slide { position: absolute; inset: 0; }
+  .slide { opacity: 0; transition: opacity .8s ease-in-out; }
+  .slide.on { opacity: 1; }
+  .slide :global(img) { width: 100%; height: 100%; object-fit: cover; transform: scale(1.01); }
+  .slide.on :global(img), .slide.was :global(img) { animation: drift 4.2s linear both; }
+  @keyframes drift { from { transform: scale(1.01); } to { transform: scale(1.075); } }
+  .shade { position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(180deg, rgba(8, 14, 34, .82) 0%, rgba(8, 14, 34, .42) 14%, rgba(8, 14, 34, .08) 34%, rgba(8, 14, 34, 0) 55%, rgba(8, 14, 34, .3) 100%),
+      radial-gradient(120% 90% at 50% 45%, rgba(5, 9, 22, 0) 55%, rgba(5, 9, 22, .38) 100%); }
+  .hero-top { position: absolute; left: 0; right: 0; top: 0; height: 150px; display: flex; align-items: center; padding: 0 97px 0 100px; }
+  .hero-logo { display: flex; text-decoration: none; }
+  .hero-logo :global(.logo) { --h: 88px; }
+  :global(.intro-on) .hero-logo { opacity: 0; }
+  .hero-top :global(.hero-links) { margin-left: auto; }
+  .hero-top .order { margin-left: 64px; height: 46px; padding: 0 26px; }
+  :global(.intro-on) .hero-top :global(.hero-links), :global(.intro-on) .hero-top .order { opacity: 0; }
+  .hero-top :global(.hero-links), .hero-top .order { transition: opacity .6s ease .1s; }
+  .caption { position: absolute; left: 44px; bottom: 44px; margin: 0; font: 500 12.5px/1 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: rgba(246, 236, 226, .88); }
+
+  @media (max-width: 1180px) { .hero-top { padding: 0 40px; } .hero-top :global(.hero-links) { gap: 26px; } .hero-top .order { margin-left: 32px; } }
+  @media (max-width: 900px) {
+    .hero { height: 100svh; min-height: 520px; }
+    .hero-top { display: none; }
+    .caption { left: 22px; bottom: calc(26px + env(safe-area-inset-bottom)); font-size: 11px; }
+  }
+</style>

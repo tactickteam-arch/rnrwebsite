@@ -1,0 +1,87 @@
+---
+// Pinned while three chapters swap in, line by line. The emblem assembles when you arrive and turns as you scroll.
+import emblem from '../../assets/v/emblem.svg?raw';
+const states = [
+  {
+    eyebrow: 'Our story',
+    lines: ['Grandmother’s recipe,', 'preserved for', '<em>60 years.</em>'],
+    body: 'Carefully preserved & practiced over the last 60 years, our grandmother’s special Donne style Biryani recipe has always been an affair of eventful gatherings, bringing people together signifying happiness & freedom. Made using superior quality ingredients, this traditional specialty, always trumped, for when in need of a comforting & satisfying Biryani.',
+  },
+  {
+    eyebrow: 'Our heritage',
+    lines: ['A glorious piece', 'of our culinary', '<em>heritage.</em>'],
+    body: 'We at RnR – SRR FOODS INDIA PRIVATE LIMITED, bring you a glorious piece of our regional culinary heritage, which has been preserved as is, with a modern make-over keeping authenticity, experience & convenience at the centre of everything that we do!',
+  },
+  {
+    eyebrow: 'Namma Donne Biryani',
+    lines: ['Namma Donne', 'Biryanis, in all', 'their <em>glory.</em>'],
+    body: 'Experience “Namma Donne Biryanis” in all their glory, with house special sides & a few brave duos of classic Bengaluru favourites!',
+    cta: true,
+  },
+];
+---
+<div class="anchor" id="story"></div>
+<section class="story stack paper" data-story data-zone="story" aria-label="Our story">
+  <div class="story-shade" aria-hidden="true"></div>
+  <div class="story-in">
+    <div class="states" data-states>
+      {states.map((s, i) => (
+        <div class:list={['st', { now: i === 0 }]} data-st={i} aria-hidden={i > 0 ? 'true' : undefined}>
+          <p class="eyebrow st-eye">{s.eyebrow}</p>
+          <h2 class="h-serif st-h">{s.lines.map((l, j) => <span class="mask" style={`--i:${j}`}><span set:html={l} /></span>)}</h2>
+          <p class="st-p">{s.body}</p>
+          {s.cta && <button class="pill explore" type="button" data-open-menu tabindex={i > 0 ? -1 : undefined}>Explore the menu <span class="arr">→</span></button>}
+        </div>
+      ))}
+    </div>
+    <div class="story-emblem" data-emblem set:html={emblem} />
+  </div>
+</section>
+<div class="story-run" data-story-run aria-hidden="true"></div>
+
+<style>
+  .anchor { height: 0; }
+  .story { z-index: 2; height: 100vh; height: 100lvh; min-height: 600px; overflow: hidden; color: var(--ink); }
+  .story-shade { position: absolute; left: 0; right: 0; top: 0; height: 230px; z-index: 1; pointer-events: none;
+    background: linear-gradient(180deg, rgba(36, 41, 56, .92) 0%, rgba(80, 82, 88, .55) 40%, rgba(160, 156, 150, .18) 72%, rgba(237, 230, 215, 0) 100%); }
+  .story-in { position: relative; height: 100%; display: grid; grid-template-columns: minmax(0, 1fr) 600px; align-items: center; column-gap: 40px; padding: 0 90px 0 var(--side); }
+  .states { position: relative; display: grid; align-self: start; margin-top: calc(50vh - 200px); }
+  .st { grid-area: 1 / 1; max-width: 640px; }
+  .st:not(.now) { pointer-events: none; visibility: hidden; }
+  .st.now, .st.out { visibility: visible; }
+  .st-eye { margin-bottom: 30px; transition: opacity .5s; }
+  .st-h { font-size: 72px; line-height: 77px; color: var(--ink); }
+  .st-h .mask { white-space: nowrap; }
+  .st-h .mask > span { transform: translateY(108%); transition: transform .75s var(--ease) calc(.12s + var(--i) * .08s); }
+  .st.now .st-h .mask > span { transform: none; }
+  .st.out .st-h .mask > span { transform: translateY(-108%); transition: transform .45s var(--ease-in) calc(var(--i) * .04s); }
+  .st-p { margin: 40px 0 0; max-width: 500px; font-size: 17px; line-height: 26.4px; color: var(--para); opacity: 0; transition: opacity .6s ease .45s; }
+  .st.now .st-p, .st.now .st-eye, .st.now .explore { opacity: 1; }
+  .st.out .st-p, .st.out .st-eye, .st.out .explore { opacity: 0; transition: opacity .3s ease; }
+  .st:not(.now) .st-eye, .st:not(.now) .explore { opacity: 0; }
+  .explore { margin-top: 34px; height: 70px; padding: 0 44px; background: var(--navy-btn); color: #eceae4; font: 600 17px/1 var(--sans); letter-spacing: .12em; text-transform: none; box-shadow: 0 18px 30px -12px rgba(16, 28, 66, .45); transition: opacity .6s ease .55s, background-color .3s, transform .3s var(--ease); }
+  .explore:hover { background: #1b2c5e; transform: translateY(-2px); }
+  .explore .arr { font-size: 15px; }
+
+  .story-emblem { position: relative; width: 600px; height: 600px; justify-self: end; margin: 10px -20px 0 0; color: var(--gold); }
+  .story-emblem::before { content: ''; position: absolute; inset: 18%; border-radius: 50%; background: radial-gradient(closest-side, rgba(250, 244, 230, .85), rgba(250, 244, 230, 0)); }
+  .story-emblem :global(svg) { position: relative; width: 100%; height: 100%; overflow: visible; fill: #c49c2e; transform: rotate(var(--rot, 0deg)); will-change: transform; }
+  .story-emblem :global(path) { transform-box: fill-box; transform-origin: center; }
+  :global(.js) .story-emblem:not(.built) :global(path) { opacity: 0; }
+  .story-run { height: 200vh; position: relative; z-index: 2; pointer-events: none; }
+
+  @media (max-width: 1180px) { .story-in { grid-template-columns: minmax(0, 1fr) 420px; padding-right: 40px; } .story-emblem { width: 420px; height: 420px; } .st-h { font-size: 60px; line-height: 64px; } }
+  @media (max-width: 900px) {
+    .st-h .mask { white-space: normal; }
+    .story { height: 100svh; }
+    .story-shade { height: 150px; }
+    .story-in { display: flex; flex-direction: column; justify-content: flex-start; padding: calc(96px + env(safe-area-inset-top)) var(--side) 24px; }
+    .story-emblem { order: -1; width: min(36svh, 64vw); height: min(36svh, 64vw); align-self: center; margin: 0 0 22px; }
+    .states { margin-top: 0; align-self: stretch; }
+    .st-eye { margin-bottom: 14px; font-size: 11.5px; }
+    .st-h { font-size: clamp(34px, 10vw, 44px); line-height: 1.08; }
+    .st-p { margin-top: 16px; font-size: 15.5px; line-height: 1.55; }
+    .explore { height: 56px; padding: 0 30px; font-size: 15px; margin-top: 20px; }
+  }
+  @media (max-width: 900px) and (max-height: 700px) { .st-p { display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; } }
+</style>

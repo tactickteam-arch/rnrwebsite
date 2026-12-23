@@ -23,45 +23,18 @@ export const site = {
   },
 };
 
-export type Outlet = {
-  name: string;
-  area: string;
-  address: string;
-  street: string;
-  postcode: string;
-  mapsQuery: string;
-  phone?: string;
-  hours: string;
-  confirmed: boolean;
-};
+export type Outlet = { name: string; city: 'Bengaluru' | 'Chennai'; address: string; hours: string; photo: string };
 
+// The five outlets the homepage shows, with addresses from RNR's own ordering system (rnr.dotpe.in).
 export const outlets: Outlet[] = [
-  {
-    name: 'RNR Koramangala',
-    area: 'Koramangala',
-    // TODO: RNR to confirm. Google lists this outlet at 52, 5th Cross, 100 Feet Rd, KHB Colony, 6th Block, Koramangala 560095.
-    address: 'No 11, Koramangala 4th B Block, Near BDA Complex, Bengaluru, Karnataka 560034',
-    street: 'No 11, Koramangala 4th B Block, Near BDA Complex',
-    postcode: '560034',
-    mapsQuery: 'RNR Biryani Koramangala 4th Block Bengaluru',
-    phone: '+91 98452 31134',
-    hours: '11:00 AM – 11:00 PM, every day',
-    confirmed: true,
-  },
-  {
-    name: 'RNR Jayanagar',
-    area: 'Jayanagar',
-    address: 'Address to be confirmed', // TODO
-    street: '',
-    postcode: '',
-    mapsQuery: 'RNR Donne Biryani Jayanagar Bengaluru',
-    hours: 'To be confirmed',
-    confirmed: false,
-  },
+  { name: 'Koramangala', city: 'Bengaluru', address: '7, Mahakavi Vemana Rd, KHB Block, Koramangala 4-B Block, Bengaluru', hours: '11 AM – 11 PM', photo: 'koramangala' },
+  { name: 'Jayanagar', city: 'Bengaluru', address: '30th Cross Rd, 4th Block, Jayanagar, Bengaluru', hours: '11 AM – 11 PM', photo: 'jayanagar' },
+  { name: 'RT Nagar', city: 'Bengaluru', address: 'First Floor, 367, 80 Feet Rd, Judges Colony, RT Nagar, Bengaluru 560032', hours: '11 AM – 11 PM', photo: 'rt-nagar' },
+  { name: 'Sahakara Nagar', city: 'Bengaluru', address: 'Nandhana Palace, Sahakara Nagar, Bengaluru', hours: '11 AM – 11 PM', photo: 'sahakara-nagar' },
+  { name: 'Anna Nagar', city: 'Chennai', address: 'No. 97/5, AF Block, 12th Main Road, 4th Avenue, Shanthi Colony, Anna Nagar West, Chennai', hours: '11 AM – 11 PM', photo: 'anna-nagar' },
 ];
 
-// Only outlets with a confirmed address are shown on the site.
-export const liveOutlets = outlets.filter((o) => o.confirmed);
+export const mapsLink = (o: Outlet) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`RNR Biryani ${o.name}, ${o.address}`)}`;
 
 // Google rating for RNR Biryani Koramangala, as its Google listing showed on 21 Dec 2026.
 // Refresh it now and then (or hide it by setting `show: false`).

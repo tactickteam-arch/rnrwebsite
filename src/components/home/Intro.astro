@@ -1,0 +1,35 @@
+---
+// The opening: the emblem draws itself, "Taste of 1953" fades in, RNR wipes in, then the lockup flies to the header as the curtain lifts.
+import Logo from '../Logo.astro';
+---
+<script is:inline>
+  (function () {
+    var d = document.documentElement, seen = false;
+    try { seen = sessionStorage.getItem('rnr-intro') === '1'; } catch (e) {}
+    if (seen || matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('no-intro');
+    else d.classList.add('intro-on');
+  })();
+</script>
+<div class="intro" data-intro aria-hidden="true">
+  <div class="intro-curtain" data-curtain></div>
+  <div class="intro-lock" data-lock><Logo /></div>
+</div>
+
+<style>
+  .intro { position: fixed; inset: 0; z-index: 150; pointer-events: none; }
+  :global(.no-intro) .intro, :global(html:not(.js)) .intro { display: none; }
+  :global(.intro-on) body { overflow: hidden; }
+  .intro-curtain { position: absolute; inset: 0; background: #050a18; will-change: transform; }
+  .intro-lock { position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%); transform-origin: 0 0; will-change: transform; }
+  .intro-lock :global(.logo) { --h: 176px; }
+
+  .intro-lock :global(.logo-em) { -webkit-mask: conic-gradient(from -75deg, #000 var(--sweep), transparent 0); mask: conic-gradient(from -75deg, #000 var(--sweep), transparent 0); animation: sweep .75s cubic-bezier(.45, .05, .35, 1) .3s both; }
+  .intro-lock :global(.logo-taste) { animation: fadein .5s ease-out 1s both; }
+  .intro-lock :global(.logo-word), .intro-lock :global(.logo-rule) { animation: wipe .55s cubic-bezier(.5, 0, .3, 1) 1.5s both; }
+  @property --sweep { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+  @keyframes sweep { from { --sweep: 0deg; } to { --sweep: 360deg; } }
+  @keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+
+  @media (max-width: 900px) { .intro-lock :global(.logo) { --h: 92px; } }
+</style>

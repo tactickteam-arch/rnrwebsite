@@ -1,0 +1,79 @@
+---
+import { site } from '../../data/site';
+---
+<div class="anchor" id="contact"></div>
+<section class="contact stack card paper" data-zone="contact" aria-labelledby="contact-h">
+  <div class="c-in">
+    <div class="c-left">
+      <p class="eyebrow fade" data-reveal>Contact us</p>
+      <h2 class="h-serif c-title" id="contact-h"><span class="mask rise" data-reveal><span>Get in <em>touch</em></span></span></h2>
+      <p class="c-sub fade" data-reveal style="--d:.2s">Orders, parties or feedback, we would love to hear from you.</p>
+      <div class="c-rule fade" data-reveal style="--d:.3s"></div>
+      <dl class="c-info fade" data-reveal style="--d:.35s">
+        <div><dt>Open hours</dt><dd>Sunday – Saturday<br /><i>11:00 AM – 11:00 PM</i></dd></div>
+        <div><dt>Email</dt><dd><a href={`mailto:${site.email}`}>feedback@<br />rnrbiryani.com</a></dd></div>
+        <div><dt>Call</dt><dd><a href={site.phoneHref}>+91 98452<br />31134</a></dd></div>
+      </dl>
+      <p class="c-acts fade" data-reveal style="--d:.45s">
+        <a class="pill navy" href={site.order.direct} target="_blank" rel="noopener">Order online</a>
+        <a class="pill line" href="/#outlets">Find your nearest RNR</a>
+      </p>
+    </div>
+    <form class="c-form fade on-navy" data-reveal style="--d:.15s" data-form action={`mailto:${site.email}`} method="post" enctype="text/plain">
+      <h3 class="h-serif f-title">Write to <em>us</em></h3>
+      <label><span>Your name</span><input name="name" autocomplete="name" required /></label>
+      <label><span>Email</span><input name="email" type="email" autocomplete="email" required /></label>
+      <label><span>Subject</span><input name="subject" /></label>
+      <label class="msg"><span>Message</span><textarea name="message" rows="2" required></textarea></label>
+      <button class="send" type="submit">Send message <span aria-hidden="true">→</span></button>
+      <p class="f-note" data-note aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+<style>
+  .anchor { height: 0; }
+  .contact { z-index: 5; min-height: 100vh; min-height: 100lvh; color: var(--navy-ink); }
+  .c-in { display: grid; grid-template-columns: minmax(0, 640px) 560px; justify-content: space-between; align-items: start; gap: 60px; padding: 138px 80px 120px var(--side); }
+  .c-left { padding-top: 32px; }
+  .c-title { margin-top: 22px; font-size: 80px; line-height: 1; color: var(--navy-ink); }
+  .c-sub { margin: 36px 0 0; font-size: 19px; color: #41454b; }
+  .c-rule { height: 1px; margin-top: 68px; background: #c9b07a; }
+  .c-info { display: grid; grid-template-columns: 246px 199px 1fr; margin: 38px 0 0; }
+  .c-info dt { font: 700 11.5px/1 var(--sans); letter-spacing: .3em; text-transform: uppercase; color: var(--eyebrow); }
+  .c-info dd { margin: 22px 0 0; font: 500 21px/30px var(--sans); color: #181a25; }
+  .c-info dd i { font: italic 400 24px/30px var(--serif); color: #3f3a40; }
+  .c-info a { text-decoration: none; }
+  .c-info a:hover { color: var(--gold-deep); }
+  .c-acts { display: flex; flex-wrap: wrap; gap: 14px; margin: 78px 0 0; }
+  .c-acts .pill { height: 48px; padding: 0 25px; }
+  .c-form { position: relative; display: grid; gap: 0; padding: 48px 52px 50px; border-radius: 26px; background: var(--navy); color: var(--cream); box-shadow: 0 50px 80px -40px rgba(10, 20, 40, .55); }
+  .f-title { font-size: 52px; line-height: 1; font-weight: 400; color: #ece9e0; margin-bottom: 22px; }
+  .c-form label { display: grid; padding-top: 18px; }
+  .c-form label span { font: italic 400 16px/1 var(--serif); color: rgba(222, 194, 125, .78); }
+  .c-form input, .c-form textarea { width: 100%; border: 0; border-bottom: 1px solid rgba(214, 190, 128, .75); background: none; padding: 12px 0 10px; font: 500 21px/1.3 var(--sans); color: #eef0ee; outline: none; resize: none; border-radius: 0; transition: border-color .3s; }
+  .c-form textarea { height: 76px; }
+  .c-form input:focus, .c-form textarea:focus { border-bottom-color: var(--gold-2); }
+  .send { justify-self: start; margin-top: 36px; display: inline-flex; align-items: center; gap: 16px; height: 54px; padding: 0 30px; border: 0; border-radius: 27px; cursor: pointer;
+    background: linear-gradient(90deg, #e9c96d, #dcb757) left / 200% 100%; color: #1d2333; font: 700 13px/1 var(--sans); letter-spacing: .22em; text-transform: uppercase; box-shadow: inset -4px 0 0 rgba(150, 110, 20, .35); transition: background-position .4s, transform .3s var(--ease); }
+  .send:hover { background-position: right; transform: translateY(-1px); }
+  .f-note { margin: 14px 0 0; min-height: 1.2em; font-size: 14px; color: var(--gold-soft); }
+
+  @media (max-width: 1180px) { .c-in { grid-template-columns: 1fr; padding: 130px 40px 100px; } .c-form { max-width: 620px; } }
+  @media (max-width: 900px) {
+    .c-in { padding: calc(100px + env(safe-area-inset-top)) var(--side) 80px; gap: 44px; }
+    .c-left { padding-top: 0; }
+    .c-title { font-size: 52px; }
+    .c-sub { margin-top: 20px; font-size: 16.5px; }
+    .c-rule { margin-top: 34px; }
+    .c-info { grid-template-columns: 1fr 1fr; row-gap: 26px; margin-top: 28px; }
+    .c-info div:first-child { grid-column: 1 / -1; }
+    .c-info dd { margin-top: 12px; font-size: 18px; line-height: 26px; }
+    .c-acts { margin-top: 34px; }
+    .c-acts .pill { flex: 1 1 100%; height: 52px; }
+    .c-form { padding: 34px 24px 34px; }
+    .f-title { font-size: 40px; }
+    .c-form input, .c-form textarea { font-size: 17px; }
+    .send { width: 100%; justify-content: center; }
+  }
+</style>
